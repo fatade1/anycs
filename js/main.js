@@ -38,6 +38,18 @@ function initNavbar() {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
 
+  // Smooth local preview support for Discover Our Mission canonical link
+  const discoverBtn = document.getElementById('btnDiscoverMission');
+  if (discoverBtn) {
+    discoverBtn.addEventListener('click', (e) => {
+      const host = window.location.hostname;
+      if (host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:') {
+        e.preventDefault();
+        window.location.href = 'about.html#vision-mission';
+      }
+    });
+  }
+
   // Active link highlighting
   const currentPath = window.location.pathname.split('/').pop() || 'index.html';
   
@@ -1198,74 +1210,296 @@ function populateStateDropdowns() {
 }
 
 // ==========================================================================
-// DYNAMIC PROJECTS & PHOTO GALLERY LIGHTBOX CONTROLLER
+// DYNAMIC PROJECTS (TRACK A SECTORS & TRACK B STATE CHAPTERS) CONTROLLER
 // ==========================================================================
 const DEFAULT_SITE_PROJECTS = [
+  // Sector 01: Education and Youth Capacity Development (2 Projects)
   {
-    id: 'PRJ-001',
-    title: 'Civil Service AI & Digital Paperless Workflow Pilot',
-    sector: 'Technology & Innovation',
-    leadMda: 'Federal Ministry of Communications, Innovation & Digital Economy / NITDA',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: '15,000+ Young Public Servants',
-    budget: '₦85,000,000',
-    description: 'A nationwide transformation program training serving youths in MDAs on digital records management, workflow automation, and collaborative paperless administration.',
-    images: [
-      'images/project_digital_office.jpg',
-      'images/african-youth-civil-servants.jpg'
-    ],
-    dateAdded: '2026-09-15'
+    id: 'PRJ-A01-1',
+    track: 'Track A',
+    title: 'Civil Service Digital Literacy & Onboarding Bootcamp',
+    sector: 'Education and Youth Capacity Development',
+    leadMda: 'Office of the Head of Civil Service of the Federation (OHCSF)',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-15',
+    dateAdded: '2026-10-15',
+    description: 'Modernizing civil service onboarding curricula and delivering hands-on administrative and digital literacy bootcamps across federal and state secretariats.',
+    images: ['images/african-youth-civil-servants.jpg']
   },
   {
-    id: 'PRJ-002',
-    title: 'Youth Agri-Tech Public Service Cluster (FMAFS)',
-    sector: 'Agriculture & Food Security',
-    leadMda: 'Federal Ministry of Agriculture & Food Security',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: '36 State Chapters & FCT',
-    budget: '₦120,000,000',
-    description: 'Empowering young desk officers and agricultural extension public servants with satellite-guided crop monitoring and grain reserve logistics tracking systems.',
-    images: [
-      'images/project_agritech.jpg'
-    ],
-    dateAdded: '2026-09-20'
+    id: 'PRJ-A01-2',
+    track: 'Track A',
+    title: 'Public Administration Mentorship & Executive Fellowship',
+    sector: 'Education and Youth Capacity Development',
+    leadMda: 'Public Service Institute of Nigeria (PSIN)',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-05',
+    dateAdded: '2026-12-05',
+    description: 'Structured inter-generational mentorship pairing young administrative officers with seasoned directors for policy drafting and executive leadership training.',
+    images: ['images/gallery_national_summit.jpg']
   },
+
+  // Sector 02: Health and Public Wellbeing (2 Projects)
   {
-    id: 'PRJ-003',
-    title: 'Primary Healthcare Electronic Registry & Service Delivery Track',
-    sector: 'Healthcare & Social Welfare',
+    id: 'PRJ-A02-1',
+    track: 'Track A',
+    title: 'Primary Healthcare Electronic Registry & Cold-Chain Track',
+    sector: 'Health and Public Wellbeing',
     leadMda: 'National Primary Health Care Development Agency (NPHCDA)',
-    status: 'planning',
-    statusLabel: 'Planning & Review',
-    targetBeneficiaries: '774 LGAs Nationwide',
-    budget: '₦95,000,000',
-    description: 'Modernizing vaccine cold-chain reporting and primary healthcare center tracking by mobilizing LGA youth health officers.',
-    images: [
-      'images/project_healthcare.jpg'
-    ],
-    dateAdded: '2026-09-28'
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-28',
+    dateAdded: '2026-09-28',
+    description: 'Strengthening vaccine cold-chain reporting and primary healthcare facility monitoring by mobilizing young health officers across local government areas.',
+    images: ['images/project_healthcare.jpg']
   },
   {
-    id: 'PRJ-004',
-    title: 'Public Service Transparency & Procurement Integrity Dashboard',
-    sector: 'Governance & Economy',
+    id: 'PRJ-A02-2',
+    track: 'Track A',
+    title: 'Civil Servant Preventive Wellness & Mental Health Drive',
+    sector: 'Health and Public Wellbeing',
+    leadMda: 'Federal Ministry of Health & Social Welfare',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-08-19',
+    dateAdded: '2026-08-19',
+    description: 'Nationwide workplace health screening, NHIA insurance sensitization, and occupational wellness clinics conducted for serving public officers.',
+    images: ['images/gallery_state_inauguration.jpg']
+  },
+
+  // Sector 03: Agriculture and Food Security (2 Projects)
+  {
+    id: 'PRJ-A03-1',
+    track: 'Track A',
+    title: 'Youth Agri-Tech Extension & Grain Logistics Cluster',
+    sector: 'Agriculture and Food Security',
+    leadMda: 'Federal Ministry of Agriculture & Food Security',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-20',
+    dateAdded: '2026-09-20',
+    description: 'Empowering young agricultural desk officers with satellite-guided crop monitoring, modern storage practices, and food distribution tracking.',
+    images: ['images/project_agritech.jpg']
+  },
+  {
+    id: 'PRJ-A03-2',
+    track: 'Track A',
+    title: 'Public Sector Agro-Allied Outgrower Cooperative',
+    sector: 'Agriculture and Food Security',
+    leadMda: 'National Agricultural Land Development Authority',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-24',
+    dateAdded: '2026-11-24',
+    description: 'Establishing regulated agro-processing and mechanized farming cooperatives for young civil servants across high-yield agricultural belts.',
+    images: ['images/project_agritech.jpg']
+  },
+
+  // Sector 04: ICT, Innovation and Digital Skills (2 Projects)
+  {
+    id: 'PRJ-A04-1',
+    track: 'Track A',
+    title: 'Civil Service AI & Paperless Workflow Modernization Pilot',
+    sector: 'ICT, Innovation and Digital Skills',
+    leadMda: 'Federal Ministry of Communications, Innovation & Digital Economy / NITDA',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-15',
+    dateAdded: '2026-09-15',
+    description: 'Pioneering electronic records management, automated inter-ministerial workflows, and collaborative paperless administration across MDAs.',
+    images: ['images/project_digital_office.jpg']
+  },
+  {
+    id: 'PRJ-A04-2',
+    track: 'Track A',
+    title: 'MDA Cybersecurity Readiness & Data Protection Clinic',
+    sector: 'ICT, Innovation and Digital Skills',
+    leadMda: 'Nigeria Data Protection Commission (NDPC)',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-12',
+    dateAdded: '2026-12-12',
+    description: 'Technical readiness workshops equipping ministry IT officers with cybersecurity hygiene and NDPA 2023 citizen data protection compliance.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+
+  // Sector 05: Governance and Civic Engagement (2 Projects)
+  {
+    id: 'PRJ-A05-1',
+    track: 'Track A',
+    title: 'Public Service Transparency & Procurement Integrity Portal',
+    sector: 'Governance and Civic Engagement',
     leadMda: 'Bureau of Public Procurement (BPP)',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: 'All Federal MDAs',
-    budget: '₦40,000,000',
-    description: 'An open-source procurement analytics dashboard managed by young procurement and finance officers to track contract delivery benchmarks.',
-    images: [
-      'images/project_governance.jpg'
-    ],
-    dateAdded: '2026-10-01'
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-01',
+    dateAdded: '2026-10-01',
+    description: 'Open-government procurement analytics and ethics monitoring led by young procurement and audit officers to strengthen institutional accountability.',
+    images: ['images/project_governance.jpg']
+  },
+  {
+    id: 'PRJ-A05-2',
+    track: 'Track A',
+    title: 'Local Council Open Budgeting & Citizen Townhall Series',
+    sector: 'Governance and Civic Engagement',
+    leadMda: 'Cross-Tier Governance Working Group',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-07-30',
+    dateAdded: '2026-07-30',
+    description: 'Participatory citizen consultation briefings connecting young local government officers with community stakeholders on service delivery priorities.',
+    images: ['images/gallery_national_summit.jpg']
+  },
+
+  // Sector 06: Energy, Environment and Climate Resilience (2 Projects)
+  {
+    id: 'PRJ-A06-1',
+    track: 'Track A',
+    title: 'Green Secretariat Solar Micro-Grid & Energy Audit',
+    sector: 'Energy, Environment and Climate Resilience',
+    leadMda: 'Rural Electrification Agency & Ministry of Power',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-28',
+    dateAdded: '2026-11-28',
+    description: 'Conducting public building energy efficiency audits and deploying clean solar backup systems across state and local government offices.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+  {
+    id: 'PRJ-A06-2',
+    track: 'Track A',
+    title: 'National Civil Service Tree Planting & Climate Resilience Drive',
+    sector: 'Energy, Environment and Climate Resilience',
+    leadMda: 'Federal Ministry of Environment',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-10',
+    dateAdded: '2026-10-10',
+    description: 'Coordinated urban afforestation, watershed protection, and environmental sanitation campaigns across vulnerable ecological zones.',
+    images: ['images/project_agritech.jpg']
+  },
+
+  // Sector 07: Industry, Entrepreneurship and Economic Empowerment (2 Projects)
+  {
+    id: 'PRJ-A07-1',
+    track: 'Track A',
+    title: 'MSME Regulatory Ease & One-Stop Trade Desk Reform',
+    sector: 'Industry, Entrepreneurship and Economic Empowerment',
+    leadMda: 'Federal Ministry of Industry, Trade & Investment',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-08',
+    dateAdded: '2026-10-08',
+    description: 'Streamlining business registration workflows and training young commercial desk officers on export documentation and MSME support.',
+    images: ['images/project_governance.jpg']
+  },
+  {
+    id: 'PRJ-A07-2',
+    track: 'Track A',
+    title: 'Young Civil Servants Financial Literacy & Cooperative Ventures',
+    sector: 'Industry, Entrepreneurship and Economic Empowerment',
+    leadMda: 'NCSYF Economic Empowerment Directorate',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-18',
+    dateAdded: '2026-12-18',
+    description: 'Structured investment literacy, lawful side-venture advisory, and thrift cooperative frameworks improving the economic resilience of young officers.',
+    images: ['images/african-youth-civil-servants.jpg']
+  },
+
+  // Track B: State Chapter Projects (6 Seeded State Chapter Projects)
+  {
+    id: 'PRJ-B01',
+    track: 'Track B',
+    title: 'Federal Archives Digital Indexing',
+    sector: 'Track B: FCT (Abuja)',
+    stateChapter: 'FCT (Abuja)',
+    leadMda: 'FCT (Abuja)',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-04',
+    dateAdded: '2026-10-04',
+    description: 'Digitization and structured indexing of policy circulars and historical service records across 14 Federal Ministries in Abuja.',
+    images: ['images/project_digital_office.jpg']
+  },
+  {
+    id: 'PRJ-B02',
+    track: 'Track B',
+    title: 'Citizens\' Service Experience Feedback Lab',
+    sector: 'Track B: Lagos',
+    stateChapter: 'Lagos',
+    leadMda: 'Lagos',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-22',
+    dateAdded: '2026-09-22',
+    description: 'Deploying QR-enabled citizen feedback terminals across state licensing and public service desks to measure and improve responsiveness.',
+    images: ['images/gallery_state_inauguration.jpg']
+  },
+  {
+    id: 'PRJ-B03',
+    track: 'Track B',
+    title: 'LGA Records Modernization Workshop',
+    sector: 'Track B: Kano',
+    stateChapter: 'Kano',
+    leadMda: 'Kano',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-12',
+    dateAdded: '2026-10-12',
+    description: 'Capacity-building workshops for local government council officers across 44 LGAs on computerized filing and revenue documentation.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+  {
+    id: 'PRJ-B04',
+    track: 'Track B',
+    title: 'Coastal Environmental Sanitation Corps',
+    sector: 'Track B: Rivers',
+    stateChapter: 'Rivers',
+    leadMda: 'Rivers',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-08-25',
+    dateAdded: '2026-08-25',
+    description: 'Youth civil servant environmental sanitation and mangrove restoration drive executed with the Rivers State Ministry of Environment.',
+    images: ['images/project_agritech.jpg']
+  },
+  {
+    id: 'PRJ-B05',
+    track: 'Track B',
+    title: 'Rural Primary Health Supply Monitoring',
+    sector: 'Track B: Enugu',
+    stateChapter: 'Enugu',
+    leadMda: 'Enugu',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-19',
+    dateAdded: '2026-10-19',
+    description: 'Supply-chain tracking for rural primary health centers across Enugu State to prevent essential medicine stockouts.',
+    images: ['images/project_healthcare.jpg']
+  },
+  {
+    id: 'PRJ-B06',
+    track: 'Track B',
+    title: 'Agro-Allied Civil Servants Cooperative',
+    sector: 'Track B: Oyo',
+    stateChapter: 'Oyo',
+    leadMda: 'Oyo',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-30',
+    dateAdded: '2026-11-30',
+    description: 'Establishing mechanized cassava and maize farming clusters for young civil servants in Oyo State to boost food sufficiency.',
+    images: ['images/project_agritech.jpg']
   }
 ];
 
 let activeGalleryImages = [];
 let activeGalleryIndex = 0;
+let activeOpenSectorCode = null;
+let trackASectorsBound = false;
 
 function resolvePublicMediaUrl(url) {
   if (!url || typeof url !== 'string') return 'images/project_digital_office.jpg';
@@ -1276,149 +1510,262 @@ function resolvePublicMediaUrl(url) {
   return url.replace(/^(\.\.\/|\.\/)+/, '');
 }
 
+function escapeProjectHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getNormalizedProjectStatusMeta(status) {
+  const s = String(status || '').trim().toLowerCase();
+  if (s === 'completed') {
+    return { key: 'completed', label: 'Completed', cssClass: 'track-project-status--completed' };
+  }
+  if (s === 'upcoming' || s === 'planning') {
+    return { key: 'upcoming', label: 'Upcoming', cssClass: 'track-project-status--upcoming' };
+  }
+  return { key: 'ongoing', label: 'Ongoing', cssClass: 'track-project-status--ongoing' };
+}
+
+function formatProjectDisplayDate(rawDate) {
+  if (!rawDate) return '2026';
+  const str = String(rawDate).trim();
+  const parsed = new Date(str.length === 10 ? `${str}T00:00:00` : str);
+  if (isNaN(parsed.getTime())) return str;
+  return parsed.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function reconcileTrackProjectsList(parsed) {
+  if (!Array.isArray(parsed) || !parsed.length) return [...DEFAULT_SITE_PROJECTS];
+
+  const legacyDemoIds = new Set(['PRJ-001', 'PRJ-002', 'PRJ-003', 'PRJ-004']);
+  const hasV2TrackSeeds = parsed.some(p => p && typeof p.id === 'string' && (p.id.startsWith('PRJ-A') || p.id.startsWith('PRJ-B')));
+
+  let result = parsed.filter(p => p && p.id);
+  if (!hasV2TrackSeeds) {
+    // Keep any custom admin-uploaded projects while replacing the 4 old v1 demo placeholders with the 20 Track A & B projects
+    const customProjects = result.filter(p => !legacyDemoIds.has(p.id));
+    result = [...customProjects, ...DEFAULT_SITE_PROJECTS];
+  }
+
+  result.forEach(p => {
+    const defaultProj = DEFAULT_SITE_PROJECTS.find(s => s.id === p.id);
+    if (defaultProj && (!p.images || !Array.isArray(p.images) || !p.images.length)) {
+      p.images = [...defaultProj.images];
+    }
+    if (!p.images || !Array.isArray(p.images) || !p.images.length) {
+      p.images = ['images/project_digital_office.jpg'];
+    }
+    if (!p.track) {
+      p.track = String(p.sector || '').startsWith('Track B:') || (p.stateChapter && p.stateChapter.trim()) ? 'Track B' : 'Track A';
+    }
+    if (p.track === 'Track B' && !p.stateChapter) {
+      p.stateChapter = String(p.sector || '').replace(/^Track B:\s*/i, '').trim() || p.leadMda || 'State Chapter';
+    }
+  });
+
+  return result;
+}
+
 function getSiteProjects() {
   const data = localStorage.getItem('ncsyf_admin_projects');
   if (data) {
     try {
       const parsed = JSON.parse(data);
       if (Array.isArray(parsed) && parsed.length) {
-        // Auto-heal: Ensure all stored projects have valid image arrays
-        let updated = false;
-        parsed.forEach(p => {
-          const defaultProj = DEFAULT_SITE_PROJECTS.find(s => s.id === p.id);
-          if (defaultProj && (!p.images || !Array.isArray(p.images) || !p.images.length)) {
-            p.images = defaultProj.images;
-            updated = true;
-          }
-          if (!p.images || !Array.isArray(p.images) || !p.images.length) {
-            p.images = ['images/project_digital_office.jpg'];
-            updated = true;
-          }
-        });
-        if (updated) {
-          try { localStorage.setItem('ncsyf_admin_projects', JSON.stringify(parsed)); } catch (e) {}
-        }
-        return parsed;
+        const reconciled = reconcileTrackProjectsList(parsed);
+        try { localStorage.setItem('ncsyf_admin_projects', JSON.stringify(reconciled)); } catch (e) {}
+        return reconciled;
       }
     } catch (e) {}
   }
-  return DEFAULT_SITE_PROJECTS;
+  return [...DEFAULT_SITE_PROJECTS];
+}
+
+function buildTrackProjectCardHtml(p, includeStateChapter) {
+  const validImages = (p.images && Array.isArray(p.images))
+    ? p.images.filter(img => typeof img === 'string' && img.trim().length > 0).map(img => resolvePublicMediaUrl(img))
+    : [];
+  const coverImg = validImages.length > 0 ? validImages[0] : 'images/project_digital_office.jpg';
+  const statusMeta = getNormalizedProjectStatusMeta(p.status);
+  const displayDate = formatProjectDisplayDate(p.projectDate || p.dateAdded);
+  const rawChapter = p.stateChapter || String(p.sector || '').replace(/^Track B:\s*/i, '').trim() || 'State Chapter';
+  const chapterLabel = /chapter/i.test(rawChapter) ? rawChapter : `${rawChapter} Chapter`;
+
+  return `
+    <article class="track-project-card" data-project-id="${escapeProjectHtml(p.id)}">
+      <div class="track-project-card__media">
+        <img src="${escapeProjectHtml(coverImg)}" alt="${escapeProjectHtml(p.title)}" loading="lazy" onerror="this.onerror=null;this.src='images/project_digital_office.jpg';">
+      </div>
+      <div class="track-project-card__body">
+        ${includeStateChapter ? `
+          <span class="track-project-chapter-badge">
+            <i data-lucide="map-pin" style="width: 13px; height: 13px;"></i>
+            <span>${escapeProjectHtml(chapterLabel)}</span>
+          </span>
+        ` : ''}
+        <div class="track-project-card__meta-top">
+          <span class="track-project-status ${statusMeta.cssClass}">● ${escapeProjectHtml(statusMeta.label)}</span>
+          <span class="track-project-date">
+            <i data-lucide="calendar" style="width: 13px; height: 13px;"></i>
+            <span>${escapeProjectHtml(displayDate)}</span>
+          </span>
+        </div>
+        <h3 class="track-project-card__title">${escapeProjectHtml(p.title)}</h3>
+        <p class="track-project-card__desc">${escapeProjectHtml(p.description)}</p>
+      </div>
+    </article>
+  `;
 }
 
 function initDynamicProjects() {
-  const grid = document.getElementById('dynamicProjectsGrid');
-  if (!grid) return;
+  const sectorsGrid = document.getElementById('trackASectorsGrid');
+  const trackBGrid = document.getElementById('trackBProjectsGrid');
+  if (!sectorsGrid && !trackBGrid) return;
 
   const projects = getSiteProjects();
-  let currentFilter = 'all';
 
-  const sectorFallbackImages = {
-    'Technology & Innovation': 'images/project_digital_office.jpg',
-    'Agriculture & Food Security': 'images/project_agritech.jpg',
-    'Healthcare & Social Welfare': 'images/project_healthcare.jpg',
-    'Governance & Economy': 'images/project_governance.jpg',
-    'Education & Leadership': 'images/african-youth-civil-servants.jpg',
-    'Education & Capacity Building': 'images/african-youth-civil-servants.jpg',
-    'Energy & Climate Action': 'images/gallery_digital_training.jpg'
-  };
+  // 1. Populate & Bind Track A Sector Drawers
+  if (sectorsGrid) {
+    const legacySectorMap = {
+      'technology & innovation': 'ICT, Innovation and Digital Skills',
+      'agriculture & food security': 'Agriculture and Food Security',
+      'healthcare & social welfare': 'Health and Public Wellbeing',
+      'governance & economy': 'Governance and Civic Engagement',
+      'education & leadership': 'Education and Youth Capacity Development',
+      'education & capacity building': 'Education and Youth Capacity Development',
+      'energy & climate action': 'Energy, Environment and Climate Resilience'
+    };
 
-  function renderProjectsCards() {
-    const filtered = currentFilter === 'all'
-      ? projects
-      : projects.filter(p => {
-          const sec = (p.sector || '').toLowerCase();
-          const tit = (p.title || '').toLowerCase();
-          const target = currentFilter.toLowerCase();
-          return sec.includes(target) || tit.includes(target);
-        });
-
-    if (!filtered.length) {
-      grid.innerHTML = `
-        <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: var(--color-white); border-radius: var(--radius-xl); border: 1px dashed var(--color-light-gray);">
-          <div style="font-size: 2.4rem; margin-bottom: 12px; color: var(--color-gray);">${typeof getIconSvg === 'function' ? getIconSvg('layers', { size: 40 }) : '📁'}</div>
-          <h4 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: 6px;">No Initiatives Found in this Category</h4>
-          <p style="font-size: var(--fs-sm); color: var(--color-gray); margin-bottom: 0;">New initiatives and active projects in this sector will appear here as they are registered.</p>
-        </div>
-      `;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(p => {
-      const validImages = (p.images && Array.isArray(p.images))
-        ? p.images.filter(img => typeof img === 'string' && img.trim().length > 0).map(img => resolvePublicMediaUrl(img))
-        : [];
-      const fallbackImg = sectorFallbackImages[p.sector] || 'images/project_digital_office.jpg';
-      const coverImg = validImages.length > 0 ? validImages[0] : fallbackImg;
-      const imgCount = validImages.length > 0 ? validImages.length : 1;
-      const isActive = p.status === 'active';
-      const statusClass = isActive ? 'active' : (p.status === 'completed' ? 'completed' : 'planning');
-      const statusText = isActive ? '● Active' : (p.status === 'completed' ? '● Completed' : '● Planning');
-
-      return `
-        <div class="project-card-interactive" data-project-id="${p.id}" tabindex="0" role="button" aria-label="View project ${p.title}">
-          <div class="project-card-interactive__media">
-            <img src="${coverImg}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src='images/project_digital_office.jpg';">
-            <div class="project-card-interactive__badge-count">
-              ${typeof getIconSvg === 'function' ? getIconSvg('image', { size: 13 }) : '📷'}
-              <span>${imgCount} photo${imgCount === 1 ? '' : 's'}</span>
-            </div>
-          </div>
-          <div class="project-card-interactive__body">
-            <div class="project-card-interactive__header">
-              <span class="project-card-interactive__sector">${p.sector || 'Public Service'}</span>
-              <span class="project-card-interactive__status ${statusClass}">${statusText}</span>
-            </div>
-            <h3 class="project-card-interactive__title">${p.title}</h3>
-            <div class="project-card-interactive__agency">
-              ${typeof getIconSvg === 'function' ? getIconSvg('landmark', { size: 14 }) : '🏛️'}
-              <span>${p.leadMda || 'National Secretariat'}</span>
-            </div>
-            <p class="project-card-interactive__desc">${p.description}</p>
-            <div class="project-card-interactive__footer">
-              <span style="font-size: var(--fs-xs); color: var(--color-gray); font-weight: 600;">
-                ${p.targetBeneficiaries || 'Young Public Servants'}
-              </span>
-              <button type="button" class="btn btn--outline btn--sm" style="pointer-events: none;">
-                <span>View Gallery &amp; Details →</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    // Wire click to open gallery modal
-    grid.querySelectorAll('.project-card-interactive').forEach(card => {
-      card.addEventListener('click', () => {
-        const pid = card.getAttribute('data-project-id');
-        openProjectDetailModal(pid);
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const pid = card.getAttribute('data-project-id');
-          openProjectDetailModal(pid);
-        }
-      });
+    const trackAProjects = projects.filter(p => {
+      const isB = p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
+      return !isB;
     });
 
-    if (typeof refreshIcons === 'function') {
-      refreshIcons(grid);
+    const sectorCards = sectorsGrid.querySelectorAll('.sector-card[data-sector-code]');
+
+    function renderSectorDrawer(code) {
+      const card = sectorsGrid.querySelector(`.sector-card[data-sector-code="${code}"]`);
+      const drawer = document.getElementById(`sectorProjectsDrawer-${code}`);
+      if (!card || !drawer) return;
+
+      const sectorName = card.getAttribute('data-sector-name') || '';
+      const matching = trackAProjects.filter(p => {
+        const rawSec = String(p.sector || '').trim();
+        const mappedSec = legacySectorMap[rawSec.toLowerCase()] || rawSec;
+        return mappedSec.toLowerCase() === sectorName.toLowerCase();
+      });
+
+      drawer.innerHTML = `
+        <div class="sector-projects-drawer__header">
+          <div>
+            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-accent-dark); text-transform: uppercase; letter-spacing: 1.5px;">National Priority Sector ${escapeProjectHtml(code)}</span>
+            <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin: 4px 0 0;">${escapeProjectHtml(sectorName)}</h3>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" data-close-sector-drawer="${escapeProjectHtml(code)}" style="padding: 8px 16px;">
+            <span>Close</span>
+          </button>
+        </div>
+        ${matching.length ? `
+          <div class="sector-projects-drawer__grid">
+            ${matching.map(proj => buildTrackProjectCardHtml(proj, false)).join('')}
+          </div>
+        ` : `
+          <p style="color: var(--color-gray); margin-bottom: 0;">No projects have been published under this sector yet.</p>
+        `}
+      `;
+
+      const closeBtn = drawer.querySelector(`[data-close-sector-drawer="${code}"]`);
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleSectorDrawer(code, true);
+        });
+      }
+
+      if (typeof refreshIcons === 'function') {
+        refreshIcons(drawer);
+      }
+    }
+
+    function toggleSectorDrawer(code, forceClose = false) {
+      const targetCard = sectorsGrid.querySelector(`.sector-card[data-sector-code="${code}"]`);
+      const targetDrawer = document.getElementById(`sectorProjectsDrawer-${code}`);
+      if (!targetCard || !targetDrawer) return;
+
+      const isCurrentlyOpen = activeOpenSectorCode === code && targetDrawer.classList.contains('is-open');
+
+      // Close all drawers
+      sectorsGrid.querySelectorAll('.sector-card[data-sector-code]').forEach(c => {
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-expanded', 'false');
+      });
+      sectorsGrid.querySelectorAll('.sector-projects-drawer').forEach(d => {
+        d.classList.remove('is-open');
+      });
+
+      if (isCurrentlyOpen || forceClose) {
+        activeOpenSectorCode = null;
+        return;
+      }
+
+      activeOpenSectorCode = code;
+      targetCard.classList.add('is-selected');
+      targetCard.setAttribute('aria-expanded', 'true');
+      renderSectorDrawer(code);
+      targetDrawer.classList.add('is-open');
+    }
+
+    // Re-render all drawers in case data updated from Supabase
+    sectorCards.forEach(card => {
+      const code = card.getAttribute('data-sector-code');
+      renderSectorDrawer(code);
+      if (activeOpenSectorCode === code) {
+        card.classList.add('is-selected');
+        card.setAttribute('aria-expanded', 'true');
+        const dr = document.getElementById(`sectorProjectsDrawer-${code}`);
+        if (dr) dr.classList.add('is-open');
+      }
+    });
+
+    if (!trackASectorsBound) {
+      trackASectorsBound = true;
+      sectorCards.forEach(card => {
+        const code = card.getAttribute('data-sector-code');
+        card.addEventListener('click', () => toggleSectorDrawer(code));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleSectorDrawer(code);
+          }
+        });
+      });
     }
   }
 
-  // Filter pills on projects.html
-  const filterPills = document.querySelectorAll('#projectSectorFilterBar .media-filter-pill');
-  filterPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      filterPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      currentFilter = pill.getAttribute('data-project-filter') || 'all';
-      renderProjectsCards();
+  // 2. Populate Track B State Chapter Projects Grid
+  if (trackBGrid) {
+    const trackBProjects = projects.filter(p => {
+      return p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
     });
-  });
 
-  renderProjectsCards();
+    if (!trackBProjects.length) {
+      trackBGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 42px 20px; background: var(--color-white); border-radius: var(--radius-xl); border: 1px dashed var(--color-light-gray);">
+          <p style="color: var(--color-gray); margin-bottom: 0;">State Chapter Track B projects will appear here once uploaded on the Admin Portal.</p>
+        </div>
+      `;
+    } else {
+      trackBGrid.innerHTML = trackBProjects.map(p => buildTrackProjectCardHtml(p, true)).join('');
+      if (typeof refreshIcons === 'function') {
+        refreshIcons(trackBGrid);
+      }
+    }
+  }
 }
 
 function openProjectDetailModal(projectId) {
@@ -2327,7 +2674,7 @@ async function updateNavbarAuthState() {
     } else {
       container.innerHTML = `
         <button class="btn btn--green-gradient btn--sm" data-open-signin type="button">
-          <span>Sign In</span>
+          <span>Member Portal</span>
         </button>
       `;
 
@@ -2410,8 +2757,9 @@ async function syncPublicContentFromSupabaseCloud() {
     if (window.NCSYF_DB.projects && typeof window.NCSYF_DB.projects.getAll === 'function') {
       window.NCSYF_DB.projects.getAll().then(cloudProjects => {
         if (Array.isArray(cloudProjects) && cloudProjects.length > 0) {
-          const grid = document.getElementById('dynamicProjectsGrid');
-          if (grid) initDynamicProjects();
+          if (document.getElementById('trackASectorsGrid') || document.getElementById('trackBProjectsGrid')) {
+            initDynamicProjects();
+          }
         }
       }).catch(() => {});
     }

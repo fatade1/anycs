@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=2.4">
+  <link rel="stylesheet" href="css/styles.css?v=3.8">
 
   <!-- JSON-LD Breadcrumbs -->
   <script type="application/ld+json">
@@ -82,7 +82,7 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="index.html" class="navbar__logo" aria-label="NCSYF — Nigeria Civil Service Youths' Forum Home">
-        <img src="images/logo.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="navbar__logo-img">
+        <img src="images/logo-full.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="navbar__logo-img">
       </a>
       <div class="navbar__links" id="navLinks">
         <a href="index.html" class="navbar__link">Home</a>
@@ -90,7 +90,7 @@
         <!-- About Us Dropdown -->
         <div class="navbar__dropdown">
           <button class="navbar__dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-            About Us
+            About NCSYF
             <svg class="navbar__dropdown-chevron" viewBox="0 0 20 20">
               <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
             </svg>
@@ -158,7 +158,7 @@
         <!-- Projects Dropdown -->
         <div class="navbar__dropdown">
           <button class="navbar__dropdown-toggle active" aria-expanded="false" aria-haspopup="true">
-            Projects
+            Our Projects
             <svg class="navbar__dropdown-chevron" viewBox="0 0 20 20">
               <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
             </svg>
@@ -224,7 +224,7 @@
 
         <div class="navbar__cta">
           <button class="btn btn--green-gradient btn--sm" data-open-signin>
-            <span>Sign In</span>
+            <span>Member Portal</span>
           </button>
         </div>
       </div>
@@ -246,39 +246,6 @@
     </div>
   </section>
 
-  <!-- Live National Priority Initiatives (Connected with Admin Updates) -->
-  <section class="section" id="active-initiatives" style="padding-bottom: var(--space-xl);">
-    <div class="container">
-      <div class="track-header-card fade-in" style="background: linear-gradient(135deg, #0F4530 0%, #092B1E 100%); border: 1px solid rgba(233, 206, 116, 0.35); box-shadow: 0 16px 40px rgba(15, 69, 48, 0.2);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: var(--space-sm);">
-          <span class="hero__badge-pill" style="color: var(--color-accent); border-color: rgba(233, 206, 116, 0.35); background: rgba(233, 206, 116, 0.12); margin-bottom: 0;">
-            Live Portfolio Updates • Multi-Picture Galleries
-          </span>
-          <span style="font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.88); font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-            <i data-lucide="radio" style="width: 14px; height: 14px; color: #22C55E;"></i> Live National Coordination Track
-          </span>
-        </div>
-        <h2 style="color: #FFFFFF; font-size: var(--fs-3xl); margin-top: var(--space-xs); margin-bottom: var(--space-xs);">Active National Priority Initiatives</h2>
-        <p style="font-size: 1.12rem; max-width: 880px; line-height: 1.8; color: rgba(255, 255, 255, 0.92); margin-bottom: 0;">
-          Explore our signature nationwide reform projects across Federal, State, and LGA ministries. Click any initiative below to open its <strong>full dossier, implementation milestones, and multi-photo gallery</strong>.
-        </p>
-      </div>
-
-      <!-- Sector Filter Pills for Live Initiatives -->
-      <div class="media-gallery-filter-bar" id="projectSectorFilterBar" style="margin-top: var(--space-xl); margin-bottom: var(--space-xl);">
-        <button type="button" class="media-filter-pill active" data-project-filter="all">All Initiatives</button>
-        <button type="button" class="media-filter-pill" data-project-filter="Technology & Innovation">Technology &amp; Innovation</button>
-        <button type="button" class="media-filter-pill" data-project-filter="Agriculture & Food Security">Agriculture &amp; Food</button>
-        <button type="button" class="media-filter-pill" data-project-filter="Healthcare & Social Welfare">Healthcare &amp; Social</button>
-        <button type="button" class="media-filter-pill" data-project-filter="Governance & Economy">Governance &amp; Economy</button>
-      </div>
-
-      <div class="grid grid--2" id="dynamicProjectsGrid" style="gap: var(--space-xl);">
-        <!-- Synchronized dynamically via main.js from localStorage (ncsyf_admin_projects) -->
-      </div>
-    </div>
-  </section>
-
   <!-- Track A: By Sector (Thematic, Multi-State) -->
   <section class="section" id="track-a">
     <div class="container">
@@ -287,110 +254,75 @@
           Track A • Thematic National Framework
         </span>
         <h2>Track A – By Sector (Thematic, Multi-State)</h2>
-        <p style="font-size: 1.15rem; max-width: 880px; line-height: 1.85;">
-          Sector projects are thematic and may run across multiple states simultaneously. The <strong>seven national sectors</strong> harness multi-disciplinary youth task forces from federal, state, and local agencies to drive systemic modernization.
+        <p style="font-size: 1.125rem; max-width: 880px; line-height: 1.8; margin-bottom: 0;">
+          Sector projects are thematic and run across multiple states simultaneously. Select any of the <strong>seven national priority sectors</strong> below to explore its active, upcoming, and completed project cards.
         </p>
       </div>
 
-      <!-- 7 National Sectors Grid -->
-      <div class="sector-grid" style="margin-top: var(--space-3xl);">
+      <!-- 7 National Priority Sectors Grid (Click any Sector Card to view its Project Cards underneath) -->
+      <div class="sector-grid" id="trackASectorsGrid" style="margin-top: var(--space-3xl);">
 
-        <!-- Sector 1 -->
-        <div class="sector-card fade-in" data-sector="education">
+        <!-- Sector 01 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="01" data-sector-name="Education and Youth Capacity Development">
           <span class="sector-card__badge">National Priority Sector 01</span>
           <div class="sector-card__icon"><i data-lucide="graduation-cap"></i></div>
           <h3 class="sector-card__title">Education and Youth Capacity Development</h3>
-          <p class="sector-card__desc">
-            Modernizing civil service onboarding curricula, structured administrative apprenticeships, and digital literacy bootcamps across state and federal secretariats.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> FCT, Lagos, Kano, Enugu, Oyo, Rivers
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-01" data-drawer-sector="Education and Youth Capacity Development"></div>
 
-        <!-- Sector 2 -->
-        <div class="sector-card fade-in" data-sector="health">
+        <!-- Sector 02 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="02" data-sector-name="Health and Public Wellbeing">
           <span class="sector-card__badge">National Priority Sector 02</span>
           <div class="sector-card__icon"><i data-lucide="heart-pulse"></i></div>
           <h3 class="sector-card__title">Health and Public Wellbeing</h3>
-          <p class="sector-card__desc">
-            Strengthening primary healthcare management in local government areas, civil servant wellness programs, health insurance sensitization, and medical outreach.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> Multi-State Primary Health Care Boards
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-02" data-drawer-sector="Health and Public Wellbeing"></div>
 
-        <!-- Sector 3 -->
-        <div class="sector-card fade-in" data-sector="agriculture">
+        <!-- Sector 03 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="03" data-sector-name="Agriculture and Food Security">
           <span class="sector-card__badge">National Priority Sector 03</span>
           <div class="sector-card__icon"><i data-lucide="sprout"></i></div>
           <h3 class="sector-card__title">Agriculture and Food Security</h3>
-          <p class="sector-card__desc">
-            Empowering young civil servants with agricultural cooperatives, agro-allied value chains, modern storage practices, and food distribution monitoring.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> Benue, Niger, Kaduna, Oyo, Kebbi, Cross River
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-03" data-drawer-sector="Agriculture and Food Security"></div>
 
-        <!-- Sector 4 -->
-        <div class="sector-card fade-in" data-sector="ict">
+        <!-- Sector 04 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="04" data-sector-name="ICT, Innovation and Digital Skills">
           <span class="sector-card__badge">National Priority Sector 04</span>
           <div class="sector-card__icon"><i data-lucide="laptop"></i></div>
           <h3 class="sector-card__title">ICT, Innovation and Digital Skills</h3>
-          <p class="sector-card__desc">
-            Pioneering GovTech tools, electronic records management, cybersecurity readiness, and automated workflow solutions for public agencies.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> National Digital Taskforce (36 States + FCT)
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-04" data-drawer-sector="ICT, Innovation and Digital Skills"></div>
 
-        <!-- Sector 5 -->
-        <div class="sector-card fade-in" data-sector="governance">
+        <!-- Sector 05 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="05" data-sector-name="Governance and Civic Engagement">
           <span class="sector-card__badge">National Priority Sector 05</span>
           <div class="sector-card__icon"><i data-lucide="scale"></i></div>
           <h3 class="sector-card__title">Governance and Civic Engagement</h3>
-          <p class="sector-card__desc">
-            Deepening institutional transparency, ethics training, open budgeting initiatives, and public consultation townhalls across local councils.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> Cross-Tier Governance Working Group
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-05" data-drawer-sector="Governance and Civic Engagement"></div>
 
-        <!-- Sector 6 -->
-        <div class="sector-card fade-in" data-sector="energy">
+        <!-- Sector 06 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="06" data-sector-name="Energy, Environment and Climate Resilience">
           <span class="sector-card__badge">National Priority Sector 06</span>
           <div class="sector-card__icon"><i data-lucide="zap"></i></div>
           <h3 class="sector-card__title">Energy, Environment and Climate Resilience</h3>
-          <p class="sector-card__desc">
-            Deploying renewable energy mini-grids in government facilities, environmental sanitation drives, tree planting, and climate adaptation frameworks.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> Rivers, Delta, Borno, Sokoto, Lagos, Plateau
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-06" data-drawer-sector="Energy, Environment and Climate Resilience"></div>
 
-        <!-- Sector 7 -->
-        <div class="sector-card fade-in" data-sector="industry">
+        <!-- Sector 07 -->
+        <div class="sector-card fade-in" role="button" tabindex="0" aria-expanded="false" data-sector-code="07" data-sector-name="Industry, Entrepreneurship and Economic Empowerment">
           <span class="sector-card__badge">National Priority Sector 07</span>
           <div class="sector-card__icon"><i data-lucide="briefcase"></i></div>
           <h3 class="sector-card__title">Industry, Entrepreneurship and Economic Empowerment</h3>
-          <p class="sector-card__desc">
-            Facilitating MSME regulatory ease, export documentation training for trade officers, and financial literacy programs for public sector staff.
-          </p>
-          <div style="margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--color-light-gray); font-size: var(--fs-xs); color: var(--color-gray);">
-            <strong>Participating States:</strong> All 6 Geopolitical Zones
-          </div>
         </div>
+        <div class="sector-projects-drawer" id="sectorProjectsDrawer-07" data-drawer-sector="Industry, Entrepreneurship and Economic Empowerment"></div>
 
       </div>
     </div>
   </section>
 
-  <!-- Track B: By State (Locally scoped) -->
+  <!-- Track B: By State (Locally Scoped) -->
   <section class="section section--gray" id="track-b">
     <div class="container">
       <div class="text-center fade-in">
@@ -399,96 +331,9 @@
         <p class="subtitle">State-track projects are locally scoped and owned by a <strong>State Chapter plus the FCT</strong>.</p>
       </div>
 
-      <div class="grid grid--3" style="margin-top: var(--space-3xl);">
-        <!-- State Project 1: FCT Abuja -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-primary);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">FCT Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">Federal Archives Digital Indexing</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Voluntary digitization of policy circulars and service records across 14 Federal Ministries in the Abuja Central Business District.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: FCT Young Administrative Officers Squad
-          </div>
-        </div>
-
-        <!-- State Project 2: Lagos State -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-accent);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">Lagos State Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">Citizens' Service Experience Feedback Lab</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Deploying QR code citizen feedback points across state vehicle licensing and registration offices to evaluate civil service responsiveness.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: Lagos State Public Service Chapter
-          </div>
-        </div>
-
-        <!-- State Project 3: Kano State -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-primary);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">Kano State Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">LGA Records Modernization</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Structured training workshops for local government council officers across 44 LGAs in revenue documentation and computerized filing.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: Kano Chapter LGA Working Group
-          </div>
-        </div>
-
-        <!-- State Project 4: Rivers State -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-accent);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">Rivers State Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">Coastal Environmental Sanitation Corps</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Youth civil servant volunteer sanitation and tree planting drive in collaboration with the Rivers State Ministry of Environment.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: Rivers State Chapter Green Initiative
-          </div>
-        </div>
-
-        <!-- State Project 5: Enugu State -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-primary);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">Enugu State Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">Rural Health Outreach Liaison</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Voluntary supply-chain monitoring for primary health centers across rural communities to reduce pharmaceutical delivery stockouts.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: Enugu State Healthcare Taskforce
-          </div>
-        </div>
-
-        <!-- State Project 6: Oyo State -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 4px solid var(--color-accent);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
-            <span style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); background: var(--color-primary-subtle); padding: 2px 8px; border-radius: 4px;">Oyo State Chapter</span>
-            <span style="font-size: var(--fs-xs); color: var(--color-accent-dark); font-weight: 700;">● Active</span>
-          </div>
-          <h3 style="font-size: var(--fs-lg); color: var(--color-dark); margin-bottom: var(--space-xs);">Agro-Allied Civil Servants Cooperative</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.7;">
-            Establishing structured maize and cassava farming clusters for young civil servants in Ibadan to improve secondary food sufficiency.
-          </p>
-          <div style="font-size: var(--fs-xs); color: var(--color-gray); margin-top: var(--space-md);">
-            Lead: Oyo Chapter Agro-Allied Council
-          </div>
-        </div>
+      <!-- Dynamic Track B Projects Grid (Synchronized with Admin Dashboard & Supabase) -->
+      <div class="track-b-projects-grid" id="trackBProjectsGrid" style="margin-top: var(--space-3xl);">
+        <!-- Populated dynamically via js/main.js -->
       </div>
     </div>
   </section>
@@ -510,7 +355,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo-link" style="display: inline-block; margin-bottom: var(--space-md);" aria-label="NCSYF Home">
-            <img src="images/logo.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="footer__logo-img" loading="lazy" width="180" height="50">
+            <img src="images/logo-full.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="footer__logo-img" loading="lazy" width="280" height="39">
           </a>
           <p>
             <strong>Nigeria Civil Service Youths' Forum (NCSYF)</strong> — promoting excellence, innovation, integrity and transformative leadership across the Federal, States and Local Government Councils Public Service of Nigeria.
@@ -557,7 +402,7 @@
       <button class="modal-close-btn" aria-label="Close dialog"><i data-lucide="x"></i></button>
       <div id="authMainSection">
         <div class="modal-brand">
-          <img src="images/logo.png" alt="NCSYF Logo" class="modal-brand__logo">
+          <img src="images/logo-full.png" alt="NCSYF Logo" class="modal-brand__logo">
           <h3>Member Portal</h3>
           <p>Sign in to access your member dashboard and chapter initiatives</p>
         </div>
@@ -683,10 +528,10 @@
   <script src="js/lucide.min.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/supabase.min.js"></script>
-  <script src="js/supabase-env.js?v=3.6"></script>
-  <script src="js/supabase-config.js?v=3.6"></script>
-  <script src="js/supabase-db.js?v=3.6"></script>
-  <script src="js/auth-service.js?v=3.6"></script>
-  <script src="js/main.js?v=3.6"></script>
+  <script src="js/supabase-env.js?v=3.8"></script>
+  <script src="js/supabase-config.js?v=3.8"></script>
+  <script src="js/supabase-db.js?v=3.8"></script>
+  <script src="js/auth-service.js?v=3.8"></script>
+  <script src="js/main.js?v=3.8"></script>
 </body>
 </html>

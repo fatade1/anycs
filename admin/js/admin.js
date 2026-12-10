@@ -94,66 +94,279 @@ const SEED_ADMIN_USERS = [
 const SEED_MEMBERS = [];
 
 const SEED_PROJECTS = [
+  // Sector 01: Education and Youth Capacity Development (2 Projects)
   {
-    id: 'PRJ-001',
-    title: 'Civil Service AI & Digital Paperless Workflow Pilot',
-    sector: 'Technology & Innovation',
-    leadMda: 'Federal Ministry of Communications, Innovation & Digital Economy / NITDA',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: '15,000+ Young Public Servants',
-    budget: '₦85,000,000',
-    description: 'A nationwide transformation program training serving youths in MDAs on digital records management, workflow automation, and collaborative paperless administration.',
-    images: [
-      'images/project_digital_office.jpg',
-      'images/african-youth-civil-servants.jpg'
-    ],
-    dateAdded: '2026-09-15'
+    id: 'PRJ-A01-1',
+    track: 'Track A',
+    title: 'Civil Service Digital Literacy & Onboarding Bootcamp',
+    sector: 'Education and Youth Capacity Development',
+    leadMda: 'Office of the Head of Civil Service of the Federation (OHCSF)',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-15',
+    dateAdded: '2026-10-15',
+    description: 'Modernizing civil service onboarding curricula and delivering hands-on administrative and digital literacy bootcamps across federal and state secretariats.',
+    images: ['images/african-youth-civil-servants.jpg']
   },
   {
-    id: 'PRJ-002',
-    title: 'Youth Agri-Tech Public Service Cluster (FMAFS)',
-    sector: 'Agriculture & Food Security',
-    leadMda: 'Federal Ministry of Agriculture & Food Security',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: '36 State Chapters & FCT',
-    budget: '₦120,000,000',
-    description: 'Empowering young desk officers and agricultural extension public servants with satellite-guided crop monitoring and grain reserve logistics tracking systems.',
-    images: [
-      'images/project_agritech.jpg'
-    ],
-    dateAdded: '2026-09-20'
+    id: 'PRJ-A01-2',
+    track: 'Track A',
+    title: 'Public Administration Mentorship & Executive Fellowship',
+    sector: 'Education and Youth Capacity Development',
+    leadMda: 'Public Service Institute of Nigeria (PSIN)',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-05',
+    dateAdded: '2026-12-05',
+    description: 'Structured inter-generational mentorship pairing young administrative officers with seasoned directors for policy drafting and executive leadership training.',
+    images: ['images/gallery_national_summit.jpg']
   },
+  // Sector 02: Health and Public Wellbeing (2 Projects)
   {
-    id: 'PRJ-003',
-    title: 'Primary Healthcare Electronic Registry & Service Delivery Track',
-    sector: 'Healthcare & Social Welfare',
+    id: 'PRJ-A02-1',
+    track: 'Track A',
+    title: 'Primary Healthcare Electronic Registry & Cold-Chain Track',
+    sector: 'Health and Public Wellbeing',
     leadMda: 'National Primary Health Care Development Agency (NPHCDA)',
-    status: 'planning',
-    statusLabel: 'Planning & Review',
-    targetBeneficiaries: '774 LGAs Nationwide',
-    budget: '₦95,000,000',
-    description: 'Modernizing vaccine cold-chain reporting and primary healthcare center tracking by mobilizing LGA youth health officers.',
-    images: [
-      'images/project_healthcare.jpg'
-    ],
-    dateAdded: '2026-09-28'
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-28',
+    dateAdded: '2026-09-28',
+    description: 'Strengthening vaccine cold-chain reporting and primary healthcare facility monitoring by mobilizing young health officers across local government areas.',
+    images: ['images/project_healthcare.jpg']
   },
   {
-    id: 'PRJ-004',
-    title: 'Public Service Transparency & Procurement Integrity Dashboard',
-    sector: 'Governance & Economy',
+    id: 'PRJ-A02-2',
+    track: 'Track A',
+    title: 'Civil Servant Preventive Wellness & Mental Health Drive',
+    sector: 'Health and Public Wellbeing',
+    leadMda: 'Federal Ministry of Health & Social Welfare',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-08-19',
+    dateAdded: '2026-08-19',
+    description: 'Nationwide workplace health screening, NHIA insurance sensitization, and occupational wellness clinics conducted for serving public officers.',
+    images: ['images/gallery_state_inauguration.jpg']
+  },
+  // Sector 03: Agriculture and Food Security (2 Projects)
+  {
+    id: 'PRJ-A03-1',
+    track: 'Track A',
+    title: 'Youth Agri-Tech Extension & Grain Logistics Cluster',
+    sector: 'Agriculture and Food Security',
+    leadMda: 'Federal Ministry of Agriculture & Food Security',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-20',
+    dateAdded: '2026-09-20',
+    description: 'Empowering young agricultural desk officers with satellite-guided crop monitoring, modern storage practices, and food distribution tracking.',
+    images: ['images/project_agritech.jpg']
+  },
+  {
+    id: 'PRJ-A03-2',
+    track: 'Track A',
+    title: 'Public Sector Agro-Allied Outgrower Cooperative',
+    sector: 'Agriculture and Food Security',
+    leadMda: 'National Agricultural Land Development Authority',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-24',
+    dateAdded: '2026-11-24',
+    description: 'Establishing regulated agro-processing and mechanized farming cooperatives for young civil servants across high-yield agricultural belts.',
+    images: ['images/project_agritech.jpg']
+  },
+  // Sector 04: ICT, Innovation and Digital Skills (2 Projects)
+  {
+    id: 'PRJ-A04-1',
+    track: 'Track A',
+    title: 'Civil Service AI & Paperless Workflow Modernization Pilot',
+    sector: 'ICT, Innovation and Digital Skills',
+    leadMda: 'Federal Ministry of Communications, Innovation & Digital Economy / NITDA',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-15',
+    dateAdded: '2026-09-15',
+    description: 'Pioneering electronic records management, automated inter-ministerial workflows, and collaborative paperless administration across MDAs.',
+    images: ['images/project_digital_office.jpg']
+  },
+  {
+    id: 'PRJ-A04-2',
+    track: 'Track A',
+    title: 'MDA Cybersecurity Readiness & Data Protection Clinic',
+    sector: 'ICT, Innovation and Digital Skills',
+    leadMda: 'Nigeria Data Protection Commission (NDPC)',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-12',
+    dateAdded: '2026-12-12',
+    description: 'Technical readiness workshops equipping ministry IT officers with cybersecurity hygiene and NDPA 2023 citizen data protection compliance.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+  // Sector 05: Governance and Civic Engagement (2 Projects)
+  {
+    id: 'PRJ-A05-1',
+    track: 'Track A',
+    title: 'Public Service Transparency & Procurement Integrity Portal',
+    sector: 'Governance and Civic Engagement',
     leadMda: 'Bureau of Public Procurement (BPP)',
-    status: 'active',
-    statusLabel: 'Active Implementation',
-    targetBeneficiaries: 'All Federal MDAs',
-    budget: '₦40,000,000',
-    description: 'An open-source procurement analytics dashboard managed by young procurement and finance officers to track contract delivery benchmarks.',
-    images: [
-      'images/project_governance.jpg'
-    ],
-    dateAdded: '2026-10-01'
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-01',
+    dateAdded: '2026-10-01',
+    description: 'Open-government procurement analytics and ethics monitoring led by young procurement and audit officers to strengthen institutional accountability.',
+    images: ['images/project_governance.jpg']
+  },
+  {
+    id: 'PRJ-A05-2',
+    track: 'Track A',
+    title: 'Local Council Open Budgeting & Citizen Townhall Series',
+    sector: 'Governance and Civic Engagement',
+    leadMda: 'Cross-Tier Governance Working Group',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-07-30',
+    dateAdded: '2026-07-30',
+    description: 'Participatory citizen consultation briefings connecting young local government officers with community stakeholders on service delivery priorities.',
+    images: ['images/gallery_national_summit.jpg']
+  },
+  // Sector 06: Energy, Environment and Climate Resilience (2 Projects)
+  {
+    id: 'PRJ-A06-1',
+    track: 'Track A',
+    title: 'Green Secretariat Solar Micro-Grid & Energy Audit',
+    sector: 'Energy, Environment and Climate Resilience',
+    leadMda: 'Rural Electrification Agency & Ministry of Power',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-28',
+    dateAdded: '2026-11-28',
+    description: 'Conducting public building energy efficiency audits and deploying clean solar backup systems across state and local government offices.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+  {
+    id: 'PRJ-A06-2',
+    track: 'Track A',
+    title: 'National Civil Service Tree Planting & Climate Resilience Drive',
+    sector: 'Energy, Environment and Climate Resilience',
+    leadMda: 'Federal Ministry of Environment',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-10',
+    dateAdded: '2026-10-10',
+    description: 'Coordinated urban afforestation, watershed protection, and environmental sanitation campaigns across vulnerable ecological zones.',
+    images: ['images/project_agritech.jpg']
+  },
+  // Sector 07: Industry, Entrepreneurship and Economic Empowerment (2 Projects)
+  {
+    id: 'PRJ-A07-1',
+    track: 'Track A',
+    title: 'MSME Regulatory Ease & One-Stop Trade Desk Reform',
+    sector: 'Industry, Entrepreneurship and Economic Empowerment',
+    leadMda: 'Federal Ministry of Industry, Trade & Investment',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-08',
+    dateAdded: '2026-10-08',
+    description: 'Streamlining business registration workflows and training young commercial desk officers on export documentation and MSME support.',
+    images: ['images/project_governance.jpg']
+  },
+  {
+    id: 'PRJ-A07-2',
+    track: 'Track A',
+    title: 'Young Civil Servants Financial Literacy & Cooperative Ventures',
+    sector: 'Industry, Entrepreneurship and Economic Empowerment',
+    leadMda: 'NCSYF Economic Empowerment Directorate',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-12-18',
+    dateAdded: '2026-12-18',
+    description: 'Structured investment literacy, lawful side-venture advisory, and thrift cooperative frameworks improving the economic resilience of young officers.',
+    images: ['images/african-youth-civil-servants.jpg']
+  },
+  // Track B: State Chapter Projects (6 Seeded State Chapter Projects)
+  {
+    id: 'PRJ-B01',
+    track: 'Track B',
+    title: 'Federal Archives Digital Indexing',
+    sector: 'Track B: FCT (Abuja)',
+    stateChapter: 'FCT (Abuja)',
+    leadMda: 'FCT (Abuja)',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-04',
+    dateAdded: '2026-10-04',
+    description: 'Digitization and structured indexing of policy circulars and historical service records across 14 Federal Ministries in Abuja.',
+    images: ['images/project_digital_office.jpg']
+  },
+  {
+    id: 'PRJ-B02',
+    track: 'Track B',
+    title: 'Citizens\' Service Experience Feedback Lab',
+    sector: 'Track B: Lagos',
+    stateChapter: 'Lagos',
+    leadMda: 'Lagos',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-09-22',
+    dateAdded: '2026-09-22',
+    description: 'Deploying QR-enabled citizen feedback terminals across state licensing and public service desks to measure and improve responsiveness.',
+    images: ['images/gallery_state_inauguration.jpg']
+  },
+  {
+    id: 'PRJ-B03',
+    track: 'Track B',
+    title: 'LGA Records Modernization Workshop',
+    sector: 'Track B: Kano',
+    stateChapter: 'Kano',
+    leadMda: 'Kano',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-12',
+    dateAdded: '2026-10-12',
+    description: 'Capacity-building workshops for local government council officers across 44 LGAs on computerized filing and revenue documentation.',
+    images: ['images/gallery_digital_training.jpg']
+  },
+  {
+    id: 'PRJ-B04',
+    track: 'Track B',
+    title: 'Coastal Environmental Sanitation Corps',
+    sector: 'Track B: Rivers',
+    stateChapter: 'Rivers',
+    leadMda: 'Rivers',
+    status: 'completed',
+    statusLabel: 'Completed',
+    projectDate: '2026-08-25',
+    dateAdded: '2026-08-25',
+    description: 'Youth civil servant environmental sanitation and mangrove restoration drive executed with the Rivers State Ministry of Environment.',
+    images: ['images/project_agritech.jpg']
+  },
+  {
+    id: 'PRJ-B05',
+    track: 'Track B',
+    title: 'Rural Primary Health Supply Monitoring',
+    sector: 'Track B: Enugu',
+    stateChapter: 'Enugu',
+    leadMda: 'Enugu',
+    status: 'ongoing',
+    statusLabel: 'Ongoing',
+    projectDate: '2026-10-19',
+    dateAdded: '2026-10-19',
+    description: 'Supply-chain tracking for rural primary health centers across Enugu State to prevent essential medicine stockouts.',
+    images: ['images/project_healthcare.jpg']
+  },
+  {
+    id: 'PRJ-B06',
+    track: 'Track B',
+    title: 'Agro-Allied Civil Servants Cooperative',
+    sector: 'Track B: Oyo',
+    stateChapter: 'Oyo',
+    leadMda: 'Oyo',
+    status: 'upcoming',
+    statusLabel: 'Upcoming',
+    projectDate: '2026-11-30',
+    dateAdded: '2026-11-30',
+    description: 'Establishing mechanized cassava and maize farming clusters for young civil servants in Oyo State to boost food sufficiency.',
+    images: ['images/project_agritech.jpg']
   }
 ];
 
@@ -365,37 +578,48 @@ function getStoredProjects() {
   const data = localStorage.getItem(STORAGE_KEYS.PROJECTS);
   if (!data) {
     localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(SEED_PROJECTS));
-    return SEED_PROJECTS;
+    return [...SEED_PROJECTS];
   }
   try {
     const parsed = JSON.parse(data);
     if (Array.isArray(parsed) && parsed.length) {
-      const defaultSectorFallback = {
-        'Technology & Innovation': ['images/project_digital_office.jpg'],
-        'Agriculture & Food Security': ['images/project_agritech.jpg'],
-        'Healthcare & Social Welfare': ['images/project_healthcare.jpg'],
-        'Governance & Economy': ['images/project_governance.jpg'],
-        'Education & Leadership': ['images/african-youth-civil-servants.jpg'],
-        'Education & Youth Development': ['images/african-youth-civil-servants.jpg']
-      };
-      // Ensure all projects have valid images populated if previously empty
-      let updated = false;
-      parsed.forEach(p => {
+      const legacyDemoIds = new Set(['PRJ-001', 'PRJ-002', 'PRJ-003', 'PRJ-004']);
+      const hasV2Seeds = parsed.some(p => p && typeof p.id === 'string' && (p.id.startsWith('PRJ-A') || p.id.startsWith('PRJ-B')));
+
+      let list = parsed.filter(p => p && p.id);
+      if (!hasV2Seeds) {
+        const custom = list.filter(p => !legacyDemoIds.has(p.id));
+        list = [...custom, ...SEED_PROJECTS];
+      }
+
+      list.forEach(p => {
         const seed = SEED_PROJECTS.find(s => s.id === p.id);
         if (seed && (!p.images || !p.images.length) && seed.images) {
-          p.images = seed.images;
-          updated = true;
+          p.images = [...seed.images];
         } else if (!p.images || !Array.isArray(p.images) || !p.images.length) {
-          p.images = defaultSectorFallback[p.sector] || ['images/project_digital_office.jpg'];
-          updated = true;
+          p.images = ['images/project_digital_office.jpg'];
         }
+        if (!p.track) {
+          p.track = String(p.sector || '').startsWith('Track B:') || (p.stateChapter && p.stateChapter.trim()) ? 'Track B' : 'Track A';
+        }
+        if (p.track === 'Track B' && !p.stateChapter) {
+          p.stateChapter = String(p.sector || '').replace(/^Track B:\s*/i, '').trim() || p.leadMda || 'FCT (Abuja)';
+        }
+        const s = String(p.status || '').toLowerCase();
+        if (s === 'active') { p.status = 'ongoing'; p.statusLabel = 'Ongoing'; }
+        else if (s === 'planning') { p.status = 'upcoming'; p.statusLabel = 'Upcoming'; }
+        else if (s === 'completed') { p.status = 'completed'; p.statusLabel = 'Completed'; }
+        else if (s === 'upcoming') { p.status = 'upcoming'; p.statusLabel = 'Upcoming'; }
+        else { p.status = 'ongoing'; p.statusLabel = 'Ongoing'; }
+        if (!p.projectDate) p.projectDate = p.dateAdded || new Date().toISOString().split('T')[0];
       });
-      if (updated) localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(parsed));
-      return parsed;
+
+      localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(list));
+      return list;
     }
-    return SEED_PROJECTS;
+    return [...SEED_PROJECTS];
   } catch (e) {
-    return SEED_PROJECTS;
+    return [...SEED_PROJECTS];
   }
 }
 
@@ -450,10 +674,85 @@ function getAuthSession() {
   }
 }
 
+const ADMIN_ROLE_DEFINITIONS = {
+  super_admin: {
+    key: 'super_admin',
+    label: 'Super Administrator',
+    shortLabel: 'Super Admin',
+    badgeClass: 'super',
+    modulesSummary: 'Full Portal Access (All Modules, Sub-Admin Roles & Settings)',
+    allowedTabs: ['overview', 'members', 'projects', 'resources', 'gallery', 'governance', 'admins', 'settings'],
+    defaultTab: 'overview'
+  },
+  member_welfare: {
+    key: 'member_welfare',
+    label: 'Member Relation and Welfare',
+    shortLabel: 'Member Relation & Welfare',
+    badgeClass: 'welfare',
+    modulesSummary: 'Members Section Only',
+    allowedTabs: ['members'],
+    defaultTab: 'members'
+  },
+  national_secretary: {
+    key: 'national_secretary',
+    label: 'National Secretary',
+    shortLabel: 'National Secretary',
+    badgeClass: 'secretary',
+    modulesSummary: 'Projects & Governance Modules Only',
+    allowedTabs: ['projects', 'governance'],
+    defaultTab: 'projects'
+  },
+  pro: {
+    key: 'pro',
+    label: 'PRO',
+    shortLabel: 'PRO',
+    badgeClass: 'pro',
+    modulesSummary: 'Resources Module Only',
+    allowedTabs: ['resources'],
+    defaultTab: 'resources'
+  },
+  regular_admin: {
+    key: 'regular_admin',
+    label: 'Regular Administrator',
+    shortLabel: 'Regular Admin',
+    badgeClass: 'regular',
+    modulesSummary: 'Members, Projects & Resources',
+    allowedTabs: ['overview', 'members', 'projects', 'resources', 'gallery', 'governance'],
+    defaultTab: 'overview'
+  }
+};
+
+function normalizeAdminRoleKey(rawRole) {
+  const r = String(rawRole || '').trim().toLowerCase();
+  if (r === 'super_admin' || r === 'super administrator' || r === 'super admin') return 'super_admin';
+  if (r === 'member_welfare' || r === 'member relation and welfare' || r === 'member relations and welfare') return 'member_welfare';
+  if (r === 'national_secretary' || r === 'national secretary') return 'national_secretary';
+  if (r === 'pro' || r === 'public relations officer') return 'pro';
+  if (r === 'regular_admin' || r === 'regular administrator' || r === 'admin') return 'regular_admin';
+  return 'member_welfare';
+}
+
+function getAdminRoleConfig(rawRole) {
+  const key = normalizeAdminRoleKey(rawRole);
+  return ADMIN_ROLE_DEFINITIONS[key] || ADMIN_ROLE_DEFINITIONS.member_welfare;
+}
+
+function getCurrentAdminRoleConfig() {
+  const session = getAuthSession();
+  if (!session) return null;
+  return getAdminRoleConfig(session.role);
+}
+
+function canAccessAdminTab(tabId) {
+  const roleCfg = getCurrentAdminRoleConfig();
+  if (!roleCfg) return false;
+  return roleCfg.allowedTabs.includes(tabId);
+}
+
 function isSuperAdmin() {
   const session = getAuthSession();
   if (!session) return false;
-  return session.role === 'super_admin' || session.role === 'Super Administrator' || session.role === 'Super Admin';
+  return normalizeAdminRoleKey(session.role) === 'super_admin';
 }
 
 function setAuthSession(user, remember = false) {
@@ -536,31 +835,46 @@ function checkAuthAndRender() {
       const linkSettings = document.getElementById('sidebarLinkSettings');
       const headingAdminManage = document.getElementById('sidebarHeadingAdminManage');
 
-      const isSuper = isSuperAdmin();
+      const roleCfg = getAdminRoleConfig(session.role);
+      const isSuper = roleCfg.key === 'super_admin';
 
       if (userNameEl) userNameEl.textContent = session.name || 'Admin Official';
       if (userAvatarEl) userAvatarEl.textContent = (session.name || 'AD').substring(0, 2).toUpperCase();
       if (userRoleBadge) {
-        userRoleBadge.innerHTML = isSuper 
-          ? `<span class="badge-role super">Super Administrator</span>` 
-          : `<span class="badge-role regular">Regular Administrator</span>`;
+        userRoleBadge.innerHTML = `<span class="badge-role ${roleCfg.badgeClass}">${escapeHtml(roleCfg.label)}</span>`;
       }
       if (headerRoleText) {
-        headerRoleText.textContent = isSuper ? 'Super Admin' : 'Regular Admin';
+        headerRoleText.textContent = roleCfg.shortLabel;
       }
       if (headerRoleBadge) {
-        headerRoleBadge.innerHTML = `<i data-lucide="${isSuper ? 'shield-alert' : 'shield'}"></i> <span id="headerRoleText">${isSuper ? 'Super Admin' : 'Regular Admin'}</span>`;
+        headerRoleBadge.innerHTML = `<i data-lucide="${isSuper ? 'shield-alert' : 'shield'}"></i> <span id="headerRoleText">${escapeHtml(roleCfg.shortLabel)}</span>`;
         if (window.lucide && typeof lucide.createIcons === 'function') {
           lucide.createIcons({ root: headerRoleBadge });
         }
       }
 
-      // Role permission restrictions in Sidebar
+      // Enforce Role-Based Sidebar Navigation Visibility
+      document.querySelectorAll('.sidebar-link[data-admin-tab]').forEach(link => {
+        const tabId = link.getAttribute('data-admin-tab');
+        link.style.display = roleCfg.allowedTabs.includes(tabId) ? 'flex' : 'none';
+      });
       if (linkAdmins) linkAdmins.style.display = isSuper ? 'flex' : 'none';
       if (linkSettings) linkSettings.style.display = isSuper ? 'flex' : 'none';
       if (headingAdminManage) headingAdminManage.style.display = isSuper ? 'block' : 'none';
 
-      renderDashboard();
+      // Enforce Role-Based Header Quick-Action Buttons
+      const btnHeaderPhotos = document.getElementById('btnHeaderUploadPhotos');
+      const btnHeaderProj = document.getElementById('btnHeaderNewProject');
+      const btnHeaderRes = document.getElementById('btnHeaderUploadResource');
+      if (btnHeaderPhotos) btnHeaderPhotos.style.display = roleCfg.allowedTabs.includes('gallery') ? '' : 'none';
+      if (btnHeaderProj) btnHeaderProj.style.display = roleCfg.allowedTabs.includes('projects') ? '' : 'none';
+      if (btnHeaderRes) btnHeaderRes.style.display = roleCfg.allowedTabs.includes('resources') ? '' : 'none';
+
+      // Route to currently active allowed tab or the role's default module
+      const activeSidebarLink = document.querySelector('.sidebar-link.active[data-admin-tab]');
+      const currentTab = activeSidebarLink ? activeSidebarLink.getAttribute('data-admin-tab') : 'overview';
+      const targetTab = roleCfg.allowedTabs.includes(currentTab) ? currentTab : roleCfg.defaultTab;
+      switchTab(targetTab);
     }
   } else {
     if (loginView) loginView.style.display = 'flex';
@@ -1575,17 +1889,20 @@ async function handleLogin(e) {
 
   resetAdminFailedLogin();
 
+  const normalizedRole = normalizeAdminRoleKey(role);
+  const roleCfg = getAdminRoleConfig(normalizedRole);
+
   const session = {
     email: email,
     name: displayName,
-    role: role,
+    role: normalizedRole,
     loggedIn: true,
     accessToken: adminAccessToken || ('ncsyf_admin_' + (typeof btoa === 'function' ? btoa(email + ':' + Date.now()) : Date.now())),
     loginTimestamp: new Date().toISOString()
   };
 
   setAuthSession(session, remember);
-  showAdminToast(`Welcome, ${displayName}! Signed in as ${role === 'super_admin' ? 'Super Admin' : 'Regular Admin'}.`);
+  showAdminToast(`Welcome, ${displayName}! Signed in as ${roleCfg.label}.`);
 
   setTimeout(async () => {
     checkAuthAndRender();
@@ -1597,10 +1914,13 @@ async function handleLogin(e) {
 // TAB CONTROLLER
 // ==========================================================================
 function switchTab(tabId) {
-  // Permission Guard: Restrict Admins and Settings to Super Admin only
-  if ((tabId === 'admins' || tabId === 'settings') && !isSuperAdmin()) {
-    showAdminToast('Access Denied: Super Administrator privileges required.', 'error');
-    switchTab('overview');
+  // Permission Guard: Enforce module-level RBAC for every role
+  const roleCfg = getCurrentAdminRoleConfig();
+  if (roleCfg && !roleCfg.allowedTabs.includes(tabId)) {
+    showAdminToast(`Access Denied: ${roleCfg.label} only has access to ${roleCfg.modulesSummary}.`, 'error');
+    if (tabId !== roleCfg.defaultTab) {
+      switchTab(roleCfg.defaultTab);
+    }
     return;
   }
 
@@ -2087,6 +2407,10 @@ window.openDisapproveModal = function(memberId) {
 
 async function handleDisapproveMember(e) {
   e.preventDefault();
+  if (!canAccessAdminTab('members')) {
+    showAdminToast('Access Denied: You do not have permission to manage member records.', 'error');
+    return;
+  }
   const form = e.target;
   const memberId = form.querySelector('#disapproveMemberId').value;
   const reason = form.querySelector('#disapproveReasonSelect').value;
@@ -2147,6 +2471,10 @@ async function handleDisapproveMember(e) {
 }
 
 window.updateMemberStatus = async function(memberId, newStatus) {
+  if (!canAccessAdminTab('members')) {
+    showAdminToast('Access Denied: You do not have permission to verify or modify members.', 'error');
+    return;
+  }
   const members = getStoredMembers();
   const index = members.findIndex(m => m.id === memberId || m.memberId === memberId);
   if (index === -1) return;
@@ -2312,77 +2640,82 @@ function renderProjectsList() {
   const selectedSector = sectorFilter ? sectorFilter.value : 'all';
 
   const filtered = projects.filter(p => {
-    const matchesSector = selectedSector === 'all' || p.sector.toLowerCase().includes(selectedSector.toLowerCase());
+    const isTrackB = p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
+    let matchesSector = true;
+    if (selectedSector === 'track_a_all') {
+      matchesSector = !isTrackB;
+    } else if (selectedSector === 'track_b_all') {
+      matchesSector = isTrackB;
+    } else if (selectedSector !== 'all') {
+      matchesSector = String(p.sector || '').toLowerCase() === selectedSector.toLowerCase();
+    }
     const matchesQuery = !query || 
-      p.title.toLowerCase().includes(query) || 
-      p.leadMda.toLowerCase().includes(query) || 
-      p.description.toLowerCase().includes(query);
+      String(p.title || '').toLowerCase().includes(query) || 
+      String(p.stateChapter || '').toLowerCase().includes(query) ||
+      String(p.sector || '').toLowerCase().includes(query) ||
+      String(p.description || '').toLowerCase().includes(query);
     return matchesSector && matchesQuery;
   });
 
   if (countEl) {
-    countEl.textContent = `Showing ${filtered.length} of ${projects.length} national priority initiatives`;
+    countEl.textContent = `Showing ${filtered.length} of ${projects.length} projects (Track A & Track B)`;
   }
 
   if (!filtered.length) {
     grid.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--admin-text-muted);">
         <div style="margin-bottom: 8px; color: var(--admin-text-muted);">${getIconSvg('lightbulb', { size: 36 })}</div>
-        <strong>No initiatives found matching your filter</strong>
-        <p style="font-size: 0.85rem; margin-top: 4px;">Click "+ New Project" to initiate a new priority track.</p>
+        <strong>No projects found matching your filter</strong>
+        <p style="font-size: 0.85rem; margin-top: 4px;">Click "+ Add / Upload Project" to publish a Track A or Track B project card.</p>
       </div>
     `;
     return;
   }
 
-  const isSuper = isSuperAdmin();
+  const canManageProjects = typeof canAccessAdminTab === 'function' ? canAccessAdminTab('projects') : true;
 
   grid.innerHTML = filtered.map(p => {
-    const isCompleted = p.status === 'completed';
-    const isActive = p.status === 'active';
-    const statusBadge = isActive 
-      ? `<span class="badge-status verified">● ACTIVE</span>` 
-      : (isCompleted ? `<span class="badge-status" style="background: #E0E7FF; color: #3730A3;">● COMPLETED</span>` : `<span class="badge-status pending">● PLANNING</span>`);
+    const normStatus = String(p.status || 'ongoing').toLowerCase();
+    const statusBadge = normStatus === 'completed'
+      ? `<span class="badge-status" style="background: #E0E7FF; color: #3730A3;">● COMPLETED</span>`
+      : (normStatus === 'upcoming' || normStatus === 'planning'
+          ? `<span class="badge-status pending">● UPCOMING</span>`
+          : `<span class="badge-status verified">● ONGOING</span>`);
+
+    const isTrackB = p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
+    const displayContext = isTrackB
+      ? `${escapeHtml(p.stateChapter || String(p.sector || '').replace(/^Track B:\s*/i, ''))} Chapter`
+      : escapeHtml(p.sector || 'National Priority Sector');
 
     const hasImages = p.images && Array.isArray(p.images) && p.images.length > 0;
+    const displayDate = p.projectDate || p.dateAdded || '2026-10-01';
 
     return `
       <div class="item-card">
         ${hasImages ? `
           <div style="position: relative; height: 160px; border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 12px; background: #0F172A;">
-            <img src="${resolveAdminMediaUrl(p.images[0])}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover;">
-            <span style="position: absolute; bottom: 8px; right: 8px; background: rgba(15,23,42,0.85); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 12px; backdrop-filter: blur(4px); display: inline-flex; align-items: center; gap: 4px;">
-              ${getIconSvg('image', { size: 12 })} ${p.images.length} photo${p.images.length === 1 ? '' : 's'}
-            </span>
+            <img src="${resolveAdminMediaUrl(p.images[0])}" alt="${escapeHtml(p.title)}" style="width: 100%; height: 100%; object-fit: cover;">
           </div>
         ` : ''}
 
         <div class="item-card-header">
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-            <span class="item-badge-track" style="background: var(--admin-primary); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">${p.track || 'Track A'}</span>
-            <span class="item-badge-sector">${p.sector || 'Public Service'}</span>
+            <span class="item-badge-track" style="background: var(--admin-primary); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px;">${isTrackB ? 'Track B' : 'Track A'}</span>
+            <span class="item-badge-sector">${displayContext}</span>
           </div>
           ${statusBadge}
         </div>
-        <h4 class="item-title">${p.title}</h4>
-        <div class="item-agency" style="display: flex; align-items: center; gap: 6px;">
-          ${getIconSvg('landmark', { size: 14 })} <span>${p.stakeholders || p.leadMda || 'Public Sector Stakeholders'}</span>
-        </div>
-        <p class="item-desc">${p.description}</p>
-        
-        <div style="background: var(--admin-bg); padding: 8px 12px; border-radius: 6px; font-size: 0.78rem; margin-bottom: 14px; border: 1px solid var(--admin-border);">
-          <div><strong>Target:</strong> ${p.targetBeneficiaries || 'Young Public Servants'}</div>
-          <div><strong>Budget:</strong> ${p.budget || 'Government Subvention'}</div>
-        </div>
+        <h4 class="item-title">${escapeHtml(p.title)}</h4>
+        <p class="item-desc">${escapeHtml(p.description)}</p>
 
         <div class="item-meta">
-          <span>Added: ${p.dateAdded || '2026-10-01'}</span>
+          <span>Project Date: <strong>${escapeHtml(displayDate)}</strong></span>
           <div class="item-actions">
-            <button class="btn-icon-sm edit" title="Edit Project Details & Gallery" onclick="openEditProjectModal('${p.id}')">
+            <button class="btn-icon-sm edit" title="Edit Project Card" onclick="openEditProjectModal('${escapeHtml(p.id)}')">
               ${getIconSvg('edit', { size: 15 })}
             </button>
-            ${isSuper ? `
-              <button class="btn-icon-sm delete" title="Remove Initiative (Super Admin Only)" onclick="deleteProject('${p.id}')">
+            ${canManageProjects ? `
+              <button class="btn-icon-sm delete" title="Delete Project Card" onclick="deleteProject('${escapeHtml(p.id)}')">
                 ${getIconSvg('trash-2', { size: 15 })}
               </button>
             ` : ''}
@@ -2400,20 +2733,20 @@ window.openCreateProjectModal = function() {
   const titleEl = document.getElementById('projectModalTitle');
   const submitBtn = document.getElementById('btnSubmitProject');
   if (idInput) idInput.value = '';
-  if (titleEl) titleEl.textContent = 'Upload / Initiate National Project';
-  if (submitBtn) submitBtn.textContent = 'Publish Project Track';
+  if (titleEl) titleEl.textContent = 'Upload / Add Project Card';
+  if (submitBtn) submitBtn.textContent = 'Publish Project Card';
 
   const trackSelect = document.getElementById('newProjectTrack');
   const groupA = document.getElementById('projectTrackAGroup');
   const groupB = document.getElementById('projectTrackBGroup');
+  const statusSelect = document.getElementById('newProjectStatus');
+  const dateInput = document.getElementById('newProjectDate');
+
   if (trackSelect) trackSelect.value = 'Track A';
   if (groupA) groupA.style.display = 'block';
   if (groupB) groupB.style.display = 'none';
-
-  const statesSelect = document.getElementById('newProjectStatesTrackB');
-  if (statesSelect) {
-    Array.from(statesSelect.options).forEach(opt => opt.selected = false);
-  }
+  if (statusSelect) statusSelect.value = 'ongoing';
+  if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
 
   uploadedProjectImages = [];
   renderProjectImagePreviews();
@@ -2431,33 +2764,35 @@ window.openEditProjectModal = function(projectId) {
   const submitBtn = document.getElementById('btnSubmitProject');
 
   if (idInput) idInput.value = p.id;
-  if (titleEl) titleEl.textContent = 'Edit National Priority Project';
+  if (titleEl) titleEl.textContent = 'Edit Project Card';
   if (submitBtn) submitBtn.textContent = 'Save Changes';
 
   const titleInput = document.getElementById('newProjectTitle');
   const trackSelect = document.getElementById('newProjectTrack');
   const sectorTrackA = document.getElementById('newProjectSectorTrackA');
-  const statesTrackB = document.getElementById('newProjectStatesTrackB');
+  const stateSelect = document.getElementById('newProjectStateChapter');
   const groupA = document.getElementById('projectTrackAGroup');
   const groupB = document.getElementById('projectTrackBGroup');
   const statusSelect = document.getElementById('newProjectStatus');
+  const dateInput = document.getElementById('newProjectDate');
   const stakeholdersInput = document.getElementById('newProjectStakeholders');
   const benInput = document.getElementById('newProjectBeneficiaries');
   const budgetInput = document.getElementById('newProjectBudget');
   const descInput = document.getElementById('newProjectDesc');
 
   if (titleInput) titleInput.value = p.title || '';
-  
-  const currentTrack = p.track || (p.targetStates && p.targetStates.length ? 'Track B' : 'Track A');
+
+  const isTrackB = p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
+  const currentTrack = isTrackB ? 'Track B' : 'Track A';
   if (trackSelect) trackSelect.value = currentTrack;
 
   if (currentTrack === 'Track B') {
     if (groupA) groupA.style.display = 'none';
     if (groupB) groupB.style.display = 'block';
-    if (statesTrackB && p.targetStates) {
-      Array.from(statesTrackB.options).forEach(opt => {
-        opt.selected = p.targetStates.includes(opt.value);
-      });
+    const rawChapter = (p.stateChapter || String(p.sector || '').replace(/^Track B:\s*/i, '').replace(/\s*(State)?\s*Chapter$/i, '')).trim();
+    if (stateSelect && rawChapter) {
+      const matchedOpt = Array.from(stateSelect.options).find(o => o.value.toLowerCase() === rawChapter.toLowerCase());
+      if (matchedOpt) stateSelect.value = matchedOpt.value;
     }
   } else {
     if (groupA) groupA.style.display = 'block';
@@ -2465,7 +2800,13 @@ window.openEditProjectModal = function(projectId) {
     if (sectorTrackA) sectorTrackA.value = p.sector || 'Education and Youth Capacity Development';
   }
 
-  if (statusSelect) statusSelect.value = p.status || 'active';
+  const normStatus = String(p.status || 'ongoing').toLowerCase();
+  if (statusSelect) {
+    statusSelect.value = (normStatus === 'planning' || normStatus === 'upcoming')
+      ? 'upcoming'
+      : (normStatus === 'completed' ? 'completed' : 'ongoing');
+  }
+  if (dateInput) dateInput.value = p.projectDate || p.dateAdded || new Date().toISOString().split('T')[0];
   if (stakeholdersInput) stakeholdersInput.value = p.stakeholders || p.leadMda || '';
   if (benInput) benInput.value = p.targetBeneficiaries || '';
   if (budgetInput) budgetInput.value = p.budget || '';
@@ -2490,60 +2831,62 @@ window.openEditProjectModal = function(projectId) {
 
 async function handleAddProject(e) {
   e.preventDefault();
+  if (typeof canAccessAdminTab === 'function' && !canAccessAdminTab('projects')) {
+    showAdminToast('Access Denied: You do not have permission to modify projects.', 'error');
+    return;
+  }
+
   const form = e.target;
   const editingIdInput = form.querySelector('#editingProjectId');
   const editingId = editingIdInput ? editingIdInput.value.trim() : '';
 
   const title = form.querySelector('#newProjectTitle').value.trim();
   const track = form.querySelector('#newProjectTrack') ? form.querySelector('#newProjectTrack').value : 'Track A';
-  
+
   let sector = '';
+  let stateChapter = '';
   let targetStates = [];
 
   if (track === 'Track B') {
-    const statesSelect = form.querySelector('#newProjectStatesTrackB');
-    if (statesSelect) {
-      targetStates = Array.from(statesSelect.selectedOptions).map(opt => opt.value);
-    }
-    if (targetStates.length === 0) {
-      showAdminToast('Please select at least one state or FCT for Track B.', 'error');
+    const stateSelect = form.querySelector('#newProjectStateChapter');
+    stateChapter = stateSelect ? stateSelect.value.trim() : 'FCT (Abuja)';
+    if (!stateChapter) {
+      showAdminToast('Please select a Project State Chapter for Track B.', 'error');
       return;
     }
-    sector = targetStates.length <= 2 ? `Track B: ${targetStates.join(', ')}` : `Track B: ${targetStates.length} States & FCT`;
+    targetStates = [stateChapter];
+    sector = `Track B: ${stateChapter}`;
   } else {
     const sectorTrackA = form.querySelector('#newProjectSectorTrackA');
     sector = sectorTrackA ? sectorTrackA.value : 'Education and Youth Capacity Development';
   }
 
-  const stakeholders = form.querySelector('#newProjectStakeholders').value.trim();
-  const beneficiaries = form.querySelector('#newProjectBeneficiaries').value.trim();
-  const budget = form.querySelector('#newProjectBudget').value.trim();
+  const dateInput = form.querySelector('#newProjectDate');
+  const projectDate = (dateInput && dateInput.value) ? dateInput.value : new Date().toISOString().split('T')[0];
+  const stakeholders = (form.querySelector('#newProjectStakeholders')?.value || '').trim() || (track === 'Track B' ? `${stateChapter} Chapter` : 'National Secretariat');
+  const beneficiaries = (form.querySelector('#newProjectBeneficiaries')?.value || '').trim();
+  const budget = (form.querySelector('#newProjectBudget')?.value || '').trim();
   const status = form.querySelector('#newProjectStatus').value;
+  const statusLabel = status === 'completed' ? 'Completed' : (status === 'upcoming' ? 'Upcoming' : 'Ongoing');
   const description = form.querySelector('#newProjectDesc').value.trim();
 
-  if (!title || !stakeholders || !description) {
-    showAdminToast('Please fill in all required project fields.', 'error');
+  if (!title || !description) {
+    showAdminToast('Please fill in the project title and short description.', 'error');
     return;
   }
 
   const projects = getStoredProjects();
   const sectorFallback = {
-    'Technology & Innovation': ['images/project_digital_office.jpg'],
-    'Agriculture & Food Security': ['images/project_agritech.jpg'],
-    'Healthcare & Social Welfare': ['images/project_healthcare.jpg'],
-    'Governance & Economy': ['images/project_governance.jpg'],
-    'Education & Leadership': ['images/african-youth-civil-servants.jpg'],
     'Education and Youth Capacity Development': ['images/african-youth-civil-servants.jpg'],
     'Health and Public Wellbeing': ['images/project_healthcare.jpg'],
     'Agriculture and Food Security': ['images/project_agritech.jpg'],
     'ICT, Innovation and Digital Skills': ['images/project_digital_office.jpg'],
     'Governance and Civic Engagement': ['images/project_governance.jpg'],
-    'Energy, Environment and Climate Resilience': ['images/project_agritech.jpg'],
-    'Industry, Entrepreneurship and Economic Empowerment': ['images/project_digital_office.jpg']
+    'Energy, Environment and Climate Resilience': ['images/gallery_digital_training.jpg'],
+    'Industry, Entrepreneurship and Economic Empowerment': ['images/project_governance.jpg']
   };
 
   if (editingId) {
-    // Edit existing project
     const index = projects.findIndex(p => p.id === editingId);
     if (index === -1) {
       showAdminToast('Project record not found.', 'error');
@@ -2553,13 +2896,16 @@ async function handleAddProject(e) {
     projects[index].title = title;
     projects[index].track = track;
     projects[index].sector = sector;
+    projects[index].stateChapter = stateChapter;
     projects[index].targetStates = targetStates;
     projects[index].stakeholders = stakeholders;
-    projects[index].leadMda = stakeholders;
+    projects[index].leadMda = track === 'Track B' ? stateChapter : stakeholders;
     projects[index].targetBeneficiaries = beneficiaries || 'National Public Service Youths';
     projects[index].budget = budget || 'Government Subvention';
     projects[index].status = status;
-    projects[index].statusLabel = status === 'active' ? 'Active Implementation' : (status === 'completed' ? 'Completed' : 'Planning & Review');
+    projects[index].statusLabel = statusLabel;
+    projects[index].projectDate = projectDate;
+    projects[index].dateAdded = projectDate;
     projects[index].description = description;
 
     if (uploadedProjectImages && uploadedProjectImages.length > 0) {
@@ -2586,26 +2932,28 @@ async function handleAddProject(e) {
 
     showAdminToast(`Project "${title}" updated successfully!`);
   } else {
-    // Add new project
     const projectImages = (uploadedProjectImages && uploadedProjectImages.length > 0)
       ? [...uploadedProjectImages]
       : (sectorFallback[sector] || ['images/project_digital_office.jpg']);
 
+    const prefix = track === 'Track B' ? 'PRJ-B' : 'PRJ-A';
     const newProject = {
-      id: `PRJ-${String(projects.length + 1).padStart(3, '0')}`,
+      id: `${prefix}-${Date.now().toString(36).toUpperCase()}`,
       title,
       track,
       sector,
+      stateChapter,
       targetStates,
       stakeholders,
-      leadMda: stakeholders,
+      leadMda: track === 'Track B' ? stateChapter : stakeholders,
       targetBeneficiaries: beneficiaries || 'National Public Service Youths',
       budget: budget || 'N/A',
       status,
-      statusLabel: status === 'active' ? 'Active Implementation' : (status === 'completed' ? 'Completed' : 'Planning & Review'),
+      statusLabel,
+      projectDate,
+      dateAdded: projectDate,
       description,
-      images: projectImages,
-      dateAdded: new Date().toISOString().split('T')[0]
+      images: projectImages
     };
 
     if (uploadedProjectFileData) {
@@ -2625,7 +2973,7 @@ async function handleAddProject(e) {
       }
     }
 
-    showAdminToast('New national priority project published to website & portal!');
+    showAdminToast(`New ${track} project card published to website!`);
   }
 
   form.reset();
@@ -2636,11 +2984,12 @@ async function handleAddProject(e) {
 }
 
 window.deleteProject = async function(projectId) {
-  if (!isSuperAdmin()) {
-    showAdminToast('Access Denied: Only Super Administrators can delete projects.', 'error');
+  const canDelete = isSuperAdmin() || (typeof canAccessAdminTab === 'function' && canAccessAdminTab('projects'));
+  if (!canDelete) {
+    showAdminToast('Access Denied: You do not have permission to delete projects.', 'error');
     return;
   }
-  if (!confirm('Are you sure you want to remove this project?')) return;
+  if (!confirm('Are you sure you want to remove this project card?')) return;
   let projects = getStoredProjects();
   projects = projects.filter(p => p.id !== projectId);
   saveProjects(projects);
@@ -2699,7 +3048,7 @@ function renderResourcesList() {
     return;
   }
 
-  const isSuper = isSuperAdmin();
+  const canManageResources = canAccessAdminTab('resources');
 
   tbody.innerHTML = filtered.map(r => {
     const hasImages = r.images && Array.isArray(r.images) && r.images.length > 0;
@@ -2734,8 +3083,8 @@ function renderResourcesList() {
             <button class="btn-icon-sm edit" title="Edit Publication & Pictures" onclick="openEditResourceModal('${r.id}')">
               ${getIconSvg('edit', { size: 15 })}
             </button>
-            ${isSuper ? `
-              <button class="btn-icon-sm delete" title="Delete Resource (Super Admin Only)" onclick="deleteResource('${r.id}')">
+            ${canManageResources ? `
+              <button class="btn-icon-sm delete" title="Delete Resource" onclick="deleteResource('${r.id}')">
                 ${getIconSvg('trash-2', { size: 15 })}
               </button>
             ` : ''}
@@ -2815,6 +3164,10 @@ window.openEditResourceModal = function(resourceId) {
 
 async function handleAddResource(e) {
   e.preventDefault();
+  if (!canAccessAdminTab('resources')) {
+    showAdminToast('Access Denied: You do not have permission to upload or edit resources.', 'error');
+    return;
+  }
   const form = e.target;
   const editingIdInput = form.querySelector('#editingResourceId');
   const editingId = editingIdInput ? editingIdInput.value.trim() : '';
@@ -2954,8 +3307,8 @@ window.downloadResource = function(resourceId) {
 };
 
 window.deleteResource = async function(resourceId) {
-  if (!isSuperAdmin()) {
-    showAdminToast('Access Denied: Only Super Administrators can delete resources.', 'error');
+  if (!canAccessAdminTab('resources')) {
+    showAdminToast('Access Denied: You do not have permission to delete resources.', 'error');
     return;
   }
   if (!confirm('Are you sure you want to remove this publication?')) return;
@@ -2992,14 +3345,18 @@ function renderAdminsTable() {
   }
 
   tbody.innerHTML = admins.map(a => {
-    const isSuper = a.role === 'super_admin';
+    const roleCfg = getAdminRoleConfig(a.role);
+    const isSuper = roleCfg.key === 'super_admin';
     const isPrimary = a.id === 'ADM-001' || a.email.toLowerCase() === 'admin@ncsyf.com.ng';
     const isSelf = currentSession && currentSession.email && currentSession.email.toLowerCase() === a.email.toLowerCase();
     const isRevoked = a.status === 'revoked';
 
-    const roleBadge = isSuper 
-      ? `<span class="badge-role super">Super Administrator</span>` 
-      : `<span class="badge-role regular">Regular Administrator</span>`;
+    const roleBadge = `
+      <div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-start;">
+        <span class="badge-role ${roleCfg.badgeClass}">${escapeHtml(roleCfg.label)}</span>
+        <span style="font-size: 0.72rem; color: var(--admin-text-muted);">${escapeHtml(roleCfg.modulesSummary)}</span>
+      </div>
+    `;
 
     const statusBadge = isRevoked 
       ? `<span class="badge-status disapproved">● REVOKED</span>` 
@@ -3011,7 +3368,7 @@ function renderAdminsTable() {
       <tr>
         <td data-label="Administrator">
           <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 34px; height: 34px; border-radius: 50%; background: ${isSuper ? '#0F4530' : '#1E293B'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 700; flex-shrink: 0;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: ${isSuper ? '#0C3325' : '#1E293B'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.76rem; font-weight: 700; flex-shrink: 0;">
               ${initials}
             </div>
             <div>
@@ -3020,7 +3377,19 @@ function renderAdminsTable() {
             </div>
           </div>
         </td>
-        <td data-label="Role & Permissions">${roleBadge}</td>
+        <td data-label="Role & Permissions">
+          ${(isPrimary || isSelf) ? roleBadge : `
+            <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start;">
+              ${roleBadge}
+              <select class="admin-select" style="padding: 4px 8px; font-size: 0.74rem; max-width: 220px;" aria-label="Change role for ${escapeHtml(a.name)}" onchange="updateSubAdminRole('${escapeHtml(a.id)}', this.value)">
+                <option value="member_welfare" ${roleCfg.key === 'member_welfare' ? 'selected' : ''}>Member Relation and Welfare</option>
+                <option value="national_secretary" ${roleCfg.key === 'national_secretary' ? 'selected' : ''}>National Secretary</option>
+                <option value="pro" ${roleCfg.key === 'pro' ? 'selected' : ''}>PRO</option>
+                <option value="super_admin" ${roleCfg.key === 'super_admin' ? 'selected' : ''}>Super Admin</option>
+              </select>
+            </div>
+          `}
+        </td>
         <td data-label="Email Address"><code>${escapeHtml(a.email)}</code></td>
         <td data-label="Created Date" style="font-size: 0.8rem; color: var(--admin-text-muted);">${escapeHtml(a.createdAt || '2026-09-01')}</td>
         <td data-label="Status">${statusBadge}</td>
@@ -3075,14 +3444,17 @@ async function handleAddAdmin(e) {
   const salt = 'ncsyf_adm_' + Math.random().toString(36).substring(2, 10);
   const passwordHash = await hashAdminPassword(password, salt);
 
+  const normalizedRole = normalizeAdminRoleKey(role);
+  const roleCfg = getAdminRoleConfig(normalizedRole);
+
   const newAdmin = {
     id: `ADM-${String(admins.length + 1).padStart(3, '0')}`,
     name,
     email,
     passwordHash,
     salt,
-    role,
-    roleLabel: role === 'super_admin' ? 'Super Administrator' : 'Regular Administrator',
+    role: normalizedRole,
+    roleLabel: roleCfg.label,
     createdAt: new Date().toISOString().split('T')[0],
     status: 'active'
   };
@@ -3106,11 +3478,41 @@ async function handleAddAdmin(e) {
     } catch (err) {}
   }
 
-  showAdminToast(`Administrator account created for ${name} (${role === 'super_admin' ? 'Super Admin' : 'Regular Admin'})!`);
+  showAdminToast(`Administrator account created for ${name} (${roleCfg.label})!`);
   form.reset();
   closeAllModals();
   renderAdminsTable();
 }
+
+window.updateSubAdminRole = async function(adminId, newRoleValue) {
+  if (!isSuperAdmin()) {
+    showAdminToast('Access Denied: Only Super Administrators can modify administrator roles.', 'error');
+    return;
+  }
+
+  const admins = getStoredAdminUsers();
+  const admin = admins.find(a => a.id === adminId);
+  if (!admin) return;
+
+  if (admin.id === 'ADM-001' || admin.email.toLowerCase() === 'admin@ncsyf.com.ng') {
+    showAdminToast('Cannot change the role of the primary Super Administrator account.', 'error');
+    renderAdminsTable();
+    return;
+  }
+
+  const normalizedRole = normalizeAdminRoleKey(newRoleValue);
+  const roleCfg = getAdminRoleConfig(normalizedRole);
+  admin.role = normalizedRole;
+  admin.roleLabel = roleCfg.label;
+  saveAdminUsers(admins);
+
+  if (window.NCSYF_DB && window.NCSYF_DB.admins) {
+    await window.NCSYF_DB.admins.save(admin).catch(() => {});
+  }
+
+  showAdminToast(`Role for ${admin.name} updated to ${roleCfg.label} (${roleCfg.modulesSummary}).`);
+  renderAdminsTable();
+};
 
 window.toggleAdminStatus = async function(adminId) {
   if (!isSuperAdmin()) {
@@ -3815,15 +4217,24 @@ function renderGovernanceAdmin() {
   if (patronsGrid && activeAdminGovernanceData.patrons) {
     patronsGrid.innerHTML = activeAdminGovernanceData.patrons.map((p, idx) => {
       const initial = idx === 0 ? 'GP' : 'P';
+      const hasPhoto = Boolean(p.photo && String(p.photo).trim());
       return `
         <div class="gov-member-card" id="govCardAdminPatron_${idx}" data-idx="${idx}" data-photo="${escapeHtml(p.photo || '')}">
           <div class="gov-photo-picker-row">
             <div class="gov-photo-preview" id="govPreviewPatron_${idx}">
-              ${p.photo ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${initial}</span>`}
+              ${hasPhoto ? `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${initial}</span>`}
             </div>
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 0;">
               <label class="admin-label" style="margin-bottom: 4px; font-size: 0.76rem; font-weight: 700;">Upload Photo</label>
               <input type="file" accept="image/*" class="admin-input" style="padding: 5px 8px; font-size: 0.76rem;" onchange="handleGovPhotoUpload(event, 'govPreviewPatron_${idx}', 'govCardAdminPatron_${idx}')">
+              <div class="gov-photo-actions-row" id="govActions_govCardAdminPatron_${idx}" style="display: ${hasPhoto ? 'flex' : 'none'};">
+                <button type="button" class="btn-gov-photo-action" onclick="editExistingGovPhoto('govPreviewPatron_${idx}', 'govCardAdminPatron_${idx}')">
+                  ${getIconSvg('crop', { size: 12 })} <span>Crop &amp; Drag</span>
+                </button>
+                <button type="button" class="btn-gov-photo-action danger" onclick="removeGovPhoto('govPreviewPatron_${idx}', 'govCardAdminPatron_${idx}', '${initial}')">
+                  ${getIconSvg('trash-2', { size: 12 })} <span>Remove</span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="admin-form-group" style="margin-bottom: 0;">
@@ -3848,15 +4259,24 @@ function renderGovernanceAdmin() {
   if (matronsGrid && activeAdminGovernanceData.matrons) {
     matronsGrid.innerHTML = activeAdminGovernanceData.matrons.map((m, idx) => {
       const initial = idx === 0 ? 'GM' : 'M';
+      const hasPhoto = Boolean(m.photo && String(m.photo).trim());
       return `
         <div class="gov-member-card" id="govCardAdminMatron_${idx}" data-idx="${idx}" data-photo="${escapeHtml(m.photo || '')}">
           <div class="gov-photo-picker-row">
             <div class="gov-photo-preview" id="govPreviewMatron_${idx}">
-              ${m.photo ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${initial}</span>`}
+              ${hasPhoto ? `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${initial}</span>`}
             </div>
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 0;">
               <label class="admin-label" style="margin-bottom: 4px; font-size: 0.76rem; font-weight: 700;">Upload Photo</label>
               <input type="file" accept="image/*" class="admin-input" style="padding: 5px 8px; font-size: 0.76rem;" onchange="handleGovPhotoUpload(event, 'govPreviewMatron_${idx}', 'govCardAdminMatron_${idx}')">
+              <div class="gov-photo-actions-row" id="govActions_govCardAdminMatron_${idx}" style="display: ${hasPhoto ? 'flex' : 'none'};">
+                <button type="button" class="btn-gov-photo-action" onclick="editExistingGovPhoto('govPreviewMatron_${idx}', 'govCardAdminMatron_${idx}')">
+                  ${getIconSvg('crop', { size: 12 })} <span>Crop &amp; Drag</span>
+                </button>
+                <button type="button" class="btn-gov-photo-action danger" onclick="removeGovPhoto('govPreviewMatron_${idx}', 'govCardAdminMatron_${idx}', '${initial}')">
+                  ${getIconSvg('trash-2', { size: 12 })} <span>Remove</span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="admin-form-group" style="margin-bottom: 0;">
@@ -3880,15 +4300,24 @@ function renderGovernanceAdmin() {
   const necGrid = document.getElementById('govNecGrid');
   if (necGrid && activeAdminGovernanceData.nec) {
     necGrid.innerHTML = activeAdminGovernanceData.nec.map((item, idx) => {
+      const hasPhoto = Boolean(item.photo && String(item.photo).trim());
       return `
         <div class="gov-member-card" id="govCardAdminNec_${idx}" data-idx="${idx}" data-photo="${escapeHtml(item.photo || '')}">
           <div class="gov-photo-picker-row">
             <div class="gov-photo-preview" id="govPreviewNec_${idx}">
-              ${item.photo ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${idx + 1}</span>`}
+              ${hasPhoto ? `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : `<span>${idx + 1}</span>`}
             </div>
-            <div style="flex: 1;">
+            <div style="flex: 1; min-width: 0;">
               <label class="admin-label" style="margin-bottom: 4px; font-size: 0.76rem; font-weight: 700;">Upload Photo</label>
               <input type="file" accept="image/*" class="admin-input" style="padding: 5px 8px; font-size: 0.76rem;" onchange="handleGovPhotoUpload(event, 'govPreviewNec_${idx}', 'govCardAdminNec_${idx}')">
+              <div class="gov-photo-actions-row" id="govActions_govCardAdminNec_${idx}" style="display: ${hasPhoto ? 'flex' : 'none'};">
+                <button type="button" class="btn-gov-photo-action" onclick="editExistingGovPhoto('govPreviewNec_${idx}', 'govCardAdminNec_${idx}')">
+                  ${getIconSvg('crop', { size: 12 })} <span>Crop &amp; Drag</span>
+                </button>
+                <button type="button" class="btn-gov-photo-action danger" onclick="removeGovPhoto('govPreviewNec_${idx}', 'govCardAdminNec_${idx}', '${idx + 1}')">
+                  ${getIconSvg('trash-2', { size: 12 })} <span>Remove</span>
+                </button>
+              </div>
             </div>
           </div>
           <div class="admin-form-group" style="margin-bottom: 0;">
@@ -3956,11 +4385,14 @@ function renderAdminStateChapters(filterText = '') {
   }
 
   container.innerHTML = filtered.map((s, idx) => {
-    const coordAvatar = s.coordPhoto
+    const hasCoordPhoto = Boolean(s.coordPhoto && String(s.coordPhoto).trim());
+    const hasSecPhoto = Boolean(s.secPhoto && String(s.secPhoto).trim());
+
+    const coordAvatar = hasCoordPhoto
       ? `<img src="${escapeHtml(s.coordPhoto)}" alt="${escapeHtml(s.coordinator)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
       : `<span>SC</span>`;
 
-    const secAvatar = s.secPhoto
+    const secAvatar = hasSecPhoto
       ? `<img src="${escapeHtml(s.secPhoto)}" alt="${escapeHtml(s.secretary)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
       : `<span>SS</span>`;
 
@@ -3980,8 +4412,16 @@ function renderAdminStateChapters(filterText = '') {
               <div class="gov-photo-preview" id="govCoordPreview_${idx}" style="width: 44px; height: 44px; font-size: 0.85rem;">
                 ${coordAvatar}
               </div>
-              <div style="flex: 1;">
+              <div style="flex: 1; min-width: 0;">
                 <input type="file" accept="image/*" class="admin-input" style="padding: 4px; font-size: 0.72rem;" onchange="handleStatePhotoUpload(event, 'govCoordPreview_${idx}', 'govCardAdminState_${idx}', 'coord')">
+                <div class="gov-photo-actions-row" id="govActions_govCardAdminState_${idx}_coord" style="display: ${hasCoordPhoto ? 'flex' : 'none'};">
+                  <button type="button" class="btn-gov-photo-action" onclick="editExistingStatePhoto('govCoordPreview_${idx}', 'govCardAdminState_${idx}', 'coord')">
+                    ${getIconSvg('crop', { size: 11 })} <span>Crop</span>
+                  </button>
+                  <button type="button" class="btn-gov-photo-action danger" onclick="removeStatePhoto('govCoordPreview_${idx}', 'govCardAdminState_${idx}', 'coord', 'SC')">
+                    ${getIconSvg('trash-2', { size: 11 })} <span>Clear</span>
+                  </button>
+                </div>
               </div>
             </div>
             <input type="text" class="admin-input gov-coord-name" placeholder="Coordinator Name" value="${escapeHtml(s.coordinator !== 'State Coordinator' ? s.coordinator : '')}">
@@ -3996,8 +4436,16 @@ function renderAdminStateChapters(filterText = '') {
               <div class="gov-photo-preview" id="govSecPreview_${idx}" style="width: 44px; height: 44px; font-size: 0.85rem;">
                 ${secAvatar}
               </div>
-              <div style="flex: 1;">
+              <div style="flex: 1; min-width: 0;">
                 <input type="file" accept="image/*" class="admin-input" style="padding: 4px; font-size: 0.72rem;" onchange="handleStatePhotoUpload(event, 'govSecPreview_${idx}', 'govCardAdminState_${idx}', 'sec')">
+                <div class="gov-photo-actions-row" id="govActions_govCardAdminState_${idx}_sec" style="display: ${hasSecPhoto ? 'flex' : 'none'};">
+                  <button type="button" class="btn-gov-photo-action" onclick="editExistingStatePhoto('govSecPreview_${idx}', 'govCardAdminState_${idx}', 'sec')">
+                    ${getIconSvg('crop', { size: 11 })} <span>Crop</span>
+                  </button>
+                  <button type="button" class="btn-gov-photo-action danger" onclick="removeStatePhoto('govSecPreview_${idx}', 'govCardAdminState_${idx}', 'sec', 'SS')">
+                    ${getIconSvg('trash-2', { size: 11 })} <span>Clear</span>
+                  </button>
+                </div>
               </div>
             </div>
             <input type="text" class="admin-input gov-sec-name" placeholder="Secretary Name" value="${escapeHtml(s.secretary !== 'State Secretary' ? s.secretary : '')}">
@@ -4016,25 +4464,369 @@ function renderAdminStateChapters(filterText = '') {
   }).join('');
 }
 
+// ==========================================================================
+// GOVERNANCE INTERACTIVE PHOTO CROP & DRAG CONTROLLER
+// ==========================================================================
+const govCropState = {
+  img: null,
+  rawDataUrl: '',
+  zoom: 1,
+  baseScale: 1,
+  offsetX: 0,
+  offsetY: 0,
+  isDragging: false,
+  dragStartX: 0,
+  dragStartY: 0,
+  startOffsetX: 0,
+  startOffsetY: 0,
+  target: null, // { previewId, cardId, stateRole }
+  listenersBound: false
+};
+
+const GOV_CROP_VIEW_SIZE = 320;
+const GOV_CROP_RADIUS = 136;
+
+function clampGovCropOffsets() {
+  if (!govCropState.img) return;
+  const scale = govCropState.baseScale * govCropState.zoom;
+  const halfW = (govCropState.img.naturalWidth * scale) / 2;
+  const halfH = (govCropState.img.naturalHeight * scale) / 2;
+  const maxOffsetX = Math.max(0, halfW - GOV_CROP_RADIUS);
+  const maxOffsetY = Math.max(0, halfH - GOV_CROP_RADIUS);
+  govCropState.offsetX = Math.min(maxOffsetX, Math.max(-maxOffsetX, govCropState.offsetX));
+  govCropState.offsetY = Math.min(maxOffsetY, Math.max(-maxOffsetY, govCropState.offsetY));
+}
+
+function drawGovPhotoCropCanvas() {
+  const canvas = document.getElementById('govPhotoCropCanvas');
+  if (!canvas || !govCropState.img) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetPx = GOV_CROP_VIEW_SIZE * dpr;
+  if (canvas.width !== targetPx || canvas.height !== targetPx) {
+    canvas.width = targetPx;
+    canvas.height = targetPx;
+  }
+
+  const ctx = canvas.getContext('2d');
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, GOV_CROP_VIEW_SIZE, GOV_CROP_VIEW_SIZE);
+
+  // Background fill
+  ctx.fillStyle = '#072017';
+  ctx.fillRect(0, 0, GOV_CROP_VIEW_SIZE, GOV_CROP_VIEW_SIZE);
+
+  // Draw positioned & zoomed photo
+  clampGovCropOffsets();
+  const scale = govCropState.baseScale * govCropState.zoom;
+  const drawW = govCropState.img.naturalWidth * scale;
+  const drawH = govCropState.img.naturalHeight * scale;
+  const cx = GOV_CROP_VIEW_SIZE / 2;
+  const cy = GOV_CROP_VIEW_SIZE / 2;
+
+  ctx.drawImage(
+    govCropState.img,
+    cx + govCropState.offsetX - drawW / 2,
+    cy + govCropState.offsetY - drawH / 2,
+    drawW,
+    drawH
+  );
+
+  // Darken outside circular portrait mask using evenodd fill
+  ctx.fillStyle = 'rgba(7, 32, 23, 0.58)';
+  ctx.beginPath();
+  ctx.rect(0, 0, GOV_CROP_VIEW_SIZE, GOV_CROP_VIEW_SIZE);
+  ctx.arc(cx, cy, GOV_CROP_RADIUS, 0, Math.PI * 2, true);
+  ctx.fill('evenodd');
+
+  // Subtle alignment guides while dragging
+  if (govCropState.isDragging) {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - GOV_CROP_RADIUS);
+    ctx.lineTo(cx, cy + GOV_CROP_RADIUS);
+    ctx.moveTo(cx - GOV_CROP_RADIUS, cy);
+    ctx.lineTo(cx + GOV_CROP_RADIUS, cy);
+    ctx.stroke();
+  }
+
+  // Gold circular portrait frame
+  ctx.strokeStyle = '#C8A64B';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, GOV_CROP_RADIUS, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function ensureGovCropEditorBound() {
+  if (govCropState.listenersBound) return;
+  const canvas = document.getElementById('govPhotoCropCanvas');
+  const zoomInput = document.getElementById('govPhotoCropZoom');
+  const btnZoomIn = document.getElementById('btnCropZoomIn');
+  const btnZoomOut = document.getElementById('btnCropZoomOut');
+  const btnReset = document.getElementById('btnCropReset');
+  const btnApply = document.getElementById('btnApplyCroppedPhoto');
+
+  if (!canvas || !zoomInput || !btnApply) return;
+  govCropState.listenersBound = true;
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (!govCropState.img) return;
+    govCropState.isDragging = true;
+    const rect = canvas.getBoundingClientRect();
+    const ratioX = GOV_CROP_VIEW_SIZE / (rect.width || GOV_CROP_VIEW_SIZE);
+    const ratioY = GOV_CROP_VIEW_SIZE / (rect.height || GOV_CROP_VIEW_SIZE);
+    govCropState.dragStartX = e.clientX * ratioX;
+    govCropState.dragStartY = e.clientY * ratioY;
+    govCropState.startOffsetX = govCropState.offsetX;
+    govCropState.startOffsetY = govCropState.offsetY;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    drawGovPhotoCropCanvas();
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!govCropState.isDragging || !govCropState.img) return;
+    const rect = canvas.getBoundingClientRect();
+    const ratioX = GOV_CROP_VIEW_SIZE / (rect.width || GOV_CROP_VIEW_SIZE);
+    const ratioY = GOV_CROP_VIEW_SIZE / (rect.height || GOV_CROP_VIEW_SIZE);
+    const curX = e.clientX * ratioX;
+    const curY = e.clientY * ratioY;
+    govCropState.offsetX = govCropState.startOffsetX + (curX - govCropState.dragStartX);
+    govCropState.offsetY = govCropState.startOffsetY + (curY - govCropState.dragStartY);
+    drawGovPhotoCropCanvas();
+  });
+
+  const stopDrag = (e) => {
+    if (!govCropState.isDragging) return;
+    govCropState.isDragging = false;
+    try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+    drawGovPhotoCropCanvas();
+  };
+
+  canvas.addEventListener('pointerup', stopDrag);
+  canvas.addEventListener('pointercancel', stopDrag);
+
+  canvas.addEventListener('wheel', (e) => {
+    if (!govCropState.img) return;
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.08 : -0.08;
+    govCropState.zoom = Math.min(3, Math.max(1, govCropState.zoom + delta));
+    zoomInput.value = govCropState.zoom.toFixed(2);
+    drawGovPhotoCropCanvas();
+  }, { passive: false });
+
+  zoomInput.addEventListener('input', (e) => {
+    govCropState.zoom = parseFloat(e.target.value) || 1;
+    drawGovPhotoCropCanvas();
+  });
+
+  if (btnZoomIn) {
+    btnZoomIn.addEventListener('click', () => {
+      govCropState.zoom = Math.min(3, govCropState.zoom + 0.15);
+      zoomInput.value = govCropState.zoom.toFixed(2);
+      drawGovPhotoCropCanvas();
+    });
+  }
+
+  if (btnZoomOut) {
+    btnZoomOut.addEventListener('click', () => {
+      govCropState.zoom = Math.max(1, govCropState.zoom - 0.15);
+      zoomInput.value = govCropState.zoom.toFixed(2);
+      drawGovPhotoCropCanvas();
+    });
+  }
+
+  if (btnReset) {
+    btnReset.addEventListener('click', () => {
+      govCropState.zoom = 1;
+      govCropState.offsetX = 0;
+      govCropState.offsetY = 0;
+      zoomInput.value = '1';
+      drawGovPhotoCropCanvas();
+    });
+  }
+
+  btnApply.addEventListener('click', () => {
+    if (!govCropState.img || !govCropState.target) return;
+
+    const outSize = 480;
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = outSize;
+    outCanvas.height = outSize;
+    const outCtx = outCanvas.getContext('2d');
+
+    outCtx.fillStyle = '#FFFFFF';
+    outCtx.fillRect(0, 0, outSize, outSize);
+
+    clampGovCropOffsets();
+    const viewDiameter = GOV_CROP_RADIUS * 2;
+    const exportFactor = outSize / viewDiameter;
+    const scale = govCropState.baseScale * govCropState.zoom * exportFactor;
+    const drawW = govCropState.img.naturalWidth * scale;
+    const drawH = govCropState.img.naturalHeight * scale;
+    const outCenter = outSize / 2;
+
+    outCtx.drawImage(
+      govCropState.img,
+      outCenter + govCropState.offsetX * exportFactor - drawW / 2,
+      outCenter + govCropState.offsetY * exportFactor - drawH / 2,
+      drawW,
+      drawH
+    );
+
+    const croppedDataUrl = outCanvas.toDataURL('image/jpeg', 0.88);
+    const { previewId, cardId, stateRole } = govCropState.target;
+
+    const previewEl = document.getElementById(previewId);
+    if (previewEl) {
+      previewEl.innerHTML = `<img src="${croppedDataUrl}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+    }
+
+    const cardEl = document.getElementById(cardId);
+    if (cardEl) {
+      if (stateRole === 'coord') {
+        cardEl.dataset.coordPhoto = croppedDataUrl;
+        cardEl.dataset.rawCoordPhoto = govCropState.rawDataUrl;
+        const actionsRow = document.getElementById(`govActions_${cardId}_coord`);
+        if (actionsRow) actionsRow.style.display = 'flex';
+        syncCurrentStateInputsToActiveData();
+      } else if (stateRole === 'sec') {
+        cardEl.dataset.secPhoto = croppedDataUrl;
+        cardEl.dataset.rawSecPhoto = govCropState.rawDataUrl;
+        const actionsRow = document.getElementById(`govActions_${cardId}_sec`);
+        if (actionsRow) actionsRow.style.display = 'flex';
+        syncCurrentStateInputsToActiveData();
+      } else {
+        cardEl.dataset.photo = croppedDataUrl;
+        cardEl.dataset.rawPhoto = govCropState.rawDataUrl;
+        const actionsRow = document.getElementById(`govActions_${cardId}`);
+        if (actionsRow) actionsRow.style.display = 'flex';
+      }
+    }
+
+    const cropModal = document.getElementById('govPhotoCropModal');
+    if (cropModal) cropModal.classList.remove('active');
+    showAdminToast('Cropped photo applied! Click "Save Governance Changes" to publish.', 'info');
+  });
+}
+
+function openGovPhotoCropModal(dataUrl, targetConfig) {
+  if (!dataUrl) return;
+  ensureGovCropEditorBound();
+
+  const img = new Image();
+  img.onload = function() {
+    govCropState.img = img;
+    govCropState.rawDataUrl = dataUrl;
+    govCropState.target = targetConfig;
+    const minDim = GOV_CROP_RADIUS * 2;
+    govCropState.baseScale = Math.max(minDim / (img.naturalWidth || 1), minDim / (img.naturalHeight || 1));
+    govCropState.zoom = 1;
+    govCropState.offsetX = 0;
+    govCropState.offsetY = 0;
+
+    const zoomInput = document.getElementById('govPhotoCropZoom');
+    if (zoomInput) zoomInput.value = '1';
+
+    openModal('govPhotoCropModal');
+    requestAnimationFrame(() => drawGovPhotoCropCanvas());
+  };
+  img.onerror = function() {
+    showAdminToast('Could not load image for cropping.', 'error');
+  };
+  img.src = dataUrl;
+}
+
+window.editExistingGovPhoto = function(previewId, cardId) {
+  const cardEl = document.getElementById(cardId);
+  if (!cardEl) return;
+  const src = cardEl.dataset.rawPhoto || cardEl.dataset.photo;
+  if (!src) {
+    showAdminToast('Please upload a photo first.', 'info');
+    return;
+  }
+  openGovPhotoCropModal(src, { previewId, cardId, stateRole: null });
+};
+
+window.removeGovPhoto = function(previewId, cardId, fallbackInitial) {
+  const cardEl = document.getElementById(cardId);
+  if (cardEl) {
+    cardEl.dataset.photo = '';
+    cardEl.dataset.rawPhoto = '';
+  }
+  const previewEl = document.getElementById(previewId);
+  if (previewEl) {
+    previewEl.innerHTML = `<span>${escapeHtml(fallbackInitial || 'NO')}</span>`;
+  }
+  const actionsRow = document.getElementById(`govActions_${cardId}`);
+  if (actionsRow) actionsRow.style.display = 'none';
+  showAdminToast('Photo cleared. Click "Save Governance Changes" to update.', 'info');
+};
+
+window.editExistingStatePhoto = function(previewId, cardId, role) {
+  const cardEl = document.getElementById(cardId);
+  if (!cardEl) return;
+  const src = role === 'coord'
+    ? (cardEl.dataset.rawCoordPhoto || cardEl.dataset.coordPhoto)
+    : (cardEl.dataset.rawSecPhoto || cardEl.dataset.secPhoto);
+  if (!src) {
+    showAdminToast('Please upload a photo first.', 'info');
+    return;
+  }
+  openGovPhotoCropModal(src, { previewId, cardId, stateRole: role });
+};
+
+window.removeStatePhoto = function(previewId, cardId, role, fallbackInitial) {
+  const cardEl = document.getElementById(cardId);
+  if (cardEl) {
+    if (role === 'coord') {
+      cardEl.dataset.coordPhoto = '';
+      cardEl.dataset.rawCoordPhoto = '';
+    } else {
+      cardEl.dataset.secPhoto = '';
+      cardEl.dataset.rawSecPhoto = '';
+    }
+    syncCurrentStateInputsToActiveData();
+  }
+  const previewEl = document.getElementById(previewId);
+  if (previewEl) {
+    previewEl.innerHTML = `<span>${escapeHtml(fallbackInitial || 'SO')}</span>`;
+  }
+  const actionsRow = document.getElementById(`govActions_${cardId}_${role}`);
+  if (actionsRow) actionsRow.style.display = 'none';
+  showAdminToast('State official photo cleared. Click "Save Governance Changes" to update.', 'info');
+};
+
+function validateGovUploadFile(file) {
+  const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  const ALLOWED_IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+  const ext = (file.name ? file.name.split('.').pop() || '' : '').toLowerCase();
+  if (!ALLOWED_IMAGE_EXTS.includes(ext) || (file.type && !ALLOWED_IMAGE_TYPES.includes(file.type))) {
+    showAdminToast('Please select a valid image file (PNG, JPG, WebP, GIF).', 'error');
+    return false;
+  }
+  if (file.size > 15 * 1024 * 1024) {
+    showAdminToast('Image exceeds maximum allowed size (15 MB).', 'error');
+    return false;
+  }
+  return true;
+}
+
 window.handleGovPhotoUpload = function(event, previewId, cardId) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) {
-    showAdminToast('Please select a valid image file (PNG, JPG, WebP).', 'error');
+  if (!validateGovUploadFile(file)) {
+    event.target.value = '';
     return;
   }
   const reader = new FileReader();
   reader.onload = function(e) {
-    const dataUrl = e.target.result;
-    const previewEl = document.getElementById(previewId);
-    if (previewEl) {
-      previewEl.innerHTML = `<img src="${dataUrl}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
-    }
-    const cardEl = document.getElementById(cardId);
-    if (cardEl) {
-      cardEl.dataset.photo = dataUrl;
-    }
-    showAdminToast('Photo loaded. Click "Save Governance Changes" to publish.', 'info');
+    openGovPhotoCropModal(e.target.result, { previewId, cardId, stateRole: null });
+    event.target.value = '';
   };
   reader.readAsDataURL(file);
 };
@@ -4042,29 +4834,23 @@ window.handleGovPhotoUpload = function(event, previewId, cardId) {
 window.handleStatePhotoUpload = function(event, previewId, cardId, role) {
   const file = event.target.files && event.target.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) {
-    showAdminToast('Please select a valid image file.', 'error');
+  if (!validateGovUploadFile(file)) {
+    event.target.value = '';
     return;
   }
   const reader = new FileReader();
   reader.onload = function(e) {
-    const dataUrl = e.target.result;
-    const previewEl = document.getElementById(previewId);
-    if (previewEl) {
-      previewEl.innerHTML = `<img src="${dataUrl}" alt="Preview" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
-    }
-    const cardEl = document.getElementById(cardId);
-    if (cardEl) {
-      if (role === 'coord') cardEl.dataset.coordPhoto = dataUrl;
-      if (role === 'sec') cardEl.dataset.secPhoto = dataUrl;
-    }
-    syncCurrentStateInputsToActiveData();
-    showAdminToast('State official photo loaded. Click "Save Governance Changes" to publish.', 'info');
+    openGovPhotoCropModal(e.target.result, { previewId, cardId, stateRole: role });
+    event.target.value = '';
   };
   reader.readAsDataURL(file);
 };
 
 window.saveGovernanceChanges = async function() {
+  if (!canAccessAdminTab('governance')) {
+    showAdminToast('Access Denied: You do not have permission to modify Governance settings.', 'error');
+    return;
+  }
   if (!activeAdminGovernanceData) return;
 
   // 1. Read Patrons

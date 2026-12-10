@@ -16,16 +16,16 @@
   <meta property="og:title" content="NCSYF | Nigeria Civil Service Youths Forum — Official Platform">
   <meta property="og:description" content="Discover the Nigeria Civil Service Youths Forum (NCSYF), empowering young Nigerian civil servants through collaboration, leadership, and public sector innovation.">
   <meta property="og:url" content="https://www.ncsyf.com.ng/">
-  <meta property="og:image" content="https://www.ncsyf.com.ng/images/nigeria_network_map.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Nigeria Civil Service Youths Forum National Network">
+  <meta property="og:image" content="https://www.ncsyf.com.ng/images/nigeria_network_visual.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="National Youth Civil Service Network visual">
 
   <!-- Twitter / X Cards -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NCSYF | Nigeria Civil Service Youths Forum — Official Platform">
   <meta name="twitter:description" content="Discover the Nigeria Civil Service Youths Forum (NCSYF), empowering young Nigerian civil servants through collaboration, leadership, and public sector innovation.">
-  <meta name="twitter:image" content="https://www.ncsyf.com.ng/images/nigeria_network_map.jpg">
+  <meta name="twitter:image" content="https://www.ncsyf.com.ng/images/nigeria_network_visual.png">
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=2.4">
+  <link rel="stylesheet" href="css/styles.css?v=3.8">
 
   <!-- JSON-LD Structured Data: Organization & WebSite -->
   <script type="application/ld+json">
@@ -61,9 +61,9 @@
         "url": "https://www.ncsyf.com.ng/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.ncsyf.com.ng/images/logo.png"
+          "url": "https://www.ncsyf.com.ng/images/logo-full.png"
         },
-        "image": "https://www.ncsyf.com.ng/images/nigeria_network_map.jpg",
+        "image": "https://www.ncsyf.com.ng/images/nigeria_network_visual.png",
         "description": "Official platform empowering young Nigerian public servants through collaboration, leadership, innovation, and active participation in national development.",
         "address": {
           "@type": "PostalAddress",
@@ -92,7 +92,7 @@
   <nav class="navbar" id="navbar">
     <div class="navbar__inner">
       <a href="index.html" class="navbar__logo" aria-label="NCSYF — Nigeria Civil Service Youths' Forum Home">
-        <img src="images/logo.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="navbar__logo-img">
+        <img src="images/logo-full.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="navbar__logo-img">
       </a>
       <div class="navbar__links" id="navLinks">
         <!-- 1. Home -->
@@ -101,7 +101,7 @@
         <!-- 2. About Us Dropdown -->
         <div class="navbar__dropdown">
           <button class="navbar__dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-            About Us
+            About NCSYF
             <svg class="navbar__dropdown-chevron" viewBox="0 0 20 20">
               <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
             </svg>
@@ -169,7 +169,7 @@
         <!-- 4. Projects Dropdown -->
         <div class="navbar__dropdown">
           <button class="navbar__dropdown-toggle" aria-expanded="false" aria-haspopup="true">
-            Projects
+            Our Projects
             <svg class="navbar__dropdown-chevron" viewBox="0 0 20 20">
               <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
             </svg>
@@ -236,7 +236,7 @@
         <!-- 6. Sign In CTA -->
         <div class="navbar__cta">
           <button class="btn btn--green-gradient btn--sm" data-open-signin>
-            <span>Sign In</span>
+            <span>Member Portal</span>
           </button>
         </div>
       </div>
@@ -261,14 +261,14 @@
             Young Minds. <span class="highlight">Strong Service.</span> Better Nigeria
           </h1>
           <p class="hero__subline">
-            Unifying young minds across all ministries, departments, and agencies (MDAs) to transform public sector policies into measurable impact for all Nigerians.
+            A national platform connecting young Nigerian civil servants across all tiers of government to lead, innovate, collaborate and deliver public services that accelerate national development.
           </p>
           <div class="hero__actions-group">
             <a href="membership.html#register" class="btn btn--accent btn--lg">
-              <span>Become a Member →</span>
+              <span>Join the Forum</span>
             </a>
-            <a href="projects.html" class="btn btn--outline-white btn--lg">
-              <span>Explore Projects</span>
+            <a href="https://www.ncsyf.com.ng/about#vision-mission" id="btnDiscoverMission" class="btn btn--outline-white btn--lg">
+              <span>Discover Our Mission</span>
             </a>
           </div>
 
@@ -296,46 +296,9 @@
           </div>
         </div>
 
-        <!-- Hero Right Column: Engaging Visual Card (Nigeria Map Network & African Youths Photo) -->
-        <div class="hero__visual fade-in">
-          <div class="hero__visual-card">
-            <!-- View Mode Switcher -->
-            <div class="visual-switcher">
-              <button class="visual-switcher__btn active" data-target="paneMap">
-                <span style="display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="map" style="width: 15px; height: 15px;"></i> Connected States Network</span>
-              </button>
-              <button class="visual-switcher__btn" data-target="paneYouth">
-                <span style="display: inline-flex; align-items: center; gap: 6px;"><i data-lucide="users" style="width: 15px; height: 15px;"></i> African Youths in Service</span>
-              </button>
-            </div>
-
-            <!-- Pane 1: Connected Nigeria States Network Map -->
-            <div class="visual-pane active" id="paneMap">
-              <div class="nigeria-map-box" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: var(--radius-lg); overflow: hidden; background: rgba(8, 41, 28, 0.6); padding: var(--space-xs);">
-                <img src="images/nigeria_network_map.jpg" alt="Nigeria Civil Service Youths’ Forum Inter-State Network Map" class="nigeria-network-map-img" style="width: 100%; height: auto; max-height: 380px; object-fit: contain; border-radius: var(--radius-md); filter: drop-shadow(0 12px 30px rgba(0,0,0,0.5)); display: block;">
-                <!-- National Coordination Hub Toast Card -->
-                <div class="map-info-toast" id="mapInfoToast" style="position: static; margin-top: 10px; width: 100%; box-sizing: border-box;">
-                  <span><strong>National Coordination Hub</strong> • Abuja (FCT) &amp; 36 State Chapters</span>
-                  <span style="color: var(--color-accent); font-weight:700;">Nationwide Connected Network</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Pane 2: African Youths in Public Service -->
-            <div class="visual-pane" id="paneYouth">
-              <div class="youth-photo-box">
-                <img src="images/african-youth-civil-servants.jpg" alt="Young African Civil Servants in Conference Strategy Session" loading="lazy" width="800" height="600">
-                <div class="floating-badge floating-badge--top-right">
-                  <span>🇳🇬 Non-Partisan Forum</span>
-                </div>
-                <div class="youth-photo-overlay">
-                  <h4>Transformative Youth Leadership</h4>
-                  <p>Young civil servants aged 18–35 driving policy implementation and public innovation across Federal, State, and LGA ministries.</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
+        <!-- Hero Right Column: Nigeria Network Map (standalone) -->
+        <div class="hero__visual hero__visual--map-only fade-in">
+          <img src="images/nigeria_network_visual.png" alt="Map of Nigeria rendered as a connected gold network" class="hero__map-img" width="1024" height="1024">
         </div>
       </div>
     </div>
@@ -401,48 +364,63 @@
       </div>
 
       <div class="objectives-grid">
-        <!-- Priority 1 -->
+        <!-- Objective 01 -->
         <div class="objective-card fade-in">
-          <div class="objective-card__num">01</div>
+          <div class="objective-card__top">
+            <div class="objective-card__num">01</div>
+            <div class="objective-card__icon"><i data-lucide="graduation-cap"></i></div>
+          </div>
           <h3 class="objective-card__title">Professional Development</h3>
           <p class="objective-card__text">
-            Promoting continuous learning, through structured training, seminars, workshops and conferences.
+            Training, seminars, workshops and capacity-building opportunities for young civil servants.
           </p>
         </div>
 
-        <!-- Priority 2 -->
+        <!-- Objective 02 -->
         <div class="objective-card fade-in">
-          <div class="objective-card__num">02</div>
-          <h3 class="objective-card__title">Innovation & Digital Transformation</h3>
+          <div class="objective-card__top">
+            <div class="objective-card__num">02</div>
+            <div class="objective-card__icon"><i data-lucide="trending-up"></i></div>
+          </div>
+          <h3 class="objective-card__title">Economic Empowerment</h3>
           <p class="objective-card__text">
-            Encouraging researches, innovations and the adoption of technologies to improve service delivery in the public service sector.
+            Alternative income opportunities through ICT, skills acquisition and agro-allied ventures.
           </p>
         </div>
 
-        <!-- Priority 3 -->
+        <!-- Objective 03 -->
         <div class="objective-card fade-in">
-          <div class="objective-card__num">03</div>
-          <h3 class="objective-card__title">Networking & Collaboration</h3>
+          <div class="objective-card__top">
+            <div class="objective-card__num">03</div>
+            <div class="objective-card__icon"><i data-lucide="cpu"></i></div>
+          </div>
+          <h3 class="objective-card__title">Innovation and Digital Transformation</h3>
           <p class="objective-card__text">
-            Creating platforms that connect young public servants in Ministries, Departments and Agencies across the three tiers of Government.
+            Research, innovation and technology-driven improvements within the public sector.
           </p>
         </div>
 
-        <!-- Priority 4 -->
+        <!-- Objective 04 -->
         <div class="objective-card fade-in">
-          <div class="objective-card__num">04</div>
-          <h3 class="objective-card__title">Youth Empowerment</h3>
+          <div class="objective-card__top">
+            <div class="objective-card__num">04</div>
+            <div class="objective-card__icon"><i data-lucide="users"></i></div>
+          </div>
+          <h3 class="objective-card__title">Networking and Collaboration</h3>
           <p class="objective-card__text">
-            Advancing skills acquisition, ICT development and agro-allied initiatives in partnership with government institutions and relevant private sectors.
+            Connecting young civil servants across Ministries, Departments and Agencies.
           </p>
         </div>
 
-        <!-- Priority 5 -->
+        <!-- Objective 05 -->
         <div class="objective-card fade-in">
-          <div class="objective-card__num">05</div>
-          <h3 class="objective-card__title">Policy Advocacy & Welfare</h3>
+          <div class="objective-card__top">
+            <div class="objective-card__num">05</div>
+            <div class="objective-card__icon"><i data-lucide="heart-handshake"></i></div>
+          </div>
+          <h3 class="objective-card__title">Advocacy and Welfare</h3>
           <p class="objective-card__text">
-            Championing policies and programmes that strengthen community services and welfare of the general public.
+            Promoting policies and programmes that advance the welfare and development of young civil servants.
           </p>
         </div>
       </div>
@@ -636,7 +614,7 @@
       <div class="footer__grid">
         <div class="footer__brand">
           <a href="index.html" class="footer__logo-link" style="display: inline-block; margin-bottom: var(--space-md);" aria-label="NCSYF Home">
-            <img src="images/logo.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="footer__logo-img" loading="lazy" width="180" height="50">
+            <img src="images/logo-full.png" alt="NCSYF — Nigeria Civil Service Youths' Forum" class="footer__logo-img" loading="lazy" width="280" height="39">
           </a>
           <p>
             <strong>Nigeria Civil Service Youths' Forum (NCSYF)</strong> — a non-partisan professional body established to promote excellence, innovation, integrity and transformative leadership across Nigeria's public service.
@@ -688,7 +666,7 @@
       <!-- Main Sign In View -->
       <div id="authMainSection">
         <div class="modal-brand">
-          <img src="images/logo.png" alt="NCSYF Logo" class="modal-brand__logo">
+          <img src="images/logo-full.png" alt="NCSYF Logo" class="modal-brand__logo">
           <h3 id="modalTitle">Member Portal</h3>
           <p>Sign in to access your member dashboard and chapter initiatives</p>
         </div>
@@ -756,11 +734,11 @@
   <script src="js/lucide.min.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/supabase.min.js"></script>
-  <script src="js/supabase-env.js?v=3.6"></script>
-  <script src="js/supabase-config.js?v=3.6"></script>
-  <script src="js/supabase-db.js?v=3.6"></script>
-  <script src="js/email-client.js?v=3.6"></script>
-  <script src="js/auth-service.js?v=3.6"></script>
-  <script src="js/main.js?v=3.6"></script>
+  <script src="js/supabase-env.js?v=3.8"></script>
+  <script src="js/supabase-config.js?v=3.8"></script>
+  <script src="js/supabase-db.js?v=3.8"></script>
+  <script src="js/email-client.js?v=3.8"></script>
+  <script src="js/auth-service.js?v=3.8"></script>
+  <script src="js/main.js?v=3.8"></script>
 </body>
 </html>

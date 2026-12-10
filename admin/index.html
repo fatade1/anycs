@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
   <link rel="shortcut icon" href="images/favicon.ico">
-  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin.css?v=3.8">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
     <div class="admin-login-card">
       <div class="admin-login-header">
         <a href="https://www.ncsyf.com.ng" title="NCSYF Public Website">
-          <img src="images/logo.png" alt="NCSYF Logo" class="admin-login-logo">
+          <img src="images/logo-full.png" alt="NCSYF Logo" class="admin-login-logo" style="max-width: 280px; height: 42px;">
         </a>
         <h1 class="admin-login-title">Admin Management Portal</h1>
         <p class="admin-login-subtitle">Nigeria Civil Service Youths' Forum (NCSYF)</p>
@@ -169,13 +169,13 @@
 
         <div class="admin-header-right">
           <span class="header-role-pill" id="headerRoleBadge"><i data-lucide="shield"></i> <span id="headerRoleText">Super Admin</span></span>
-          <button type="button" class="btn-header-action" onclick="openCreateGalleryModal()">
+          <button type="button" class="btn-header-action" id="btnHeaderUploadPhotos" onclick="openCreateGalleryModal()">
             <i data-lucide="camera"></i><span>+ Upload Photos</span>
           </button>
-          <button type="button" class="btn-header-action" onclick="openModal('newProjectModal')">
+          <button type="button" class="btn-header-action" id="btnHeaderNewProject" onclick="openCreateProjectModal()">
             <span>+ New Project</span>
           </button>
-          <button type="button" class="btn-header-action" onclick="openModal('newResourceModal')">
+          <button type="button" class="btn-header-action" id="btnHeaderUploadResource" onclick="openModal('newResourceModal')">
             <span>+ Upload Resource</span>
           </button>
           <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-admin-logout>
@@ -376,14 +376,19 @@
                 </div>
 
                 <select id="projectSectorFilter" class="filter-select">
-                  <option value="all">All Priority Sectors</option>
-                  <option value="Technology">Technology &amp; Innovation</option>
-                  <option value="Agriculture">Agriculture &amp; Food Security</option>
-                  <option value="Healthcare">Healthcare &amp; Social Welfare</option>
-                  <option value="Governance">Governance &amp; Economy</option>
+                  <option value="all">All Projects (Track A &amp; Track B)</option>
+                  <option value="track_a_all">Track A – All 7 National Sectors</option>
+                  <option value="Education and Youth Capacity Development">Sector 01: Education &amp; Youth Capacity</option>
+                  <option value="Health and Public Wellbeing">Sector 02: Health &amp; Public Wellbeing</option>
+                  <option value="Agriculture and Food Security">Sector 03: Agriculture &amp; Food Security</option>
+                  <option value="ICT, Innovation and Digital Skills">Sector 04: ICT, Innovation &amp; Digital Skills</option>
+                  <option value="Governance and Civic Engagement">Sector 05: Governance &amp; Civic Engagement</option>
+                  <option value="Energy, Environment and Climate Resilience">Sector 06: Energy, Environment &amp; Climate</option>
+                  <option value="Industry, Entrepreneurship and Economic Empowerment">Sector 07: Industry &amp; Economic Empowerment</option>
+                  <option value="track_b_all">Track B – All State Chapter Projects</option>
                 </select>
 
-                <button type="button" class="btn-admin btn-primary-green btn-admin-sm" onclick="openModal('newProjectModal')">
+                <button type="button" class="btn-admin btn-primary-green btn-admin-sm" onclick="openCreateProjectModal()">
                   <i data-lucide="plus"></i><span>Add / Upload Project</span>
                 </button>
               </div>
@@ -753,103 +758,106 @@
               <label class="admin-label" for="newProjectTrack">Project Track *</label>
               <select id="newProjectTrack" class="admin-select" required>
                 <option value="Track A">Track A – By Sector (Thematic, Multi-State)</option>
-                <option value="Track B">Track B – By State (Locally Scoped)</option>
+                <option value="Track B">Track B – By State Chapter (Locally Scoped)</option>
               </select>
             </div>
 
             <div class="admin-form-group">
               <label class="admin-label" for="newProjectStatus">Status *</label>
               <select id="newProjectStatus" class="admin-select" required>
-                <option value="active">Active Implementation</option>
-                <option value="planning">Planning &amp; Review</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="ongoing" selected>Ongoing</option>
                 <option value="completed">Completed</option>
               </select>
             </div>
           </div>
 
           <!-- Dynamic Track Selection Fields -->
-          <!-- Track A: 7 Priority Sectors -->
-          <div class="admin-form-group" id="projectTrackAGroup">
-            <label class="admin-label" for="newProjectSectorTrackA">Track A Priority Sector *</label>
-            <select id="newProjectSectorTrackA" class="admin-select">
-              <option value="Education and Youth Capacity Development">Education and Youth Capacity Development</option>
-              <option value="Health and Public Wellbeing">Health and Public Wellbeing</option>
-              <option value="Agriculture and Food Security">Agriculture and Food Security</option>
-              <option value="ICT, Innovation and Digital Skills">ICT, Innovation and Digital Skills</option>
-              <option value="Governance and Civic Engagement">Governance and Civic Engagement</option>
-              <option value="Energy, Environment and Climate Resilience">Energy, Environment and Climate Resilience</option>
-              <option value="Industry, Entrepreneurship and Economic Empowerment">Industry, Entrepreneurship and Economic Empowerment</option>
-            </select>
-          </div>
-
-          <!-- Track B: 36 States + FCT Multi-Select Dropdown -->
-          <div class="admin-form-group" id="projectTrackBGroup" style="display: none;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <label class="admin-label" for="newProjectStatesTrackB" style="margin-bottom: 0;">Target States &amp; FCT (Select at least one, or multiple) *</label>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnToggleAllStates" style="padding: 2px 8px; font-size: 0.72rem;">Toggle Select All</button>
+          <div class="admin-form-grid-2">
+            <!-- Track A: 7 Priority Sectors -->
+            <div class="admin-form-group" id="projectTrackAGroup">
+              <label class="admin-label" for="newProjectSectorTrackA">Track A Priority Sector *</label>
+              <select id="newProjectSectorTrackA" class="admin-select">
+                <option value="Education and Youth Capacity Development">01. Education and Youth Capacity Development</option>
+                <option value="Health and Public Wellbeing">02. Health and Public Wellbeing</option>
+                <option value="Agriculture and Food Security">03. Agriculture and Food Security</option>
+                <option value="ICT, Innovation and Digital Skills">04. ICT, Innovation and Digital Skills</option>
+                <option value="Governance and Civic Engagement">05. Governance and Civic Engagement</option>
+                <option value="Energy, Environment and Climate Resilience">06. Energy, Environment and Climate Resilience</option>
+                <option value="Industry, Entrepreneurship and Economic Empowerment">07. Industry, Entrepreneurship and Economic Empowerment</option>
+              </select>
             </div>
-            <select id="newProjectStatesTrackB" class="admin-select" multiple size="6" style="height: auto; min-height: 125px;">
-              <option value="Abia">Abia</option>
-              <option value="Adamawa">Adamawa</option>
-              <option value="Akwa Ibom">Akwa Ibom</option>
-              <option value="Anambra">Anambra</option>
-              <option value="Bauchi">Bauchi</option>
-              <option value="Bayelsa">Bayelsa</option>
-              <option value="Benue">Benue</option>
-              <option value="Borno">Borno</option>
-              <option value="Cross River">Cross River</option>
-              <option value="Delta">Delta</option>
-              <option value="Ebonyi">Ebonyi</option>
-              <option value="Edo">Edo</option>
-              <option value="Ekiti">Ekiti</option>
-              <option value="Enugu">Enugu</option>
-              <option value="FCT (Abuja)">FCT (Abuja)</option>
-              <option value="Gombe">Gombe</option>
-              <option value="Imo">Imo</option>
-              <option value="Jigawa">Jigawa</option>
-              <option value="Kaduna">Kaduna</option>
-              <option value="Kano">Kano</option>
-              <option value="Katsina">Katsina</option>
-              <option value="Kebbi">Kebbi</option>
-              <option value="Kogi">Kogi</option>
-              <option value="Kwara">Kwara</option>
-              <option value="Lagos">Lagos</option>
-              <option value="Nasarawa">Nasarawa</option>
-              <option value="Niger">Niger</option>
-              <option value="Ogun">Ogun</option>
-              <option value="Ondo">Ondo</option>
-              <option value="Osun">Osun</option>
-              <option value="Oyo">Oyo</option>
-              <option value="Plateau">Plateau</option>
-              <option value="Rivers">Rivers</option>
-              <option value="Sokoto">Sokoto</option>
-              <option value="Taraba">Taraba</option>
-              <option value="Yobe">Yobe</option>
-              <option value="Zamfara">Zamfara</option>
-            </select>
-            <span style="font-size: 0.75rem; color: var(--admin-text-muted); display: block; margin-top: 4px;">Hold Ctrl / Cmd (or tap on mobile) to select multiple states.</span>
+
+            <!-- Track B: Project State Chapter (36 States + FCT) -->
+            <div class="admin-form-group" id="projectTrackBGroup" style="display: none;">
+              <label class="admin-label" for="newProjectStateChapter">Project State Chapter *</label>
+              <select id="newProjectStateChapter" class="admin-select">
+                <option value="Abia">Abia State Chapter</option>
+                <option value="Adamawa">Adamawa State Chapter</option>
+                <option value="Akwa Ibom">Akwa Ibom State Chapter</option>
+                <option value="Anambra">Anambra State Chapter</option>
+                <option value="Bauchi">Bauchi State Chapter</option>
+                <option value="Bayelsa">Bayelsa State Chapter</option>
+                <option value="Benue">Benue State Chapter</option>
+                <option value="Borno">Borno State Chapter</option>
+                <option value="Cross River">Cross River State Chapter</option>
+                <option value="Delta">Delta State Chapter</option>
+                <option value="Ebonyi">Ebonyi State Chapter</option>
+                <option value="Edo">Edo State Chapter</option>
+                <option value="Ekiti">Ekiti State Chapter</option>
+                <option value="Enugu">Enugu State Chapter</option>
+                <option value="FCT (Abuja)" selected>FCT (Abuja) Chapter</option>
+                <option value="Gombe">Gombe State Chapter</option>
+                <option value="Imo">Imo State Chapter</option>
+                <option value="Jigawa">Jigawa State Chapter</option>
+                <option value="Kaduna">Kaduna State Chapter</option>
+                <option value="Kano">Kano State Chapter</option>
+                <option value="Katsina">Katsina State Chapter</option>
+                <option value="Kebbi">Kebbi State Chapter</option>
+                <option value="Kogi">Kogi State Chapter</option>
+                <option value="Kwara">Kwara State Chapter</option>
+                <option value="Lagos">Lagos State Chapter</option>
+                <option value="Nasarawa">Nasarawa State Chapter</option>
+                <option value="Niger">Niger State Chapter</option>
+                <option value="Ogun">Ogun State Chapter</option>
+                <option value="Ondo">Ondo State Chapter</option>
+                <option value="Osun">Osun State Chapter</option>
+                <option value="Oyo">Oyo State Chapter</option>
+                <option value="Plateau">Plateau State Chapter</option>
+                <option value="Rivers">Rivers State Chapter</option>
+                <option value="Sokoto">Sokoto State Chapter</option>
+                <option value="Taraba">Taraba State Chapter</option>
+                <option value="Yobe">Yobe State Chapter</option>
+                <option value="Zamfara">Zamfara State Chapter</option>
+              </select>
+            </div>
+
+            <div class="admin-form-group">
+              <label class="admin-label" for="newProjectDate">Project Date *</label>
+              <input type="date" id="newProjectDate" class="admin-input" required>
+            </div>
           </div>
 
           <div class="admin-form-group">
-            <label class="admin-label" for="newProjectStakeholders">Stakeholders and Sponsors *</label>
-            <input type="text" id="newProjectStakeholders" class="admin-input" placeholder="e.g. Federal Ministry of Youth, UNDP, Bank of Industry, State Governments" required>
+            <label class="admin-label" for="newProjectDesc">Short Description *</label>
+            <textarea id="newProjectDesc" class="admin-textarea" rows="3" placeholder="Concise summary of project objectives and impact..." required></textarea>
+          </div>
+
+          <div class="admin-form-group">
+            <label class="admin-label" for="newProjectStakeholders">Lead MDA / Stakeholders (Optional)</label>
+            <input type="text" id="newProjectStakeholders" class="admin-input" placeholder="e.g. Federal Ministry of Youth, State Civil Service Commission">
           </div>
 
           <div class="admin-form-grid-2">
             <div class="admin-form-group">
-              <label class="admin-label" for="newProjectBeneficiaries">Target Beneficiaries</label>
+              <label class="admin-label" for="newProjectBeneficiaries">Target Beneficiaries (Optional)</label>
               <input type="text" id="newProjectBeneficiaries" class="admin-input" placeholder="e.g. 10,000 Serving Youths">
             </div>
 
             <div class="admin-form-group">
-              <label class="admin-label" for="newProjectBudget">Estimated Budget / Allocation</label>
+              <label class="admin-label" for="newProjectBudget">Estimated Budget / Allocation (Optional)</label>
               <input type="text" id="newProjectBudget" class="admin-input" placeholder="e.g. ₦50,000,000">
             </div>
-          </div>
-
-          <div class="admin-form-group">
-            <label class="admin-label" for="newProjectDesc">Project Description &amp; Objectives *</label>
-            <textarea id="newProjectDesc" class="admin-textarea" rows="3" placeholder="Provide background, core activities, and expected transformation..." required></textarea>
           </div>
 
           <!-- Multi-Picture Upload for Project Gallery -->
@@ -1111,13 +1119,15 @@
           </div>
 
           <div class="admin-form-group">
-            <label class="admin-label" for="newAdminRole">Administrator Role &amp; Permissions *</label>
+            <label class="admin-label" for="newAdminRole">Administrator Role &amp; Module Access *</label>
             <select id="newAdminRole" class="admin-select" required>
-              <option value="regular_admin">Regular Admin (Uploads, Edits &amp; Member Approvals Only)</option>
-              <option value="super_admin">Super Admin (Full Access, User Management &amp; Settings)</option>
+              <option value="member_welfare">Member Relation and Welfare (Members Module Only)</option>
+              <option value="national_secretary">National Secretary (Projects &amp; Governance Modules Only)</option>
+              <option value="pro">PRO (Resources Module Only)</option>
+              <option value="super_admin">Super Admin (Full Portal Access, Role Creation &amp; Settings)</option>
             </select>
-            <span style="font-size: 0.74rem; color: var(--admin-text-muted); margin-top: 4px; display: block;">
-              Regular Admins can only upload/edit projects and resources and approve/disapprove members.
+            <span style="font-size: 0.74rem; color: var(--admin-text-muted); margin-top: 6px; display: block; line-height: 1.5;">
+              Each sub-admin role is strictly scoped to its assigned portal module(s). Only Super Admins can provision or modify administrator roles.
             </span>
           </div>
         </div>
@@ -1204,21 +1214,57 @@
     </div>
   </div>
 
+  <!-- 7. Governance Photo Crop & Drag Editor Modal -->
+  <div id="govPhotoCropModal" class="admin-modal-overlay">
+    <div class="admin-modal-card" style="max-width: 460px;">
+      <div class="admin-modal-header">
+        <h3 style="display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="crop" style="color: var(--admin-primary);"></i>
+          <span>Crop &amp; Position Photo</span>
+        </h3>
+        <button type="button" class="btn-modal-close" data-close-modal aria-label="Close photo editor"><i data-lucide="x"></i></button>
+      </div>
+      <div class="admin-modal-body">
+        <p style="font-size: 0.84rem; color: var(--admin-text-muted); margin-bottom: 14px; line-height: 1.55;">
+          <strong>Drag</strong> the photo to reposition the portrait inside the gold circle, and use the <strong>Crop / Zoom</strong> slider to frame cleanly.
+        </p>
+
+        <div class="gov-crop-stage">
+          <canvas id="govPhotoCropCanvas" width="320" height="320"></canvas>
+          <span class="gov-crop-hint">Drag to Reposition</span>
+        </div>
+
+        <div class="gov-crop-toolbar">
+          <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnCropZoomOut" title="Zoom Out" style="padding: 4px 10px;">−</button>
+          <input type="range" id="govPhotoCropZoom" min="1" max="3" step="0.02" value="1" aria-label="Crop zoom level">
+          <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnCropZoomIn" title="Zoom In" style="padding: 4px 10px;">+</button>
+          <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnCropReset" title="Reset Position & Zoom" style="padding: 4px 10px; font-size: 0.75rem;">Reset</button>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" class="btn-admin btn-admin-outline" data-close-modal>Cancel</button>
+        <button type="button" class="btn-admin btn-primary-green" id="btnApplyCroppedPhoto">
+          <i data-lucide="check"></i><span>Apply Cropped Photo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="adminToastContainer" class="admin-toast-container"></div>
 
   <!-- Supabase & Data Layer -->
   <script src="js/supabase.min.js"></script>
-  <script src="js/supabase-env.js?v=3.6"></script>
-  <script src="js/supabase-config.js?v=3.6"></script>
-  <script src="js/supabase-db.js?v=3.6"></script>
+  <script src="js/supabase-env.js?v=3.8"></script>
+  <script src="js/supabase-config.js?v=3.8"></script>
+  <script src="js/supabase-db.js?v=3.8"></script>
 
   <!-- Admin Scripts -->
   <script src="js/lucide.min.js"></script>
   <script src="js/icons.js"></script>
-  <script src="js/governance-sync.js?v=3.7"></script>
-  <script src="js/email-client.js?v=3.6"></script>
-  <script src="js/admin.js?v=3.7"></script>
+  <script src="js/governance-sync.js?v=3.8"></script>
+  <script src="js/email-client.js?v=3.8"></script>
+  <script src="js/admin.js?v=3.8"></script>
 
   <script>
     // Additional Global Utility Helpers for Settings Pane

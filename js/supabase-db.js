@@ -100,35 +100,61 @@
     };
   }
 
+  function normalizeProjectStatus(rawStatus) {
+    const s = String(rawStatus || '').trim().toLowerCase();
+    if (s === 'completed') return { status: 'completed', statusLabel: 'Completed' };
+    if (s === 'upcoming' || s === 'planning') return { status: 'upcoming', statusLabel: 'Upcoming' };
+    return { status: 'ongoing', statusLabel: 'Ongoing' };
+  }
+
   function projectToRow(p) {
+    const isTrackB = p.track === 'Track B' || String(p.sector || '').startsWith('Track B:');
+    const stateChapter = p.stateChapter || (Array.isArray(p.targetStates) && p.targetStates[0]) || '';
+    const encodedSector = isTrackB
+      ? `Track B: ${stateChapter || String(p.sector || '').replace(/^Track B:\s*/i, '').trim() || 'FCT (Abuja)'}`
+      : (p.sector || 'Education and Youth Capacity Development');
+    const norm = normalizeProjectStatus(p.status);
+    const projDate = p.projectDate || p.dateAdded || new Date().toISOString().split('T')[0];
+
     return {
       id: p.id,
       title: p.title || '',
-      sector: p.sector || 'General',
-      lead_mda: p.leadMda || '',
-      status: p.status || 'active',
-      status_label: p.statusLabel || 'Active Implementation',
+      sector: encodedSector,
+      lead_mda: isTrackB ? (stateChapter || p.leadMda || 'State Chapter') : (p.leadMda || p.stakeholders || 'National Secretariat'),
+      status: norm.status,
+      status_label: p.statusLabel || norm.statusLabel,
       target_beneficiaries: p.targetBeneficiaries || '',
       budget: p.budget || '',
       description: p.description || '',
       images: Array.isArray(p.images) ? p.images : [],
-      date_added: p.dateAdded || new Date().toISOString().split('T')[0]
+      date_added: projDate
     };
   }
 
   function rowToProject(row) {
+    const rawSector = String(row.sector || '');
+    const isTrackB = rawSector.startsWith('Track B:');
+    const stateChapter = isTrackB ? rawSector.replace(/^Track B:\s*/i, '').trim() : '';
+    const norm = normalizeProjectStatus(row.status);
+    const projDate = row.date_added || '';
+
     return {
       id: row.id,
       title: row.title,
-      sector: row.sector,
+      track: isTrackB ? 'Track B' : 'Track A',
+      sector: isTrackB ? `Track B: ${stateChapter}` : rawSector,
+      stateChapter: stateChapter,
+      targetStates: stateChapter ? [stateChapter] : [],
       leadMda: row.lead_mda,
-      status: row.status,
-      statusLabel: row.status_label,
+      stakeholders: row.lead_mda,
+      status: norm.status,
+      statusLabel: norm.statusLabel,
       targetBeneficiaries: row.target_beneficiaries,
       budget: row.budget,
       description: row.description,
       images: Array.isArray(row.images) ? row.images : [],
-      dateAdded: row.date_added
+      projectDate: projDate,
+      dateAdded: projDate
     };
   }
 

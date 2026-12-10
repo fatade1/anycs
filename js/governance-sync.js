@@ -100,14 +100,67 @@
   window.getNcsyfGovernanceData = getStoredGovernanceData;
   window.initPublicGovernance = initPublicGovernance;
 
+  const PLACEHOLDER_TITLES = new Set([
+    'grand patron',
+    'patron',
+    'grand matron',
+    'matron',
+    'national president',
+    'deputy national president',
+    'national secretary',
+    'financial secretary',
+    'legal adviser',
+    'public relations officer',
+    'director of digital innovation',
+    'member relations and welfare officer',
+    'national welfare officer',
+    'national officer'
+  ]);
+
+  function isProfileRecordUpdated(item) {
+    if (!item) return false;
+    const hasPhoto = Boolean(item.photo && String(item.photo).trim());
+    const cleanName = String(item.name || '').trim();
+    const cleanTitle = String(item.title || '').trim();
+    const hasCustomName = Boolean(
+      cleanName &&
+      cleanName.toLowerCase() !== cleanTitle.toLowerCase() &&
+      !PLACEHOLDER_TITLES.has(cleanName.toLowerCase())
+    );
+    return hasPhoto || hasCustomName;
+  }
+
+  function getInitials(nameOrTitle, fallback) {
+    const str = String(nameOrTitle || fallback || 'NC').trim();
+    const parts = str.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return str.substring(0, 2).toUpperCase();
+  }
+
+  let activeZoneFilter = 'all';
+  let searchQuery = '';
+  let stateFiltersBound = false;
+
   // Render on public governance.html if elements are present
+  // Only displays profile cards that have been uploaded/updated in the Admin Portal
   function initPublicGovernance() {
     const govData = getStoredGovernanceData();
 
-    // 1. Update Patrons (3)
+    // 1. Update Patrons (3) — only show updated cards
+    let visiblePatrons = 0;
     govData.patrons.forEach((p, idx) => {
       const card = document.getElementById(`govCardPatron${idx}`);
       if (!card) return;
+      if (!isProfileRecordUpdated(p)) {
+        card.classList.add('gov-profile-pending');
+        card.style.display = 'none';
+        return;
+      }
+
+      visiblePatrons++;
+      card.classList.remove('gov-profile-pending');
+      card.style.display = '';
+
       const avatarEl = card.querySelector('.person-card__avatar');
       const nameEl = card.querySelector('.person-card__name');
       let roleEl = card.querySelector('.person-card__role');
@@ -118,10 +171,21 @@
         roleEl.style.marginTop = '2px';
         card.appendChild(roleEl);
       }
-      if (p.photo && avatarEl) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name || p.title)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+
+      const hasSpecificName = Boolean(
+        p.name && p.name.trim() &&
+        p.name.trim().toLowerCase() !== (p.title || '').trim().toLowerCase() &&
+        !PLACEHOLDER_TITLES.has(p.name.trim().toLowerCase())
+      );
+
+      if (avatarEl) {
+        if (p.photo && p.photo.trim()) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(p.photo)}" alt="${escapeHtml(p.name || p.title)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+          avatarEl.textContent = getInitials(hasSpecificName ? p.name : p.title, 'GP');
+        }
       }
-      const hasSpecificName = Boolean(p.name && p.name.trim() && p.name.trim().toLowerCase() !== (p.title || '').trim().toLowerCase());
+
       if (hasSpecificName) {
         if (nameEl) nameEl.textContent = p.name.trim();
         if (roleEl) roleEl.textContent = p.title || 'Patron';
@@ -131,10 +195,31 @@
       }
     });
 
-    // 2. Update Matrons (3)
+    const patronsGrid = document.getElementById('patronsCardGrid');
+    if (patronsGrid) {
+      if (visiblePatrons > 0) {
+        patronsGrid.style.display = 'grid';
+        patronsGrid.style.gridTemplateColumns = `repeat(${Math.min(visiblePatrons, 3)}, minmax(0, 1fr))`;
+      } else {
+        patronsGrid.style.display = 'none';
+      }
+    }
+
+    // 2. Update Matrons (3) — only show updated cards
+    let visibleMatrons = 0;
     govData.matrons.forEach((m, idx) => {
       const card = document.getElementById(`govCardMatron${idx}`);
       if (!card) return;
+      if (!isProfileRecordUpdated(m)) {
+        card.classList.add('gov-profile-pending');
+        card.style.display = 'none';
+        return;
+      }
+
+      visibleMatrons++;
+      card.classList.remove('gov-profile-pending');
+      card.style.display = '';
+
       const avatarEl = card.querySelector('.person-card__avatar');
       const nameEl = card.querySelector('.person-card__name');
       let roleEl = card.querySelector('.person-card__role');
@@ -145,10 +230,21 @@
         roleEl.style.marginTop = '2px';
         card.appendChild(roleEl);
       }
-      if (m.photo && avatarEl) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name || m.title)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+
+      const hasSpecificName = Boolean(
+        m.name && m.name.trim() &&
+        m.name.trim().toLowerCase() !== (m.title || '').trim().toLowerCase() &&
+        !PLACEHOLDER_TITLES.has(m.name.trim().toLowerCase())
+      );
+
+      if (avatarEl) {
+        if (m.photo && m.photo.trim()) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(m.photo)}" alt="${escapeHtml(m.name || m.title)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+          avatarEl.textContent = getInitials(hasSpecificName ? m.name : m.title, 'GM');
+        }
       }
-      const hasSpecificName = Boolean(m.name && m.name.trim() && m.name.trim().toLowerCase() !== (m.title || '').trim().toLowerCase());
+
       if (hasSpecificName) {
         if (nameEl) nameEl.textContent = m.name.trim();
         if (roleEl) roleEl.textContent = m.title || 'Matron';
@@ -158,11 +254,31 @@
       }
     });
 
-    // 3. Update NEC (8)
-    // Structure: Photo -> Name -> Position (in gold)
+    const matronsGrid = document.getElementById('matronsCardGrid');
+    if (matronsGrid) {
+      if (visibleMatrons > 0) {
+        matronsGrid.style.display = 'grid';
+        matronsGrid.style.gridTemplateColumns = `repeat(${Math.min(visibleMatrons, 3)}, minmax(0, 1fr))`;
+      } else {
+        matronsGrid.style.display = 'none';
+      }
+    }
+
+    // 3. Update NEC (8) — Structure: Photo -> Name -> Position (in gold), only show updated cards
+    let visibleNec = 0;
     govData.nec.forEach((item, idx) => {
       const card = document.getElementById(`govCardNec${idx}`);
       if (!card) return;
+      if (!isProfileRecordUpdated(item)) {
+        card.classList.add('gov-profile-pending');
+        card.style.display = 'none';
+        return;
+      }
+
+      visibleNec++;
+      card.classList.remove('gov-profile-pending');
+      card.style.display = '';
+
       const avatarEl = card.querySelector('.person-card__avatar');
       const nameEl = card.querySelector('.person-card__name');
       let roleEl = card.querySelector('.person-card__role');
@@ -172,38 +288,75 @@
         card.appendChild(roleEl);
       }
 
+      const hasSpecificName = Boolean(
+        item.name && item.name.trim() &&
+        item.name.trim().toLowerCase() !== (item.title || '').trim().toLowerCase() &&
+        !PLACEHOLDER_TITLES.has(item.name.trim().toLowerCase())
+      );
+      const positionTitle = (item.title || item.role || 'National Officer').trim();
+
       // 1. Photo
-      if (item.photo && avatarEl) {
-        avatarEl.innerHTML = `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name || item.title)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+      if (avatarEl) {
+        if (item.photo && item.photo.trim()) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(item.photo)}" alt="${escapeHtml(item.name || positionTitle)}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">`;
+        } else {
+          avatarEl.textContent = getInitials(hasSpecificName ? item.name : positionTitle, 'NO');
+        }
       }
 
       // 2. Name & 3. Position (in gold)
-      const hasSpecificName = Boolean(item.name && item.name.trim() && item.name.trim().toLowerCase() !== (item.title || '').trim().toLowerCase());
-      const positionTitle = (item.title || item.role || 'National Officer').trim();
-
       if (hasSpecificName) {
         if (nameEl) nameEl.textContent = item.name.trim();
         if (roleEl) roleEl.textContent = positionTitle;
       } else {
         if (nameEl) nameEl.textContent = positionTitle;
-        if (roleEl) {
-          const portfolio = (item.role || '').trim();
-          roleEl.textContent = (portfolio && portfolio.toLowerCase() !== positionTitle.toLowerCase())
-            ? portfolio
-            : positionTitle;
-        }
+        if (roleEl) roleEl.textContent = positionTitle;
       }
     });
 
-    // 4. Render 37 State Chapters
+    const necGrid = document.getElementById('necCardsGrid');
+    if (necGrid) {
+      necGrid.style.display = visibleNec > 0 ? '' : 'none';
+    }
+
+    // 4. Render State Chapters — only show chapters whose profiles have been updated in Admin Portal
     const stateContainer = document.getElementById('stateChaptersGrid');
+    const stateToolbar = document.getElementById('stateChaptersToolbar');
     if (!stateContainer) return;
 
-    let activeZoneFilter = 'all';
-    let searchQuery = '';
+    function isStateCoordUpdated(s) {
+      if (!s) return false;
+      const hasPhoto = Boolean(s.coordPhoto && String(s.coordPhoto).trim());
+      const name = String(s.coordinator || '').trim();
+      return hasPhoto || Boolean(name && name.toLowerCase() !== 'state coordinator');
+    }
+
+    function isStateSecUpdated(s) {
+      if (!s) return false;
+      const hasPhoto = Boolean(s.secPhoto && String(s.secPhoto).trim());
+      const name = String(s.secretary || '').trim();
+      return hasPhoto || Boolean(name && name.toLowerCase() !== 'state secretary');
+    }
+
+    const updatedStates = govData.states.filter(item => isStateCoordUpdated(item) || isStateSecUpdated(item));
+
+    if (updatedStates.length === 0) {
+      stateContainer.innerHTML = '';
+      stateContainer.style.display = 'none';
+      if (stateToolbar) stateToolbar.style.display = 'none';
+      return;
+    }
+
+    if (stateToolbar) stateToolbar.style.display = '';
+    stateContainer.style.display = '';
+
+    const allZoneBtn = document.getElementById('zoneFilterAllBtn');
+    if (allZoneBtn) {
+      allZoneBtn.textContent = `All (${updatedStates.length})`;
+    }
 
     function renderStateCards() {
-      const filtered = govData.states.filter(item => {
+      const filtered = updatedStates.filter(item => {
         const matchesZone = (activeZoneFilter === 'all') || (item.zone.toLowerCase() === activeZoneFilter.toLowerCase());
         const q = searchQuery.toLowerCase().trim();
         const matchesSearch = !q || 
@@ -219,7 +372,7 @@
         stateContainer.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: var(--space-3xl) var(--space-md); background: var(--color-white); border-radius: var(--radius-xl); border: 1px dashed var(--color-border);">
             <div style="color: var(--color-primary); margin-bottom: 8px;"><i data-lucide="map-pin-off" style="width: 36px; height: 36px;"></i></div>
-            <h4 style="color: var(--color-primary); font-size: var(--fs-md);">No State Chapters Found</h4>
+            <h4 style="color: var(--color-primary); font-size: var(--fs-md);">No Matching State Chapters</h4>
             <p style="color: var(--color-gray); font-size: var(--fs-sm); margin-bottom: 0;">Try adjusting your search query or geopolitical zone filter.</p>
           </div>
         `;
@@ -228,36 +381,43 @@
       }
 
       stateContainer.innerHTML = filtered.map(item => {
+        const showCoord = isStateCoordUpdated(item);
+        const showSec = isStateSecUpdated(item);
+
         const coordAvatar = item.coordPhoto
           ? `<img src="${escapeHtml(item.coordPhoto)}" alt="${escapeHtml(item.coordinator)}" class="state-exec-photo">`
-          : `<div class="state-exec-photo">SC</div>`;
+          : `<div class="state-exec-photo">${escapeHtml(getInitials(item.coordinator, 'SC'))}</div>`;
 
         const secAvatar = item.secPhoto
           ? `<img src="${escapeHtml(item.secPhoto)}" alt="${escapeHtml(item.secretary)}" class="state-exec-photo">`
-          : `<div class="state-exec-photo">SS</div>`;
+          : `<div class="state-exec-photo">${escapeHtml(getInitials(item.secretary, 'SS'))}</div>`;
 
         return `
-          <div class="state-chapter-card fade-in" data-state="${escapeHtml(item.state)}" data-zone="${escapeHtml(item.zone)}">
+          <div class="state-chapter-card fade-in visible" data-state="${escapeHtml(item.state)}" data-zone="${escapeHtml(item.zone)}">
             <div class="state-chapter-header">
               <h3 class="state-chapter-title">${escapeHtml(item.state)} State Chapter</h3>
               <span class="state-chapter-zone">${escapeHtml(item.zone)}</span>
             </div>
             <div class="state-chapter-body">
-              <div class="state-exec-row">
-                ${coordAvatar}
-                <div class="state-exec-info">
-                  <span class="state-exec-role">State Coordinator</span>
-                  <span class="state-exec-name">${escapeHtml(item.coordinator || 'State Coordinator')}</span>
+              ${showCoord ? `
+                <div class="state-exec-row">
+                  ${coordAvatar}
+                  <div class="state-exec-info">
+                    <span class="state-exec-role">State Coordinator</span>
+                    <span class="state-exec-name">${escapeHtml(item.coordinator)}</span>
+                  </div>
                 </div>
-              </div>
+              ` : ''}
 
-              <div class="state-exec-row">
-                ${secAvatar}
-                <div class="state-exec-info">
-                  <span class="state-exec-role">State Secretary</span>
-                  <span class="state-exec-name">${escapeHtml(item.secretary || 'State Secretary')}</span>
+              ${showSec ? `
+                <div class="state-exec-row">
+                  ${secAvatar}
+                  <div class="state-exec-info">
+                    <span class="state-exec-role">State Secretary</span>
+                    <span class="state-exec-name">${escapeHtml(item.secretary)}</span>
+                  </div>
                 </div>
-              </div>
+              ` : ''}
 
               <div class="state-chapter-projects">
                 <span class="state-projects-label">
@@ -280,24 +440,26 @@
 
     renderStateCards();
 
-    // Attach search and filter handlers
-    const searchInput = document.getElementById('stateChapterSearchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', (e) => {
-        searchQuery = e.target.value;
-        renderStateCards();
+    if (!stateFiltersBound) {
+      stateFiltersBound = true;
+      const searchInput = document.getElementById('stateChapterSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          initPublicGovernance();
+        });
+      }
+
+      const zoneButtons = document.querySelectorAll('#stateZoneFilterPills .zone-filter-pill');
+      zoneButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          zoneButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeZoneFilter = btn.getAttribute('data-zone') || 'all';
+          initPublicGovernance();
+        });
       });
     }
-
-    const zoneButtons = document.querySelectorAll('#stateZoneFilterPills .zone-filter-pill');
-    zoneButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        zoneButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeZoneFilter = btn.getAttribute('data-zone') || 'all';
-        renderStateCards();
-      });
-    });
   }
 
   function syncFromSupabase() {
