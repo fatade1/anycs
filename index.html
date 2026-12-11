@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=3.8">
+  <link rel="stylesheet" href="css/styles.css?v=3.9">
 
   <!-- JSON-LD Structured Data: Organization & WebSite -->
   <script type="application/ld+json">
@@ -313,7 +313,15 @@
         <p class="subtitle">A premier national professional body uniting emerging leaders in Nigeria's public sector.</p>
       </div>
 
-      <div class="grid grid--2" style="margin-top: var(--space-3xl); align-items: stretch;">
+      <div class="landing-editorial-banner fade-in">
+        <img src="images/ncsyf/ncsyf-hero-team.webp" alt="Young Nigerian civil servants collaborating in a modern ministry atrium" loading="lazy" width="1344" height="756">
+        <div class="landing-editorial-banner__overlay">
+          <span class="landing-editorial-banner__tag">Federal • State • Local Government</span>
+          <h3 class="landing-editorial-banner__title">Young Civil Servants Driving Institutional Excellence</h3>
+        </div>
+      </div>
+
+      <div class="grid grid--2" style="margin-top: var(--space-2xl); align-items: stretch;">
         <!-- Our Story -->
         <div class="card fade-in" style="display: flex; flex-direction: column; justify-content: space-between;">
           <div>
@@ -440,24 +448,34 @@
         <p class="subtitle">Designed specifically for serving civil servants and allied professionals across Nigeria.</p>
       </div>
 
-      <!-- Eligibility Criteria Callout -->
-      <div class="card priority-detail-card fade-in" style="background: var(--color-bg-page); border: 1px solid rgba(15, 69, 48, 0.15); margin-top: var(--space-3xl);">
-        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: var(--space-md);">
-          <span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="clipboard-list" style="width: 28px; height: 28px;"></i></span>
-          <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: 0;">Eligibility Criteria</h3>
+      <!-- Eligibility Criteria Split Showcase -->
+      <div class="landing-eligibility-split">
+        <div class="landing-eligibility-panel fade-in">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: var(--space-md);">
+            <span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="clipboard-list" style="width: 28px; height: 28px;"></i></span>
+            <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: 0;">Eligibility Criteria</h3>
+          </div>
+          <div class="landing-eligibility-list">
+            <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
+              <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Age Requirement</div>
+              <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Any Nigerian not less than eighteen (18) years and not more than thirty-five (35) years of age as at the date of registration.</p>
+            </div>
+            <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
+              <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Serving Officer</div>
+              <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Is a serving officer in any Ministry, Department or Agency (MDA) of the Federal Government, a State Government or a Local Government Council in Nigeria.</p>
+            </div>
+            <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
+              <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Official Verification</div>
+              <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Holds a valid letter of employment, appointment or an official Staff identification document from their MDA.</p>
+            </div>
+          </div>
         </div>
-        <div class="grid grid--3" style="gap: var(--space-xl); margin-top: var(--space-lg);">
-          <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
-            <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Age Requirement</div>
-            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Any Nigerian not less than eighteen (18) years and not more than thirty-five (35) years of age as at the date of registration.</p>
-          </div>
-          <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
-            <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Serving Officer</div>
-            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Is a serving officer in any Ministry, Department or Agency (MDA) of the Federal Government, a State Government or a Local Government Council in Nigeria.</p>
-          </div>
-          <div style="background: var(--color-white); padding: var(--space-lg); border-radius: var(--radius-md); border-left: 3px solid var(--color-accent);">
-            <div style="font-weight: 700; color: var(--color-dark); margin-bottom: 6px;">Official Verification</div>
-            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Holds a valid letter of employment, appointment or an official Staff identification document from their MDA.</p>
+
+        <div class="landing-split-media fade-in">
+          <img src="images/ncsyf/ncsyf-leadership-team.webp" alt="Young Nigerian civil service leaders walking together in a ministry corridor" loading="lazy" width="1152" height="864">
+          <div class="landing-split-media__caption">
+            <span style="display: block; font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-accent); margin-bottom: 4px;">Serving Public Officers • Ages 18–35</span>
+            <p style="font-size: var(--fs-sm); color: rgba(255, 255, 255, 0.92); margin-bottom: 0; line-height: 1.55;">Representing Ministries, Departments &amp; Agencies across 36 States and the FCT</p>
           </div>
         </div>
       </div>
@@ -514,36 +532,46 @@
 
       <div class="grid grid--2" style="margin-top: var(--space-3xl);">
         <!-- Track A Card -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 5px solid var(--color-primary);">
-          <span class="sector-card__badge">Track A • Thematic & Multi-State</span>
-          <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: var(--space-sm);">By Sector Projects</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.8;">
-            Sector projects are thematic and may run across multiple states simultaneously. The <strong>seven national sectors</strong> focus on critical public sector development:
-          </p>
-          <ul style="margin: var(--space-md) 0 var(--space-lg); font-size: var(--fs-sm); color: var(--color-dark-gray); display: grid; grid-template-columns: 1fr; gap: 8px;">
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="graduation-cap" style="width: 16px; height: 16px;"></i></span> Education &amp; Youth Capacity Development</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="heart-pulse" style="width: 16px; height: 16px;"></i></span> Health &amp; Public Wellbeing</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="sprout" style="width: 16px; height: 16px;"></i></span> Agriculture &amp; Food Security</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="laptop" style="width: 16px; height: 16px;"></i></span> ICT, Innovation &amp; Digital Skills</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="scale" style="width: 16px; height: 16px;"></i></span> Governance &amp; Civic Engagement</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="zap" style="width: 16px; height: 16px;"></i></span> Energy, Environment &amp; Climate Resilience</li>
-            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="briefcase" style="width: 16px; height: 16px;"></i></span> Industry, Entrepreneurship &amp; Economic Empowerment</li>
-          </ul>
-          <a href="projects.html#track-a" class="btn btn--primary btn--sm" style="align-self: flex-start;">Explore Track A Sectors →</a>
+        <div class="card landing-track-card fade-in" style="background: var(--color-white); border-top: 5px solid var(--color-primary);">
+          <div class="landing-track-media">
+            <img src="images/ncsyf/ncsyf-professional-collaboration.webp" alt="Young Nigerian civil servants collaborating on national sector policy initiatives" loading="lazy" width="1152" height="864">
+          </div>
+          <div class="landing-track-body">
+            <span class="sector-card__badge">Track A • Thematic & Multi-State</span>
+            <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: var(--space-sm);">By Sector Projects</h3>
+            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.8;">
+              Sector projects are thematic and may run across multiple states simultaneously. The <strong>seven national sectors</strong> focus on critical public sector development:
+            </p>
+            <ul style="margin: var(--space-md) 0 var(--space-lg); font-size: var(--fs-sm); color: var(--color-dark-gray); display: grid; grid-template-columns: 1fr; gap: 8px;">
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="graduation-cap" style="width: 16px; height: 16px;"></i></span> Education &amp; Youth Capacity Development</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="heart-pulse" style="width: 16px; height: 16px;"></i></span> Health &amp; Public Wellbeing</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="sprout" style="width: 16px; height: 16px;"></i></span> Agriculture &amp; Food Security</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="laptop" style="width: 16px; height: 16px;"></i></span> ICT, Innovation &amp; Digital Skills</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="scale" style="width: 16px; height: 16px;"></i></span> Governance &amp; Civic Engagement</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="zap" style="width: 16px; height: 16px;"></i></span> Energy, Environment &amp; Climate Resilience</li>
+              <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--color-primary); display: inline-flex;"><i data-lucide="briefcase" style="width: 16px; height: 16px;"></i></span> Industry, Entrepreneurship &amp; Economic Empowerment</li>
+            </ul>
+            <a href="projects.html#track-a" class="btn btn--primary btn--sm" style="align-self: flex-start; margin-top: auto;">Explore Track A Sectors →</a>
+          </div>
         </div>
 
         <!-- Track B Card -->
-        <div class="card fade-in" style="background: var(--color-white); border-top: 5px solid var(--color-accent);">
-          <span class="sector-card__badge" style="background: var(--color-accent-subtle); color: var(--color-accent-dark); border-color: rgba(233, 206, 116, 0.4);">Track B • Locally Scoped</span>
-          <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: var(--space-sm);">By State Projects</h3>
-          <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.8;">
-            State-track projects are locally scoped and owned by a <strong>State Chapter plus the FCT</strong>. These grassroots actions address localized administrative bottlenecks, grassroots capacity building, and community service initiatives in all 36 States and Abuja.
-          </p>
-          <div style="background: var(--color-bg-page); padding: var(--space-md); border-radius: var(--radius-md); margin: var(--space-lg) 0; border: 1px solid rgba(15, 69, 48, 0.08);">
-            <div style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); margin-bottom: 4px;">Grassroots Ownership</div>
-            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Coordinated by State Chapters in direct liaison with State Head of Service and local government service commissions.</p>
+        <div class="card landing-track-card fade-in" style="background: var(--color-white); border-top: 5px solid var(--color-accent);">
+          <div class="landing-track-media">
+            <img src="images/ncsyf/ncsyf-community-service.webp" alt="Young Nigerian civil servants assisting citizens at a state public service desk" loading="lazy" width="1152" height="864">
           </div>
-          <a href="projects.html#track-b" class="btn btn--outline btn--sm" style="align-self: flex-start;">Browse State Chapters & Projects →</a>
+          <div class="landing-track-body">
+            <span class="sector-card__badge" style="background: var(--color-accent-subtle); color: var(--color-accent-dark); border-color: rgba(233, 206, 116, 0.4);">Track B • Locally Scoped</span>
+            <h3 style="font-size: var(--fs-xl); color: var(--color-primary); margin-bottom: var(--space-sm);">By State Projects</h3>
+            <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); line-height: 1.8;">
+              State-track projects are locally scoped and owned by a <strong>State Chapter plus the FCT</strong>. These grassroots actions address localized administrative bottlenecks, grassroots capacity building, and community service initiatives in all 36 States and Abuja.
+            </p>
+            <div style="background: var(--color-bg-page); padding: var(--space-md); border-radius: var(--radius-md); margin: var(--space-lg) 0; border: 1px solid rgba(15, 69, 48, 0.08);">
+              <div style="font-size: var(--fs-xs); font-weight: 700; color: var(--color-primary); margin-bottom: 4px;">Grassroots Ownership</div>
+              <p style="font-size: var(--fs-sm); color: var(--color-dark-gray); margin-bottom: 0;">Coordinated by State Chapters in direct liaison with State Head of Service and local government service commissions.</p>
+            </div>
+            <a href="projects.html#track-b" class="btn btn--outline btn--sm" style="align-self: flex-start; margin-top: auto;">Browse State Chapters & Projects →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -558,7 +586,19 @@
         <p class="subtitle">Access vital publications, press releases, multimedia, and answers to key questions.</p>
       </div>
 
-      <div class="grid grid--4" style="margin-top: var(--space-3xl);">
+      <div class="landing-spotlight-card fade-in">
+        <div class="landing-spotlight-media">
+          <img src="images/ncsyf/ncsyf-young-professionals.webp" alt="Young Nigerian civil servants participating in a capacity-building and digital skills workshop" loading="lazy" width="1152" height="864">
+        </div>
+        <div class="landing-spotlight-content">
+          <span class="section-label">Capacity &amp; Community</span>
+          <h3 style="font-size: var(--fs-2xl); color: var(--color-primary); margin-bottom: var(--space-sm);">Workshops, Briefings &amp; Shared Knowledge</h3>
+          <p style="color: var(--color-dark-gray); margin-bottom: var(--space-lg);">Explore event galleries, official civil service circulars, policy briefs, and practical toolkits empowering young public servants nationwide.</p>
+          <a href="resources.html#media" class="btn btn--primary btn--sm" style="align-self: flex-start;">Explore Media &amp; Resources →</a>
+        </div>
+      </div>
+
+      <div class="grid grid--4" style="margin-top: var(--space-2xl);">
         <div class="card fade-in">
           <div class="card__icon"><i data-lucide="newspaper"></i></div>
           <h4 class="card__title">News</h4>
