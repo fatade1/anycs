@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="css/styles.css?v=3.9">
+  <link rel="stylesheet" href="css/styles.css?v=4.2">
 
   <!-- JSON-LD Structured Data: Organization & WebSite -->
   <script type="application/ld+json">
@@ -296,9 +296,12 @@
           </div>
         </div>
 
-        <!-- Hero Right Column: Nigeria Network Map (standalone) -->
+        <!-- Hero Right Column: Nigeria Network Map (standalone, line-traced glow converging to Abuja) -->
         <div class="hero__visual hero__visual--map-only fade-in">
-          <img src="images/nigeria_network_visual.png" alt="Map of Nigeria rendered as a connected gold network" class="hero__map-img" width="1024" height="1024">
+          <div class="hero__map-stage">
+            <img src="images/nigeria_network_visual.png" alt="Map of Nigeria rendered as a connected gold network converging toward Abuja" class="hero__map-img" width="1024" height="1024">
+            <canvas class="hero__map-canvas" id="heroMapCanvas" width="1024" height="1024" aria-hidden="true"></canvas>
+          </div>
         </div>
       </div>
     </div>
@@ -780,5 +783,6 @@
   <script src="js/email-client.js?v=3.8"></script>
   <script src="js/auth-service.js?v=3.8"></script>
   <script src="js/main.js?v=3.8"></script>
+  <script src="js/hero-map-animation.js?v=1.0" defer></script>
 </body>
 </html>

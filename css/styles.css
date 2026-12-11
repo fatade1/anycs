@@ -34,17 +34,17 @@
   --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Font Sizes — Recommended Hierarchy Scale */
-  --fs-xs: 0.8125rem;   /* 13px — Captions (12–14px) */
-  --fs-sm: 0.9375rem;   /* 15px — Navigation & compact text (14–16px) */
-  --fs-base: 1.0625rem; /* 17px — Body text (16–18px) */
-  --fs-md: 1.125rem;    /* 18px — Lead body text */
-  --fs-lg: 1.25rem;     /* 20px — Subheadings (20–24px) */
-  --fs-xl: 1.4375rem;   /* 23px — Subheadings (20–24px) */
-  --fs-2xl: 1.75rem;    /* 28px */
-  --fs-3xl: 2.5rem;     /* 40px — Section headings (36–44px) */
-  --fs-4xl: 3.25rem;    /* 52px */
-  --fs-5xl: 4.25rem;    /* 68px — Hero headline (64–76px desktop) */
+  /* Font Sizes — Larger scale for stronger hierarchy */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.75rem;
+  --fs-4xl: 3.25rem;
+  --fs-5xl: 4rem;
 
   /* Spacing — Generous whitespace & consistent rhythm */
   --space-xs: 0.25rem;
@@ -142,7 +142,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: var(--fs-4xl); margin-bottom: var(--space-lg); font-weight: 800; }
-h2 { font-size: clamp(2rem, 3vw, 2.5rem); margin-bottom: var(--space-md); font-weight: 700; }
+h2 { font-size: var(--fs-3xl); margin-bottom: var(--space-md); font-weight: 700; }
 h3 { font-size: var(--fs-xl); margin-bottom: var(--space-sm); font-weight: 700; }
 h4 { font-size: var(--fs-lg); margin-bottom: var(--space-sm); font-weight: 700; }
 
@@ -573,7 +573,7 @@ p {
 .navbar__link,
 .navbar__dropdown-toggle {
   font-family: var(--font-body);
-  font-size: 0.9625rem; /* ~15.4px — 14–16px spec & +18% visual presence */
+  font-size: 0.8125rem;
   font-weight: 500;
   padding: 10px 15px;
   color: var(--color-dark);
@@ -596,7 +596,6 @@ p {
   }
   .navbar__link,
   .navbar__dropdown-toggle {
-    font-size: 0.9rem;
     padding: 8px 10px;
     gap: 5px;
   }
@@ -753,7 +752,6 @@ p {
   border: 1px solid rgba(200, 166, 75, 0.45);
   box-shadow: 0 4px 14px rgba(12, 51, 37, 0.22);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
   font-weight: 600;
   padding: 11px 22px;
   letter-spacing: 0.01em;
@@ -1969,8 +1967,8 @@ p {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: var(--space-3xl);
+  grid-template-columns: 1fr 1.15fr;
+  gap: var(--space-2xl);
   align-items: center;
 }
 
@@ -2016,7 +2014,7 @@ p {
 
 .hero__headline {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 4.8vw, 4.25rem); /* 68px desktop (64–76px spec) */
+  font-size: clamp(2.4rem, 4.5vw, 3.75rem);
   font-weight: 800; /* Manrope ExtraBold */
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -2034,7 +2032,7 @@ p {
 
 .hero__subline {
   font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   font-weight: 400;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.9);
@@ -2087,32 +2085,86 @@ p {
   margin-top: 2px;
 }
 
-/* Hero Standalone Map (no card, no tabs) */
+/* Hero Standalone Map (no card, no tabs) with line-traced glow converging to Abuja */
 .hero__visual--map-only {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+}
+
+.hero__map-stage {
+  position: relative;
+  width: 112%;
+  max-width: 720px;
+  margin-right: -4%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
 }
 
 .hero__map-img {
   width: 100%;
-  max-width: 600px;
-  height: auto;
+  height: 100%;
   object-fit: contain;
   display: block;
-  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
+  position: relative;
+  z-index: 1;
+  animation: mapAmbientGlow 4.5s ease-in-out infinite;
+}
+
+.hero__map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+  z-index: 2;
+}
+
+@keyframes mapAmbientGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(233, 206, 116, 0.42))
+            drop-shadow(0 0 22px rgba(200, 166, 75, 0.22))
+            drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 232, 150, 0.65))
+            drop-shadow(0 0 32px rgba(200, 166, 75, 0.36))
+            drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero__map-stage {
+    width: 104%;
+    max-width: 620px;
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 1024px) {
-  .hero__map-img {
-    max-width: 440px;
+  .hero__map-stage {
+    width: 100%;
+    max-width: 540px;
     margin: 0 auto;
   }
 }
 
 @media (max-width: 480px) {
+  .hero__map-stage {
+    max-width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .hero__map-img {
-    max-width: 300px;
+    animation: none;
+    filter: drop-shadow(0 0 10px rgba(233, 206, 116, 0.45))
+            drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
   }
 }
 
@@ -2388,7 +2440,7 @@ p {
   background: var(--color-primary);
   color: var(--color-accent);
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -2418,7 +2470,7 @@ p {
 
 .objective-card__title {
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--color-primary);
   margin-bottom: var(--space-sm);
@@ -2427,7 +2479,7 @@ p {
 
 .objective-card__text {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: var(--fs-sm);
   color: var(--color-dark-gray);
   line-height: 1.68;
   margin-bottom: 0;
@@ -2539,7 +2591,7 @@ p {
 
 .sector-card__title {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 0;
@@ -3016,12 +3068,11 @@ p {
 /* ---- Breakpoint: Mobile Devices (<= 768px) ---- */
 @media (max-width: 768px) {
   :root {
-    --fs-5xl: 2.25rem;
-    --fs-4xl: 1.85rem;
-    --fs-3xl: 1.65rem;
-    --fs-2xl: 1.35rem;
+    --fs-5xl: 2.15rem;
+    --fs-4xl: 1.8rem;
+    --fs-3xl: 1.5rem;
+    --fs-2xl: 1.3rem;
     --fs-xl: 1.15rem;
-    --fs-base: 1rem;
     --space-5xl: 3.75rem;
     --space-4xl: 2.75rem;
     --space-3xl: 2rem;
