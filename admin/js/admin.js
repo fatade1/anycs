@@ -681,7 +681,7 @@ const ADMIN_ROLE_DEFINITIONS = {
     shortLabel: 'Super Admin',
     badgeClass: 'super',
     modulesSummary: 'Full Portal Access (All Modules, Sub-Admin Roles & Settings)',
-    allowedTabs: ['overview', 'members', 'projects', 'resources', 'gallery', 'governance', 'admins', 'settings'],
+    allowedTabs: ['overview', 'members', 'campaigns', 'projects', 'resources', 'gallery', 'governance', 'admins', 'settings'],
     defaultTab: 'overview'
   },
   member_welfare: {
@@ -690,7 +690,7 @@ const ADMIN_ROLE_DEFINITIONS = {
     shortLabel: 'Member Relation & Welfare',
     badgeClass: 'welfare',
     modulesSummary: 'Members Section Only',
-    allowedTabs: ['members'],
+    allowedTabs: ['members', 'campaigns'],
     defaultTab: 'members'
   },
   national_secretary: {
@@ -699,7 +699,7 @@ const ADMIN_ROLE_DEFINITIONS = {
     shortLabel: 'National Secretary',
     badgeClass: 'secretary',
     modulesSummary: 'Projects & Governance Modules Only',
-    allowedTabs: ['projects', 'governance'],
+    allowedTabs: ['projects', 'governance', 'campaigns'],
     defaultTab: 'projects'
   },
   pro: {
@@ -708,7 +708,7 @@ const ADMIN_ROLE_DEFINITIONS = {
     shortLabel: 'PRO',
     badgeClass: 'pro',
     modulesSummary: 'Resources Module Only',
-    allowedTabs: ['resources'],
+    allowedTabs: ['resources', 'campaigns'],
     defaultTab: 'resources'
   },
   regular_admin: {
@@ -717,7 +717,7 @@ const ADMIN_ROLE_DEFINITIONS = {
     shortLabel: 'Regular Admin',
     badgeClass: 'regular',
     modulesSummary: 'Members, Projects & Resources',
-    allowedTabs: ['overview', 'members', 'projects', 'resources', 'gallery', 'governance'],
+    allowedTabs: ['overview', 'members', 'campaigns', 'projects', 'resources', 'gallery', 'governance'],
     defaultTab: 'overview'
   }
 };
@@ -1949,6 +1949,7 @@ function switchTab(tabId) {
   const titles = {
     overview: { title: 'Dashboard Overview', subtitle: 'National Forum metrics, registration stats and activity overview' },
     members: { title: 'Registered Members', subtitle: 'Full and Associate member enrollment database and verification' },
+    campaigns: { title: 'Email Campaigns', subtitle: 'Official bulk communications, seasonal greetings, announcements & analytics (Zoho Campaigns)' },
     projects: { title: 'National Projects', subtitle: 'Priority initiatives across Federal, State and LGA public services' },
     resources: { title: 'Publications & Resources', subtitle: 'Policy briefs, constitution, bye-laws and public service toolkits' },
     gallery: { title: 'Media Gallery & Photo Stream', subtitle: 'Upload and administer official photographs, summits and event albums' },
@@ -1974,6 +1975,9 @@ function switchTab(tabId) {
     if (window.NCSYF_DB && window.NCSYF_DB.members) {
       window.NCSYF_DB.members.getAll().then(() => renderMembersTable()).catch(() => {});
     }
+  }
+  if (tabId === 'campaigns' && window.NCSYF_CAMPAIGNS && typeof window.NCSYF_CAMPAIGNS.onTabActivated === 'function') {
+    window.NCSYF_CAMPAIGNS.onTabActivated();
   }
   if (tabId === 'projects') {
     renderProjectsList();
