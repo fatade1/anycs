@@ -491,7 +491,7 @@ async function runTests() {
       return { ok: true, status: 200, json: async () => ({ topicDetails: [{ topicId: 'mock-topic-99' }] }) };
     }
     if (String(url).includes('/createCampaign')) {
-      return { ok: true, status: 200, json: async () => ({ status: 'success', campaignkey: 'mock-camp-key-1' }) };
+      return { ok: true, status: 200, json: async () => ({ status: 'success', campaignKey: 'mock-camp-key-1' }) };
     }
     if (String(url).includes('/sendcampaign')) {
       return { ok: true, status: 200, json: async () => ({ status: 'success' }) };

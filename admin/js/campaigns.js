@@ -255,7 +255,7 @@
               <td>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-cmp-action="view" data-cmp-id="${esc(c.id)}">Details</button>
-                  ${can('edit') && ['draft', 'scheduled', 'paused'].includes(c.status) ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-cmp-action="edit" data-cmp-id="${esc(c.id)}">Edit</button>` : ''}
+                  ${can('edit') && ['draft', 'scheduled', 'paused', 'failed'].includes(c.status) ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-cmp-action="edit" data-cmp-id="${esc(c.id)}">Edit</button>` : ''}
                   ${can('create') ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-cmp-action="duplicate" data-cmp-id="${esc(c.id)}">Copy</button>` : ''}
                 </div>
               </td>
