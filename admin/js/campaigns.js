@@ -559,10 +559,11 @@
             <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-prev-dev="mobile">Mobile View (375px)</button>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <input type="email" id="cmpTestEmailInput" class="admin-input" style="min-width:240px;" placeholder="Authorized admin test email">
+            <input type="email" id="cmpTestEmailInput" class="admin-input" style="min-width:240px;" value="${esc(state.lastTestEmail || 'admin@ncsyf.com.ng')}" placeholder="Authorized admin test email">
             <button type="button" class="btn-admin btn-primary-green btn-admin-sm" id="btnSendCampaignTest">Send Test Email</button>
           </div>
         </div>
+        <div id="cmpTestStatusMsg" style="display:none;padding:10px 14px;border-radius:8px;font-size:0.83rem;margin-bottom:10px;line-height:1.5;"></div>
         <div class="campaign-preview-frame-wrap">
           <iframe class="campaign-preview-iframe ${state.previewDevice === 'mobile' ? 'mobile' : ''}" sandbox="allow-same-origin" title="Campaign Final Preview"></iframe>
         </div>
@@ -803,19 +804,61 @@
     const btnTest = document.getElementById('btnSendCampaignTest');
     if (btnTest) {
       btnTest.addEventListener('click', async () => {
-        const saved = await persistDraft(true);
-        if (!saved) return;
-        const email = (document.getElementById('cmpTestEmailInput') || {}).value || '';
-        const res = await apiPost({ action: 'test_send', id: saved.id, testRecipient: email });
-        if (res.ok) notify(res.data.message || 'Test email accepted.');
-        else notify(res.data.error || 'Test email could not be sent.', 'error');
+        const inputEl = document.getElementById('cmpTestEmailInput');
+        const statusEl = document.getElementById('cmpTestStatusMsg');
+        const showStatus = (msg, isErr) => {
+          if (statusEl) {
+            statusEl.style.display = 'block';
+            statusEl.style.background = isErr ? 'var(--status-danger-bg)' : 'var(--status-success-bg)';
+            statusEl.style.color = isErr ? 'var(--status-danger)' : 'var(--status-success)';
+            statusEl.textContent = msg;
+          }
+        };
+
+        const email = ((inputEl && inputEl.value) || '').trim();
+        if (!email) {
+          showStatus('Please enter an authorized email address to receive the test email.', true);
+          notify('Please enter an authorized test email address.', 'error');
+          return;
+        }
+        state.lastTestEmail = email;
+
+        const origLabel = btnTest.textContent;
+        btnTest.disabled = true;
+        btnTest.textContent = 'Sending test...';
+        showStatus('Saving draft and sending test email via Zoho Campaigns...', false);
+
+        try {
+          const saved = await persistDraft(false);
+          if (!saved) {
+            showStatus('Could not save campaign draft before test send. Check that Campaign Name, Subject, and Body text (20+ chars) are filled in.', true);
+            return;
+          }
+          const res = await apiPost({ action: 'test_send', id: saved.id, testRecipient: email });
+          if (res.ok) {
+            const okMsg = res.data.message || `Test email accepted for ${email}.`;
+            showStatus(okMsg, false);
+            notify(okMsg);
+          } else {
+            const errMsg = res.data.error || 'Test email could not be sent.';
+            showStatus(errMsg, true);
+            notify(errMsg, 'error');
+          }
+        } catch (err) {
+          const netMsg = `Network error while sending test email: ${err && err.message ? err.message : 'Request failed'}`;
+          showStatus(netMsg, true);
+          notify(netMsg, 'error');
+        } finally {
+          btnTest.disabled = false;
+          btnTest.textContent = origLabel;
+        }
       });
     }
 
     const btnSched = document.getElementById('btnScheduleCampaign');
     if (btnSched) {
       btnSched.addEventListener('click', async () => {
-        const saved = await persistDraft(true);
+        const saved = await persistDraft(false);
         if (!saved) return;
         const schedVal = (document.getElementById('cmpScheduleInput') || {}).value || '';
         const tz = (document.getElementById('cmpScheduleTz') || {}).value || 'Africa/Lagos';
@@ -833,7 +876,7 @@
     const btnOpenConfirm = document.getElementById('btnOpenSendConfirmModal');
     if (btnOpenConfirm) {
       btnOpenConfirm.addEventListener('click', async () => {
-        const saved = await persistDraft(true);
+        const saved = await persistDraft(false);
         if (!saved) return;
         state.pendingConfirmCampaign = saved;
         const body = document.getElementById('campaignConfirmSendBody');

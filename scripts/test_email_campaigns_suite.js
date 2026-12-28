@@ -36,6 +36,7 @@ const {
   maskEmail,
   createPreferenceToken,
   verifyPreferenceToken,
+  createContentRenderSignature,
   resetTestStore,
   upsertPreferenceRecord,
   testStore
@@ -443,6 +444,81 @@ async function runTests() {
   const campaignsUi = fs.readFileSync(path.join(__dirname, '../admin/js/campaigns.js'), 'utf8');
   assert(!campaignsUi.includes('ZOHO_CAMPAIGNS_CLIENT_SECRET') && !campaignsUi.includes('ZOHO_CAMPAIGNS_REFRESH_TOKEN'),
     'Frontend campaigns.js never contains provider credentials or secrets');
+
+  // --- Suite 12: Signed HTML Render URL, Non-UUID Template Guard & Zoho Test Send Flow ---
+  console.log('\n--- Suite 12: Signed render_html, UUID Guard & Zoho v1.1 Test Send ---');
+  const nonUuidRes = await callApi(campaignsApi, {
+    method: 'POST',
+    headers: { authorization: 'Bearer test-super-admin-token' },
+    body: {
+      action: 'create',
+      name: 'Slug Template Guard Check',
+      subject: 'Checking non-UUID template ID safety',
+      template_id: 'tpl-christmas-greetings',
+      category: 'seasonal_greetings',
+      content_blocks: [{ type: 'paragraph', text: 'Verifying that slug-based fallback template IDs safely coerce to null.' }]
+    }
+  });
+  assert(nonUuidRes.statusCode === 201 && nonUuidRes.body.campaign.template_id === null,
+    'Non-UUID template_id safely coerces to null for PostgreSQL UUID column');
+
+  const guardCampId = nonUuidRes.body.campaign.id;
+  const validSig = createContentRenderSignature(guardCampId);
+  const badRenderRes = await callApi(campaignsApi, {
+    method: 'GET',
+    query: { action: 'render_html', id: guardCampId, sig: 'tampered-sig' }
+  });
+  assert(badRenderRes.statusCode === 403,
+    'GET /api/campaigns?action=render_html rejects tampered HMAC signature (HTTP 403)');
+
+  const goodRenderRes = await callApi(campaignsApi, {
+    method: 'GET',
+    query: { action: 'render_html', id: guardCampId, sig: validSig }
+  });
+  assert(goodRenderRes.statusCode === 200 && String(goodRenderRes.body).includes('slug-based fallback template IDs'),
+    'GET /api/campaigns?action=render_html serves campaign HTML for valid HMAC signature');
+
+  const zohoCalls = [];
+  const mockFetch = async (url) => {
+    zohoCalls.push(String(url));
+    if (String(url).includes('/oauth/v2/token')) {
+      return { ok: true, status: 200, json: async () => ({ access_token: 'mock-zoho-access', expires_in: 3600 }) };
+    }
+    if (String(url).includes('/addlistandcontacts')) {
+      return { ok: true, status: 200, json: async () => ({ status: 'success', listkey: 'mock-list-key-1' }) };
+    }
+    if (String(url).includes('/topics')) {
+      return { ok: true, status: 200, json: async () => ({ topicDetails: [{ topicId: 'mock-topic-99' }] }) };
+    }
+    if (String(url).includes('/createCampaign')) {
+      return { ok: true, status: 200, json: async () => ({ status: 'success', campaignkey: 'mock-camp-key-1' }) };
+    }
+    if (String(url).includes('/sendcampaign')) {
+      return { ok: true, status: 200, json: async () => ({ status: 'success' }) };
+    }
+    return { ok: false, status: 404, json: async () => ({ message: 'Unexpected URL' }) };
+  };
+  const zohoMock = new ZohoCampaignsProvider({
+    clientId: 'cid',
+    clientSecret: 'csec',
+    refreshToken: 'rtok',
+    region: 'com',
+    fetchImpl: mockFetch
+  });
+  const zohoTestRes = await zohoMock.sendTestEmail({
+    campaign: { name: 'Mock Test', subject: 'Hello', sender_email: 'admin@ncsyf.com.ng', sender_name: 'NCSYF' },
+    recipient: 'fatadetolulope@gmail.com',
+    contentUrl: `https://www.ncsyf.com.ng/api/campaigns?action=render_html&id=${guardCampId}&sig=${validSig}`
+  });
+  assert(
+    zohoTestRes.ok === true &&
+    zohoCalls.some((u) => u.includes('/oauth/v2/token')) &&
+    zohoCalls.some((u) => u.includes('/addlistandcontacts')) &&
+    zohoCalls.some((u) => u.includes('/topics')) &&
+    zohoCalls.some((u) => u.includes('/createCampaign')) &&
+    zohoCalls.some((u) => u.includes('/sendcampaign')),
+    'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + createCampaign + sendcampaign flow'
+  );
 
   console.log('\n======================================================================');
   console.log(`TEST RESULTS: ${passed}/${passed + failed} Tests Passed (${failed} Failed)`);

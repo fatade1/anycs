@@ -13,6 +13,8 @@ const {
   listTemplates,
   resolveEligibleRecipients,
   searchMembersForPicker,
+  fetchCampaignById,
+  verifyContentRenderSignature,
   createCampaign,
   updateCampaign,
   duplicateCampaign,
@@ -77,6 +79,22 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       const query = req.query || {};
       const action = String(query.action || 'dashboard').toLowerCase().trim();
+
+      // Public HMAC-signed HTML content endpoint for Zoho Campaigns content_url
+      if (action === 'render_html') {
+        const campaignId = String(query.id || '').trim();
+        const sig = String(query.sig || '').trim();
+        if (!campaignId || !sig || !verifyContentRenderSignature(campaignId, sig)) {
+          return res.status(403).json({ success: false, error: 'Invalid or expired campaign content signature.' });
+        }
+        const campaign = await fetchCampaignById(campaignId);
+        if (!campaign) {
+          return res.status(404).json({ success: false, error: 'Campaign not found.' });
+        }
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-store');
+        return res.status(200).send(campaign.html_content || '');
+      }
 
       const auth = await verifyCampaignAdmin(authHeader, action === 'detail' || action === 'recipients' ? 'view_analytics' : 'view');
       if (!auth.ok) {
