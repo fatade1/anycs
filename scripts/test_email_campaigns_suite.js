@@ -479,13 +479,18 @@ async function runTests() {
     'GET /api/campaigns?action=render_html serves campaign HTML for valid HMAC signature');
 
   const zohoCalls = [];
-  const mockFetch = async (url) => {
+  const zohoCallDetails = [];
+  const mockFetch = async (url, opts = {}) => {
     zohoCalls.push(String(url));
+    zohoCallDetails.push({ url: String(url), body: String(opts.body || '') });
     if (String(url).includes('/oauth/v2/token')) {
       return { ok: true, status: 200, json: async () => ({ access_token: 'mock-zoho-access', expires_in: 3600 }) };
     }
     if (String(url).includes('/addlistandcontacts')) {
       return { ok: true, status: 200, json: async () => ({ status: 'success', listkey: 'mock-list-key-1' }) };
+    }
+    if (String(url).includes('/json/listsubscribe')) {
+      return { ok: true, status: 200, json: async () => ({ status: 'success', code: '0' }) };
     }
     if (String(url).includes('/topics')) {
       return { ok: true, status: 200, json: async () => ({ topicDetails: [{ topicId: 'mock-topic-99' }] }) };
@@ -515,9 +520,23 @@ async function runTests() {
     zohoCalls.some((u) => u.includes('/oauth/v2/token')) &&
     zohoCalls.some((u) => u.includes('/addlistandcontacts')) &&
     zohoCalls.some((u) => u.includes('/topics')) &&
+    zohoCallDetails.some((c) => c.url.includes('/json/listsubscribe') && c.body.includes('topic_id=mock-topic-99')) &&
     zohoCalls.some((u) => u.includes('/createCampaign')) &&
     zohoCalls.some((u) => u.includes('/sendcampaign')),
-    'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + createCampaign + sendcampaign flow'
+    'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + topic_id listsubscribe + createCampaign + sendcampaign flow'
+  );
+
+  // Verify batch contact sync associates contacts with topic_id so Zoho does not exclude them
+  zohoCallDetails.length = 0;
+  const batchTopicRes = await zohoMock.dispatchBatch({
+    campaign: { id: 'camp-topic-1', name: 'Topic Test' },
+    recipients: [{ normalized_email: 'member@ncsyf.com.ng', member_name: 'Ada Obi' }],
+    batchNumber: 1
+  });
+  assert(
+    batchTopicRes.ok === true &&
+    zohoCallDetails.some((c) => c.url.includes('/json/listsubscribe') && c.body.includes('topic_id=mock-topic-99')),
+    'ZohoCampaignsProvider.dispatchBatch subscribes contacts with resolved topic_id'
   );
 
   // Verify HTTP 200 non-0/non-200 Zoho error codes (e.g. mandatory review block) are NOT treated as success
@@ -532,6 +551,9 @@ async function runTests() {
       }
       if (String(url).includes('/addlistandcontacts')) {
         return { ok: true, status: 200, json: async () => ({ status: 'success', code: '0', listkey: 'mock-list-key-2' }) };
+      }
+      if (String(url).includes('/json/listsubscribe')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', code: '0' }) };
       }
       if (String(url).includes('/topics')) {
         return { ok: true, status: 200, json: async () => ({ code: '200', topicDetails: [{ topicId: 'mock-topic-99' }] }) };
