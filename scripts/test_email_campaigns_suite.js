@@ -520,6 +520,41 @@ async function runTests() {
     'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + createCampaign + sendcampaign flow'
   );
 
+  // Verify HTTP 200 non-0/non-200 Zoho error codes (e.g. mandatory review block) are NOT treated as success
+  const zohoReviewMock = new ZohoCampaignsProvider({
+    clientId: 'cid',
+    clientSecret: 'csec',
+    refreshToken: 'rtok',
+    region: 'com',
+    fetchImpl: async (url) => {
+      if (String(url).includes('/oauth/v2/token')) {
+        return { ok: true, status: 200, json: async () => ({ access_token: 'mock-zoho-access', expires_in: 3600 }) };
+      }
+      if (String(url).includes('/addlistandcontacts')) {
+        return { ok: true, status: 200, json: async () => ({ status: 'success', code: '0', listkey: 'mock-list-key-2' }) };
+      }
+      if (String(url).includes('/topics')) {
+        return { ok: true, status: 200, json: async () => ({ code: '200', topicDetails: [{ topicId: 'mock-topic-99' }] }) };
+      }
+      if (String(url).includes('/createCampaign')) {
+        return { ok: true, status: 200, json: async () => ({ code: '200', campaignKey: 'mock-camp-key-2' }) };
+      }
+      if (String(url).includes('/sendcampaign')) {
+        return { ok: true, status: 200, json: async () => ({ code: '2501', message: 'Campaign needs to be sent for review' }) };
+      }
+      return { ok: false, status: 404, json: async () => ({ message: 'Unexpected URL' }) };
+    }
+  });
+  const reviewBlockedRes = await zohoReviewMock.sendTestEmail({
+    campaign: { name: 'Review Test', subject: 'Hello', sender_email: 'admin@ncsyf.com.ng', sender_name: 'NCSYF' },
+    recipient: 'fatadetolulope@gmail.com',
+    contentUrl: `https://www.ncsyf.com.ng/api/campaigns?action=render_html&id=${guardCampId}&sig=${validSig}`
+  });
+  assert(
+    reviewBlockedRes.ok === false && String(reviewBlockedRes.message).includes('Send for Review'),
+    'Detects Zoho HTTP-200 review-block error code (2501) and refuses to report false send success'
+  );
+
   console.log('\n======================================================================');
   console.log(`TEST RESULTS: ${passed}/${passed + failed} Tests Passed (${failed} Failed)`);
   console.log(failed === 0 ? '🎉 ALL EMAIL CAMPAIGN TESTS PASSED (100% PASS RATE)' : '⚠️ SOME EMAIL CAMPAIGN TESTS FAILED');
