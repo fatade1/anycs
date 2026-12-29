@@ -40,46 +40,110 @@
     }
   }
 
-  function getAuthToken() {
+  async function getFreshAuthToken(skipSupabaseJwt = false) {
+    // 1. Try live Supabase Auth getSession() (automatically refreshes expired JWTs)
+    if (!skipSupabaseJwt) {
+      try {
+        if (global.NCSYF_CONFIG_MANAGER && typeof global.NCSYF_CONFIG_MANAGER.getClient === 'function') {
+          const client = global.NCSYF_CONFIG_MANAGER.getClient();
+          if (client && client.auth && typeof client.auth.getSession === 'function') {
+            const { data } = await client.auth.getSession();
+            const session = data && data.session;
+            if (session && session.access_token) {
+              const expMs = session.expires_at ? session.expires_at * 1000 : Infinity;
+              if (expMs > Date.now() + 30000) {
+                return session.access_token;
+              }
+            }
+          }
+        }
+      } catch (_) {}
+
+      // 2. Check stored Supabase JS v2 session in localStorage ONLY if unexpired
+      try {
+        if (typeof localStorage !== 'undefined') {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
+              const item = JSON.parse(localStorage.getItem(k));
+              if (item && item.access_token) {
+                const expMs = item.expires_at ? item.expires_at * 1000 : Infinity;
+                if (expMs > Date.now() + 30000) {
+                  return item.access_token;
+                }
+              }
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    // 3. Fallback to active Admin Portal session token (verified server-side against public.admin_users)
     try {
-      if (global.EmailClient && typeof global.EmailClient._getAuthToken === 'function') {
-        return global.EmailClient._getAuthToken();
-      }
-    } catch (_) {}
-    try {
-      const raw = sessionStorage.getItem('ncsyf_admin_auth') || localStorage.getItem('ncsyf_admin_auth');
+      const raw = (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('ncsyf_admin_auth') : null) ||
+                  (typeof localStorage !== 'undefined' ? localStorage.getItem('ncsyf_admin_auth') : null);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.accessToken || parsed.token)) return parsed.accessToken || parsed.token;
+        if (parsed && parsed.loggedIn && parsed.email) {
+          return 'ncsyf_admin_' + (typeof btoa === 'function' ? btoa(`${parsed.email}:${Date.now()}`) : Date.now());
+        }
+        if (parsed && (parsed.accessToken || parsed.token)) {
+          return parsed.accessToken || parsed.token;
+        }
       }
     } catch (_) {}
+
     return null;
   }
 
-  async function apiGet(params = {}) {
+  async function apiGet(params = {}, isRetry = false) {
     const url = new URL(resolveCampaignApi(), window.location.origin);
     Object.entries(params).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, v);
     });
     const headers = {};
-    const token = getAuthToken();
+    const token = await getFreshAuthToken(isRetry);
     if (token) headers.Authorization = `Bearer ${token}`;
-    const resp = await fetch(url.toString(), { headers });
-    const data = await resp.json().catch(() => ({ success: false, error: 'Invalid server response' }));
-    return { ok: resp.ok && data.success !== false, status: resp.status, data };
+
+    try {
+      const resp = await fetch(url.toString(), { headers });
+      if (resp.status === 401 && !isRetry) {
+        return apiGet(params, true);
+      }
+      const data = await resp.json().catch(() => ({ success: false, error: 'Invalid server response' }));
+      return { ok: resp.ok && data.success !== false, status: resp.status, data };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        data: { success: false, error: `Network error contacting campaign API: ${err && err.message ? err.message : 'Request failed'}` }
+      };
+    }
   }
 
-  async function apiPost(payload = {}) {
+  async function apiPost(payload = {}, isRetry = false) {
     const headers = { 'Content-Type': 'application/json' };
-    const token = getAuthToken();
+    const token = await getFreshAuthToken(isRetry);
     if (token) headers.Authorization = `Bearer ${token}`;
-    const resp = await fetch(resolveCampaignApi(), {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(payload)
-    });
-    const data = await resp.json().catch(() => ({ success: false, error: 'Invalid server response' }));
-    return { ok: resp.ok && data.success !== false, status: resp.status, data };
+
+    try {
+      const resp = await fetch(resolveCampaignApi(), {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      if (resp.status === 401 && !isRetry) {
+        return apiPost(payload, true);
+      }
+      const data = await resp.json().catch(() => ({ success: false, error: 'Invalid server response' }));
+      return { ok: resp.ok && data.success !== false, status: resp.status, data };
+    } catch (err) {
+      return {
+        ok: false,
+        status: 0,
+        data: { success: false, error: `Network error contacting campaign API: ${err && err.message ? err.message : 'Request failed'}` }
+      };
+    }
   }
 
   const CATEGORY_LABELS = {
@@ -207,8 +271,20 @@
 
     const res = await apiGet({ action: 'dashboard', search, status, category });
     if (!res.ok) {
+      const errMsg = res.status === 401
+        ? 'Your admin session expired. Please Sign Out and Sign In again to continue.'
+        : (res.data.error || 'Unable to load campaign provider status.');
+      const banner = document.getElementById('campaignProviderBanner');
+      const msgEl = document.getElementById('campaignProviderBannerMsg');
+      const badgeEl = document.getElementById('campaignProviderBadge');
+      if (banner) banner.className = 'campaign-provider-banner awaiting';
+      if (badgeEl) {
+        badgeEl.className = 'campaign-status-pill failed';
+        badgeEl.textContent = res.status === 401 ? 'Session Expired' : 'Error';
+      }
+      if (msgEl) msgEl.textContent = errMsg;
       if (tbody) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--status-danger);">${esc(res.data.error || 'Unable to load campaigns.')}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--status-danger);">${esc(errMsg)}</td></tr>`;
       }
       return;
     }
@@ -291,6 +367,7 @@
   }
 
   async function refreshEstimate() {
+    const box = document.getElementById('cmpEstimateBox');
     const res = await apiPost({
       action: 'estimate',
       audience_mode: state.draft.audience_mode,
@@ -300,8 +377,14 @@
     });
     if (res.ok) {
       state.estimate = res.data;
-      const box = document.getElementById('cmpEstimateBox');
       if (box) renderEstimateInto(box);
+    } else if (box) {
+      const errMsg = res.status === 401
+        ? 'Session expired — please Sign Out and Sign In again to calculate eligible recipients.'
+        : (res.data.error || 'Unable to calculate eligible recipients.');
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:0.84rem;color:var(--status-danger);"><span>${esc(errMsg)}</span><button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnRetryCmpEstimate">Retry</button></div>`;
+      const retryBtn = document.getElementById('btnRetryCmpEstimate');
+      if (retryBtn) retryBtn.addEventListener('click', () => refreshEstimate());
     }
   }
 
