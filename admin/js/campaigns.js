@@ -160,6 +160,42 @@
     filtered: 'Filtered Segment'
   };
 
+  function canUseDirectComposer(blocks) {
+    if (!Array.isArray(blocks) || blocks.length === 0) return true;
+    return blocks.every((b, idx) => {
+      if (!b || typeof b !== 'object') return true;
+      if (b.type === 'paragraph') return true;
+      if (b.type === 'heading' && idx === 0) return true;
+      return false;
+    });
+  }
+
+  function extractDirectFields(blocks) {
+    const arr = Array.isArray(blocks) ? blocks : [];
+    const headingBlock = arr.length > 0 && arr[0] && arr[0].type === 'heading' ? arr[0] : null;
+    const paragraphs = arr
+      .filter((b) => b && b.type === 'paragraph' && String(b.text || '').trim())
+      .map((b) => String(b.text || '').trim());
+    return {
+      heading: headingBlock ? String(headingBlock.text || '') : '',
+      message: paragraphs.join('\n\n')
+    };
+  }
+
+  function buildBlocksFromDirect(heading, message) {
+    const blocks = [];
+    const cleanHeading = String(heading || '').trim();
+    if (cleanHeading) {
+      blocks.push({ type: 'heading', level: 2, text: cleanHeading });
+    }
+    const cleanMsg = String(message || '').replace(/\r\n/g, '\n');
+    const parts = cleanMsg.split(/\n\s*\n+/).map((p) => p.trim()).filter(Boolean);
+    for (const part of parts) {
+      blocks.push({ type: 'paragraph', text: part });
+    }
+    return blocks;
+  }
+
   function emptyDraft() {
     return {
       id: null,
@@ -175,10 +211,7 @@
       audience_mode: 'all_eligible',
       audience_filters: { state_chapter: '', mda: '', category: '', tier: '', status: 'verified' },
       selected_member_ids: [],
-      content_blocks: [
-        { type: 'heading', level: 2, text: 'Official Communication from NCSYF' },
-        { type: 'paragraph', text: 'Dear {{first_name}}, write your message to members of the Nigeria Civil Service Youths’ Forum here.' }
-      ],
+      content_blocks: [],
       scheduled_timezone: 'Africa/Lagos',
       scheduled_at: ''
     };
@@ -188,6 +221,7 @@
     initialized: false,
     currentView: 'overview',
     wizardStep: 1,
+    composerMode: 'direct',
     previewDevice: 'desktop',
     providerStatus: null,
     permissions: [],
@@ -563,30 +597,77 @@
           </div>` : ''}
         <div id="cmpEstimateBox" class="campaign-estimate-card"></div>`;
     } else if (state.wizardStep === 3) {
-      const blocksHtml = (d.content_blocks || []).map((b, idx) => `
-        <div class="campaign-block-item">
-          <div class="campaign-block-header">
-            <span>${esc(b.type)} Block #${idx + 1}</span>
-            <div style="display:flex;gap:6px;">
-              ${idx > 0 ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-move="-1" data-blk-idx="${idx}" style="padding:2px 7px;">↑</button>` : ''}
-              ${idx < d.content_blocks.length - 1 ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-move="1" data-blk-idx="${idx}" style="padding:2px 7px;">↓</button>` : ''}
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-del="${idx}" style="padding:2px 7px;color:var(--status-danger);">✕</button>
+      const isDirect = state.composerMode === 'direct';
+      let editorPaneHtml = '';
+      let templateSectionHtml = '';
+
+      if (isDirect) {
+        const direct = extractDirectFields(d.content_blocks);
+        editorPaneHtml = `
+          <div>
+            <div class="admin-form-group" style="margin-bottom:12px;">
+              <label class="admin-label" for="cmpDirectHeading">Heading <span style="font-weight:400;color:var(--admin-text-muted);">(Optional)</span></label>
+              <input type="text" class="admin-input" id="cmpDirectHeading" value="${esc(direct.heading)}" placeholder="e.g. Happy New Year to Our Members">
             </div>
-          </div>
-          ${b.type === 'heading' ? `<input type="text" class="admin-input" data-blk-field="text" data-blk-idx="${idx}" value="${esc(b.text || '')}" placeholder="Section heading...">` : ''}
-          ${b.type === 'paragraph' ? `<textarea class="admin-textarea" rows="3" data-blk-field="text" data-blk-idx="${idx}" placeholder="Write paragraph text (supports {{first_name}})...">${esc(b.text || '')}</textarea>` : ''}
-          ${b.type === 'callout' ? `<input type="text" class="admin-input" style="margin-bottom:6px;" data-blk-field="title" data-blk-idx="${idx}" value="${esc(b.title || '')}" placeholder="Callout title"><textarea class="admin-textarea" rows="2" data-blk-field="text" data-blk-idx="${idx}" placeholder="Callout body">${esc(b.text || '')}</textarea>` : ''}
-          ${b.type === 'image' ? `<input type="url" class="admin-input" style="margin-bottom:6px;" data-blk-field="url" data-blk-idx="${idx}" value="${esc(b.url || '')}" placeholder="https://www.ncsyf.com.ng/images/..."><input type="text" class="admin-input" style="margin-bottom:6px;" data-blk-field="alt" data-blk-idx="${idx}" value="${esc(b.alt || '')}" placeholder="Accessible alt text"><input type="text" class="admin-input" data-blk-field="caption" data-blk-idx="${idx}" value="${esc(b.caption || '')}" placeholder="Optional caption">` : ''}
-          ${b.type === 'button' ? `<div class="admin-form-grid-2"><input type="text" class="admin-input" data-blk-field="label" data-blk-idx="${idx}" value="${esc(b.label || '')}" placeholder="Button text"><input type="url" class="admin-input" data-blk-field="url" data-blk-idx="${idx}" value="${esc(b.url || '')}" placeholder="https://www.ncsyf.com.ng/..."></div><select class="admin-select" style="margin-top:6px;" data-blk-field="variant" data-blk-idx="${idx}"><option value="primary" ${b.variant !== 'gold' ? 'selected' : ''}>NCSYF Green Button</option><option value="gold" ${b.variant === 'gold' ? 'selected' : ''}>NCSYF Gold Button</option></select>` : ''}
-        </div>`).join('');
+            <div class="admin-form-group" style="margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <label class="admin-label" for="cmpDirectMessage" style="margin:0;">Your Message *</label>
+                <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnInsertFirstName" style="padding:3px 9px;font-size:0.75rem;">+ Insert First Name</button>
+              </div>
+              <textarea class="admin-textarea" id="cmpDirectMessage" rows="11" placeholder="Dear {{first_name}},&#10;&#10;Write or paste your message to NCSYF members here...&#10;&#10;Best regards,&#10;NCSYF Secretariat">${esc(direct.message)}</textarea>
+              <div style="font-size:0.76rem;color:var(--admin-text-muted);margin-top:6px;">Press Enter twice to start a new paragraph. <code>{{first_name}}</code> is automatically replaced with each member's first name when sent via Zoho Campaigns.</div>
+            </div>
+            <div id="cmpContentValidationMsg" style="font-size:0.8rem;margin-top:8px;"></div>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnToggleComposerMode" style="font-size:0.76rem;">Need templates, buttons, or images? Switch to Advanced Editor</button>
+            </div>
+          </div>`;
+      } else {
+        const blocksHtml = (d.content_blocks || []).map((b, idx) => `
+          <div class="campaign-block-item">
+            <div class="campaign-block-header">
+              <span>${esc(b.type)} Block #${idx + 1}</span>
+              <div style="display:flex;gap:6px;">
+                ${idx > 0 ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-move="-1" data-blk-idx="${idx}" style="padding:2px 7px;">↑</button>` : ''}
+                ${idx < d.content_blocks.length - 1 ? `<button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-move="1" data-blk-idx="${idx}" style="padding:2px 7px;">↓</button>` : ''}
+                <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-blk-del="${idx}" style="padding:2px 7px;color:var(--status-danger);">✕</button>
+              </div>
+            </div>
+            ${b.type === 'heading' ? `<input type="text" class="admin-input" data-blk-field="text" data-blk-idx="${idx}" value="${esc(b.text || '')}" placeholder="Section heading...">` : ''}
+            ${b.type === 'paragraph' ? `<textarea class="admin-textarea" rows="3" data-blk-field="text" data-blk-idx="${idx}" placeholder="Write paragraph text (supports {{first_name}})...">${esc(b.text || '')}</textarea>` : ''}
+            ${b.type === 'callout' ? `<input type="text" class="admin-input" style="margin-bottom:6px;" data-blk-field="title" data-blk-idx="${idx}" value="${esc(b.title || '')}" placeholder="Callout title"><textarea class="admin-textarea" rows="2" data-blk-field="text" data-blk-idx="${idx}" placeholder="Callout body">${esc(b.text || '')}</textarea>` : ''}
+            ${b.type === 'image' ? `<input type="url" class="admin-input" style="margin-bottom:6px;" data-blk-field="url" data-blk-idx="${idx}" value="${esc(b.url || '')}" placeholder="https://www.ncsyf.com.ng/images/..."><input type="text" class="admin-input" style="margin-bottom:6px;" data-blk-field="alt" data-blk-idx="${idx}" value="${esc(b.alt || '')}" placeholder="Accessible alt text"><input type="text" class="admin-input" data-blk-field="caption" data-blk-idx="${idx}" value="${esc(b.caption || '')}" placeholder="Optional caption">` : ''}
+            ${b.type === 'button' ? `<div class="admin-form-grid-2"><input type="text" class="admin-input" data-blk-field="label" data-blk-idx="${idx}" value="${esc(b.label || '')}" placeholder="Button text"><input type="url" class="admin-input" data-blk-field="url" data-blk-idx="${idx}" value="${esc(b.url || '')}" placeholder="https://www.ncsyf.com.ng/..."></div><select class="admin-select" style="margin-top:6px;" data-blk-field="variant" data-blk-idx="${idx}"><option value="primary" ${b.variant !== 'gold' ? 'selected' : ''}>NCSYF Green Button</option><option value="gold" ${b.variant === 'gold' ? 'selected' : ''}>NCSYF Gold Button</option></select>` : ''}
+          </div>`).join('');
+
+        templateSectionHtml = `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div class="admin-label" style="margin:0;">Start from a Reusable Branded Template</div>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" id="btnToggleComposerMode" style="font-size:0.76rem;">← Switch to Simple Direct Message</button>
+            </div>
+            <div class="campaign-template-grid">
+              ${state.templates.map((t) => `<button type="button" class="campaign-template-card ${d.template_id === t.id ? 'selected' : ''}" data-tpl-slug="${esc(t.slug)}"><div style="font-size:0.84rem;font-weight:700;color:var(--admin-primary);">${esc(t.name)}</div><div style="font-size:0.74rem;color:var(--admin-text-muted);margin-top:4px;">${esc(CATEGORY_LABELS[t.category] || t.category)}</div></button>`).join('')}
+            </div>
+          </div>`;
+
+        editorPaneHtml = `
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="heading">+ Heading</button>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="paragraph">+ Paragraph</button>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="callout">+ Callout</button>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="image">+ Image</button>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="button">+ Button</button>
+              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="divider">+ Divider</button>
+            </div>
+            ${blocksHtml}
+            <div id="cmpContentValidationMsg" style="font-size:0.8rem;margin-top:6px;"></div>
+          </div>`;
+      }
 
       bodyHtml = `
-        <div style="margin-bottom:14px;">
-          <div class="admin-label" style="margin-bottom:6px;">Start from a Reusable Branded Template</div>
-          <div class="campaign-template-grid">
-            ${state.templates.map((t) => `<button type="button" class="campaign-template-card ${d.template_id === t.id ? 'selected' : ''}" data-tpl-slug="${esc(t.slug)}"><div style="font-size:0.84rem;font-weight:700;color:var(--admin-primary);">${esc(t.name)}</div><div style="font-size:0.74rem;color:var(--admin-text-muted);margin-top:4px;">${esc(CATEGORY_LABELS[t.category] || t.category)}</div></button>`).join('')}
-          </div>
-        </div>
+        ${templateSectionHtml}
         <div class="admin-form-grid-2" style="margin-bottom:14px;">
           <div class="admin-form-group" style="margin-bottom:0;">
             <label class="admin-label">Email Layout</label>
@@ -604,18 +685,7 @@
           </div>
         </div>
         <div class="campaign-editor-grid">
-          <div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="heading">+ Heading</button>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="paragraph">+ Paragraph</button>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="callout">+ Callout</button>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="image">+ Image</button>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="button">+ Button</button>
-              <button type="button" class="btn-admin btn-admin-outline btn-admin-sm" data-add-blk="divider">+ Divider</button>
-            </div>
-            ${blocksHtml}
-            <div id="cmpContentValidationMsg" style="font-size:0.8rem;margin-top:6px;"></div>
-          </div>
+          ${editorPaneHtml}
           <div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <span class="admin-label" style="margin:0;">Live Preview</span>
@@ -822,6 +892,60 @@
     });
 
     let previewTimer = null;
+    const btnToggleMode = document.getElementById('btnToggleComposerMode');
+    if (btnToggleMode) {
+      btnToggleMode.addEventListener('click', () => {
+        if (state.composerMode === 'direct') {
+          state.composerMode = 'blocks';
+        } else {
+          if (!canUseDirectComposer(state.draft.content_blocks)) {
+            if (!window.confirm('Switching to Simple Direct Message will keep only the heading and paragraphs (buttons, callouts, images, and dividers will be removed). Continue?')) {
+              return;
+            }
+            const direct = extractDirectFields(state.draft.content_blocks);
+            state.draft.content_blocks = buildBlocksFromDirect(direct.heading, direct.message);
+          }
+          state.composerMode = 'direct';
+        }
+        renderWizard();
+        refreshPreview();
+      });
+    }
+
+    const directHeadingEl = document.getElementById('cmpDirectHeading');
+    const directMessageEl = document.getElementById('cmpDirectMessage');
+    if (directHeadingEl || directMessageEl) {
+      const syncDirect = () => {
+        state.draft.template_id = null;
+        state.draft.content_blocks = buildBlocksFromDirect(
+          directHeadingEl ? directHeadingEl.value : '',
+          directMessageEl ? directMessageEl.value : ''
+        );
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(refreshPreview, 250);
+      };
+      if (directHeadingEl) {
+        directHeadingEl.addEventListener('input', syncDirect);
+        directHeadingEl.addEventListener('change', syncDirect);
+      }
+      if (directMessageEl) {
+        directMessageEl.addEventListener('input', syncDirect);
+        directMessageEl.addEventListener('change', syncDirect);
+      }
+      const btnInsertName = document.getElementById('btnInsertFirstName');
+      if (btnInsertName && directMessageEl) {
+        btnInsertName.addEventListener('click', () => {
+          const token = '{{first_name}}';
+          const start = directMessageEl.selectionStart ?? directMessageEl.value.length;
+          const end = directMessageEl.selectionEnd ?? directMessageEl.value.length;
+          directMessageEl.value = directMessageEl.value.slice(0, start) + token + directMessageEl.value.slice(end);
+          directMessageEl.focus();
+          directMessageEl.selectionStart = directMessageEl.selectionEnd = start + token.length;
+          syncDirect();
+        });
+      }
+    }
+
     document.querySelectorAll('[data-blk-field]').forEach((inp) => {
       const handler = () => {
         const idx = parseInt(inp.getAttribute('data-blk-idx'), 10);
@@ -1105,6 +1229,7 @@
     if (btnNew) {
       btnNew.addEventListener('click', () => {
         state.draft = emptyDraft();
+        state.composerMode = 'direct';
         state.wizardStep = 1;
         switchView('wizard');
       });
@@ -1128,6 +1253,7 @@
           const res = await apiGet({ action: 'detail', id });
           if (res.ok && res.data.campaign) {
             state.draft = { ...emptyDraft(), ...res.data.campaign };
+            state.composerMode = canUseDirectComposer(state.draft.content_blocks) ? 'direct' : 'blocks';
             state.wizardStep = 1;
             switchView('wizard');
           }
