@@ -32,7 +32,7 @@ const {
   upsertPreferenceRecord
 } = require('../lib/campaign-service');
 const { getCampaignProvider } = require('../lib/campaign-providers');
-const { renderCampaignEmail, validateEmailContent } = require('../lib/campaign-templates');
+const { renderCampaignEmail, validateEmailContent, formatMergeTagsForZoho } = require('../lib/campaign-templates');
 
 function setCors(req, res) {
   const origin = (req.headers && req.headers.origin) || '';
@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
         }
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 'no-store');
-        return res.status(200).send(campaign.html_content || '');
+        return res.status(200).send(formatMergeTagsForZoho(campaign.html_content || ''));
       }
 
       const auth = await verifyCampaignAdmin(authHeader, action === 'detail' || action === 'recipients' ? 'view_analytics' : 'view');

@@ -30,7 +30,8 @@ const {
 const {
   SYSTEM_TEMPLATES,
   validateEmailContent,
-  renderCampaignEmail
+  renderCampaignEmail,
+  formatMergeTagsForZoho
 } = require('../lib/campaign-templates');
 const {
   maskEmail,
@@ -475,8 +476,37 @@ async function runTests() {
     method: 'GET',
     query: { action: 'render_html', id: guardCampId, sig: validSig }
   });
-  assert(goodRenderRes.statusCode === 200 && String(goodRenderRes.body).includes('slug-based fallback template IDs'),
+  const renderedHtmlBody = String(goodRenderRes.body || '');
+  assert(goodRenderRes.statusCode === 200 && renderedHtmlBody.includes('slug-based fallback template IDs'),
     'GET /api/campaigns?action=render_html serves campaign HTML for valid HMAC signature');
+  assert(
+    !renderedHtmlBody.includes('{{first_name}}') &&
+    !renderedHtmlBody.includes('{{unsubscribe_url}}') &&
+    renderedHtmlBody.includes('$[LI:UNSUBSCRIBE]$'),
+    'GET /api/campaigns?action=render_html translates {{unsubscribe_url}} to Zoho merge tag $[LI:UNSUBSCRIBE]$'
+  );
+
+  const zohoMergeSample = formatMergeTagsForZoho('<p>Dear {{first_name}} {{ LAST_NAME }},</p><a href="{{unsubscribe_url}}">Unsubscribe</a>');
+  assert(
+    zohoMergeSample === '<p>Dear $[FNAME|Member]$ $[LNAME||]$,</p><a href="$[LI:UNSUBSCRIBE]$">Unsubscribe</a>',
+    'formatMergeTagsForZoho converts {{first_name}}, {{last_name}}, and {{unsubscribe_url}} to Zoho Campaigns merge tags'
+  );
+
+  // Verify render_html also converts {{first_name}} inside saved campaign HTML
+  const savedCampForMerge = testStore.campaigns.get(guardCampId);
+  const origHtmlForMerge = savedCampForMerge.html_content;
+  savedCampForMerge.html_content = '<p>Dear {{first_name}}, welcome!</p><a href="{{unsubscribe_url}}">Unsubscribe</a>';
+  const mergeRenderRes = await callApi(campaignsApi, {
+    method: 'GET',
+    query: { action: 'render_html', id: guardCampId, sig: validSig }
+  });
+  savedCampForMerge.html_content = origHtmlForMerge;
+  assert(
+    mergeRenderRes.statusCode === 200 &&
+    String(mergeRenderRes.body).includes('Dear $[FNAME|Member]$, welcome!') &&
+    String(mergeRenderRes.body).includes('href="$[LI:UNSUBSCRIBE]$"'),
+    'GET /api/campaigns?action=render_html converts {{first_name}} to $[FNAME|Member]$ for Zoho import'
+  );
 
   const zohoCalls = [];
   const zohoCallDetails = [];
@@ -511,7 +541,7 @@ async function runTests() {
     fetchImpl: mockFetch
   });
   const zohoTestRes = await zohoMock.sendTestEmail({
-    campaign: { name: 'Mock Test', subject: 'Hello', sender_email: 'admin@ncsyf.com.ng', sender_name: 'NCSYF' },
+    campaign: { name: 'Mock Test', subject: 'Hello {{first_name}}', sender_email: 'admin@ncsyf.com.ng', sender_name: 'NCSYF' },
     recipient: 'fatadetolulope@gmail.com',
     contentUrl: `https://www.ncsyf.com.ng/api/campaigns?action=render_html&id=${guardCampId}&sig=${validSig}`
   });
@@ -521,22 +551,22 @@ async function runTests() {
     zohoCalls.some((u) => u.includes('/addlistandcontacts')) &&
     zohoCalls.some((u) => u.includes('/topics')) &&
     zohoCallDetails.some((c) => c.url.includes('/json/listsubscribe') && c.body.includes('topic_id=mock-topic-99')) &&
-    zohoCalls.some((u) => u.includes('/createCampaign')) &&
+    zohoCallDetails.some((c) => c.url.includes('/createCampaign') && c.body.includes(encodeURIComponent('$[FNAME|Member]$'))) &&
     zohoCalls.some((u) => u.includes('/sendcampaign')),
-    'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + topic_id listsubscribe + createCampaign + sendcampaign flow'
+    'ZohoCampaignsProvider.sendTestEmail executes full OAuth + list + topic + topic_id listsubscribe + Zoho subject merge tag + createCampaign + sendcampaign flow'
   );
 
-  // Verify batch contact sync associates contacts with topic_id so Zoho does not exclude them
+  // Verify batch contact sync associates contacts with topic_id and preserves explicit first_name
   zohoCallDetails.length = 0;
   const batchTopicRes = await zohoMock.dispatchBatch({
     campaign: { id: 'camp-topic-1', name: 'Topic Test' },
-    recipients: [{ normalized_email: 'member@ncsyf.com.ng', member_name: 'Ada Obi' }],
+    recipients: [{ normalized_email: 'member@ncsyf.com.ng', member_name: 'Ada Obi', first_name: 'Ada' }],
     batchNumber: 1
   });
   assert(
     batchTopicRes.ok === true &&
-    zohoCallDetails.some((c) => c.url.includes('/json/listsubscribe') && c.body.includes('topic_id=mock-topic-99')),
-    'ZohoCampaignsProvider.dispatchBatch subscribes contacts with resolved topic_id'
+    zohoCallDetails.some((c) => c.url.includes('/json/listsubscribe') && c.body.includes('topic_id=mock-topic-99') && c.body.includes('First+Name%22%3A%22Ada%22')),
+    'ZohoCampaignsProvider.dispatchBatch subscribes contacts with resolved topic_id and explicit First Name'
   );
 
   // Verify HTTP 200 non-0/non-200 Zoho error codes (e.g. mandatory review block) are NOT treated as success
